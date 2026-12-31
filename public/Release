@@ -1,0 +1,8 @@
+Origin: Storocia
+Label: Storocia
+Suite: stable
+Version: 1.0
+Codename: storocia
+Architectures: iphoneos-arm
+Components: main
+Description: Storocia iOS legacy store - jailbroken legacy iOS tweaks

@@ -1,0 +1,16 @@
+Package: org.sasa.legacyqs
+Name: LegacyQS (iOS 9.3.5 port)
+Version: 1.0.6-935
+Architecture: iphoneos-arm
+Description: Material You quick settings and notifications, ported from iOS 8.4.1 to iOS 9.3.5 armv7. UNTESTED on hardware.
+Maintainer: sasa (original), 9.3.5 port build
+Author: sasa
+Section: Tweaks
+Depends: firmware (= 9.3.5), mobilesubstrate, preferenceloader
+Conflicts: org.legacyshade.tweak, org.legacyqs.tweak
+Replaces: org.legacyshade.tweak, org.legacyqs.tweak
+Filename: debs/org.sasa.legacyqs_1.0.6-935_iphoneos-arm.deb
+Size: 915690
+MD5sum: f55bbe33a7a47d3eb72d5282e153d4e8
+SHA1: 236f06600814158442f77d1ab40d1afec5098cad
+SHA256: 69d4fba5cd44bada3311343f8af648fd83fe9540e06486ae65584af85359c254
