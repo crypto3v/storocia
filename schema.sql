@@ -34,3 +34,16 @@ CREATE TABLE IF NOT EXISTS submission_chunks (
 );
 
 CREATE INDEX IF NOT EXISTS idx_submissions_status ON submissions(status, submitted_at);
+
+-- Opt-in subscribers (POST /api/subscribe). services is a JSON array subset
+-- of ["storocia","koko"]. Only the SHA-256 hash of the unsubscribe token is
+-- stored. Duplicate email upserts services/consent_at/status.
+CREATE TABLE IF NOT EXISTS subscribers (
+  email TEXT PRIMARY KEY,
+  services TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'subscribed',
+  consent_at TEXT NOT NULL,
+  unsubscribe_token_hash TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_subscribers_status ON subscribers(status, consent_at);

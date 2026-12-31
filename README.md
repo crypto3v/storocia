@@ -117,3 +117,15 @@ Only these, everything else byte-identical to the deploy bundle:
   no admin UI; review via D1 Console, then list approved apps manually.
 - Turnstile secret exists only as the encrypted `TURNSTILE_SECRET` env
   binding; the site key in `wrangler.toml` is a placeholder to replace.
+
+## Opt-in (services by us)
+
+- `POST /api/subscribe` — JSON `{email, consent:true, services:["storocia"|"koko"], "cf-turnstile-response":token}`.
+  Explicit consent required, services allowlist, Turnstile verified server-side
+  (action `subscribe`, same secret env). Stores in D1 `subscribers`
+  (email unique, services JSON, consent_at, status, unsubscribe token hash).
+  Duplicate email upserts; response is generic (no enumeration leak).
+- Deploy update: run the `subscribers` table SQL from `schema.sql` in the D1
+  Console (whole file is idempotent), upload changed `public/index.html`,
+  `functions/api/subscribe.js`, `schema.sql` to GitHub; Pages redeploys.
+  No new env vars/bindings needed.
