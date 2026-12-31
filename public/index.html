@@ -1381,6 +1381,139 @@ html[data-theme="midnight"] #about{
   #about .about-row{padding:20px 20px 18px}
   #about .about-shapes{display:none}}
 
+/* ============================================================
+   OPT-IN — sits under About, so it speaks the same Material 3:
+   surface container, Roboto, tonal choice cards, filled pill
+   button. iOS 6 / iOS 7 themes restyle it in their own voice.
+   ============================================================ */
+#subscribeSection{
+  --s-surface:#f0f4f9; --s-card:#ffffff; --s-ink:#1f1f1f; --s-variant:#444746;
+  --s-outline:#c4c7c5; --s-primary:#0b57d0; --s-on-primary:#ffffff;
+  --s-secondary-container:#c2e7ff; --s-on-secondary-container:#001d35;
+  --s-field:#ffffff; --s-error:#b3261e; --s-ok:#146c2e;
+  font-family:"Roboto",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  background:var(--s-surface);color:var(--s-ink);
+  max-width:680px;margin:0 auto 32px;border-radius:36px;
+  padding:28px 24px 24px;box-shadow:inset 0 0 0 1px rgba(68,71,70,.20)}
+@media(prefers-color-scheme:dark){
+  html:not([data-theme="ios6"]):not([data-theme="ios7"]) #subscribeSection{
+    --s-surface:#1e1f20; --s-card:#282a2c; --s-ink:#e3e3e3; --s-variant:#c4c7c5;
+    --s-outline:#8e918f; --s-primary:#a8c7fa; --s-on-primary:#062e6f;
+    --s-secondary-container:#004a77; --s-on-secondary-container:#c2e7ff;
+    --s-field:#1e1f20; --s-error:#f2b8b5; --s-ok:#6dd58c;
+    box-shadow:inset 0 0 0 1px rgba(196,199,197,.22)}}
+html[data-theme="midnight"] #subscribeSection{
+  --s-surface:#1e1f20; --s-card:#282a2c; --s-ink:#e3e3e3; --s-variant:#c4c7c5;
+  --s-outline:#8e918f; --s-primary:#a8c7fa; --s-on-primary:#062e6f;
+  --s-secondary-container:#004a77; --s-on-secondary-container:#c2e7ff;
+  --s-field:#1e1f20; --s-error:#f2b8b5; --s-ok:#6dd58c;
+  box-shadow:inset 0 0 0 1px rgba(196,199,197,.22)}
+#subscribeSection h2{margin:0 4px 8px;font-size:28px;font-weight:500;
+  letter-spacing:0;line-height:1.2;color:var(--s-ink)}
+#subscribeSection .subscribe-body{margin:0 4px 18px;font-size:15px;
+  line-height:1.6;letter-spacing:.01em;color:var(--s-variant);max-width:52ch}
+.subscribe-card{background:var(--s-card);border-radius:28px;padding:22px}
+.subscribe-services{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.subscribe-choice{display:flex;align-items:center;gap:12px;min-height:56px;
+  padding:12px 16px;border-radius:16px;cursor:pointer;
+  border:1px solid var(--s-outline);background:var(--s-card);color:var(--s-ink);
+  font-size:15.5px;font-weight:500;transition:background .18s,border-color .18s}
+.subscribe-choice:hover{border-color:var(--s-primary)}
+.subscribe-choice:has(input:checked){background:var(--s-secondary-container);
+  color:var(--s-on-secondary-container);border-color:transparent}
+.subscribe-choice input,.subscribe-consent input{flex:none;width:20px;height:20px;
+  margin:0;accent-color:var(--s-primary);cursor:pointer}
+.subscribe-email{display:block;width:100%;min-height:56px;border-radius:16px;
+  border:1px solid var(--s-outline);background:var(--s-field);color:var(--s-ink);
+  padding:0 18px;font-size:16px;outline:none;margin:0 0 14px}
+.subscribe-email::placeholder{color:var(--s-variant)}
+.subscribe-email:focus{border-color:var(--s-primary);
+  box-shadow:0 0 0 1px var(--s-primary)}
+.subscribe-consent{display:flex;align-items:flex-start;gap:12px;cursor:pointer;
+  font-size:14.5px;line-height:1.55;color:var(--s-variant);padding:2px 2px 0}
+.subscribe-consent input{margin-top:2px}
+#subscribeTurnstile{margin:16px 0 0;max-width:100%;overflow:hidden}
+#subscribeTurnstile.has-widget{min-height:65px}
+#subscribeTurnstile iframe{max-width:100%}
+.subscribe-btn{border:0;border-radius:999px;min-height:48px;padding:0 30px;
+  margin-top:18px;background:var(--s-primary);color:var(--s-on-primary);
+  font-size:15.5px;font-weight:500;letter-spacing:.01em;
+  transition:box-shadow .18s,opacity .18s}
+.subscribe-btn:hover{box-shadow:0 1px 2px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.14)}
+.subscribe-btn:active{opacity:.82}
+.subscribe-btn:disabled{opacity:.55;cursor:default;box-shadow:none}
+.subscribe-choice input:focus-visible,.subscribe-consent input:focus-visible,
+.subscribe-btn:focus-visible{outline:2px solid var(--s-primary);outline-offset:3px}
+.subscribe-status{margin:14px 2px 0;min-height:1.55em;font-size:14.5px;
+  line-height:1.55;font-weight:500;color:var(--s-variant)}
+.subscribe-status.err{color:var(--s-error)}
+.subscribe-status.ok{color:var(--s-ok)}
+@media(max-width:620px){
+  #subscribeSection{border-radius:28px;padding:20px 16px 16px}
+  #subscribeSection h2{font-size:24px}
+  .subscribe-card{border-radius:22px;padding:18px 16px}
+  .subscribe-services{grid-template-columns:1fr}
+  .subscribe-btn{width:100%}}
+/* iOS 6: grouped table on linen, glossy buttons, inset fields */
+html[data-theme="ios6"] #subscribeSection{
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  border-radius:10px;border:1px solid #7d8b9c;padding:20px;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 2px,transparent 2px 4px),
+    linear-gradient(180deg,#d7dee8,#b9c4d2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 7px rgba(20,35,55,.35)}
+html[data-theme="ios6"] #subscribeSection h2{color:#2c3a4a;font-size:24px;
+  font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+html[data-theme="ios6"] #subscribeSection .subscribe-body{color:#44536a;
+  text-shadow:0 1px 0 rgba(255,255,255,.6)}
+html[data-theme="ios6"] .subscribe-card{background:#fff;border:1px solid #98a3b1;
+  border-radius:10px;box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(20,35,55,.3)}
+html[data-theme="ios6"] .subscribe-choice{border-radius:7px;border:1px solid #8d9aab;
+  color:#24425f;text-shadow:0 1px 0 #fff;
+  background:linear-gradient(180deg,#ffffff,#dde4ec 50%,#c9d3df 51%,#d8e0ea);
+  box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(20,35,55,.25)}
+html[data-theme="ios6"] .subscribe-choice:has(input:checked){color:#fff;
+  border-color:#155a9e;text-shadow:0 -1px 1px rgba(0,40,90,.65);
+  background:linear-gradient(180deg,#7db9f2,#3a8dde 50%,#1a6fd4 51%,#2b7ed9);
+  box-shadow:inset 0 2px 5px rgba(0,40,90,.4)}
+html[data-theme="ios6"] .subscribe-choice input,
+html[data-theme="ios6"] .subscribe-consent input{accent-color:#1a6fd4}
+html[data-theme="ios6"] .subscribe-email{background:#fff;border:1px solid #9aa6b4;
+  border-radius:8px;color:#1a1d22;box-shadow:inset 0 2px 5px rgba(30,45,66,.28)}
+html[data-theme="ios6"] .subscribe-email:focus{border-color:#1a6fd4;
+  box-shadow:inset 0 2px 5px rgba(30,45,66,.28),0 0 0 2px rgba(26,111,212,.35)}
+html[data-theme="ios6"] .subscribe-consent{color:#4c5a6b}
+html[data-theme="ios6"] .subscribe-btn{border-radius:8px;border:1px solid #155a9e;
+  color:#fff;font-weight:700;text-shadow:0 -1px 1px rgba(0,40,90,.65);
+  background:linear-gradient(180deg,#7db9f2,#3a8dde 50%,#1a6fd4 51%,#2b7ed9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(20,35,55,.35)}
+html[data-theme="ios6"] .subscribe-status{color:#44536a}
+html[data-theme="ios6"] .subscribe-status.err{color:#c0271f}
+html[data-theme="ios6"] .subscribe-status.ok{color:#2c7a26}
+/* iOS 7: flat white, hairlines, thin type */
+html[data-theme="ios7"] #subscribeSection{
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  background:#fff;border:.5px solid #d6d6d6;border-radius:0;
+  padding:24px;box-shadow:none}
+html[data-theme="ios7"] #subscribeSection h2{font-weight:300;color:#000}
+html[data-theme="ios7"] #subscribeSection .subscribe-body{color:#8e8e93}
+html[data-theme="ios7"] .subscribe-card{background:#fff;border-radius:0;padding:0}
+html[data-theme="ios7"] .subscribe-choice{border-radius:5px;border:1px solid #d6d6d6;
+  background:#fff;color:#000;font-weight:400}
+html[data-theme="ios7"] .subscribe-choice:has(input:checked){background:#f0f6ff;
+  border-color:#007aff;color:#000}
+html[data-theme="ios7"] .subscribe-choice input,
+html[data-theme="ios7"] .subscribe-consent input{accent-color:#007aff}
+html[data-theme="ios7"] .subscribe-email{background:#eeeeef;border:0;border-radius:5px;
+  color:#000;min-height:48px}
+html[data-theme="ios7"] .subscribe-email:focus{box-shadow:0 0 0 1px #007aff}
+html[data-theme="ios7"] .subscribe-consent{color:#8e8e93}
+html[data-theme="ios7"] .subscribe-btn{background:#007aff;color:#fff;border-radius:5px;
+  font-weight:400;box-shadow:none}
+html[data-theme="ios7"] .subscribe-status{color:#8e8e93;font-weight:400}
+html[data-theme="ios7"] .subscribe-status.err{color:#ff3b30}
+html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .splash{display:none!important}}
 </style>
@@ -1713,6 +1846,33 @@ html[data-theme="midnight"] #about{
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="subscribeSection" aria-labelledby="subscribeHeading">
+    <h2 id="subscribeHeading">Stay in the loop</h2>
+    <p class="subscribe-body">Get occasional updates about services by us. No spam — only when there's something worth sharing.</p>
+    <form class="subscribe-card" id="subscribeForm" novalidate>
+      <div class="subscribe-services">
+        <label class="subscribe-choice" for="subscribeStorocia">
+          <input id="subscribeStorocia" type="checkbox" name="services" value="storocia">
+          <span>Storocia updates</span>
+        </label>
+        <label class="subscribe-choice" for="subscribeKoko">
+          <input id="subscribeKoko" type="checkbox" name="services" value="koko">
+          <span>Koko updates</span>
+        </label>
+      </div>
+      <input class="subscribe-email" id="subscribeEmail" type="email" name="email"
+        placeholder="Email address" aria-label="Email address"
+        autocomplete="email" required aria-required="true">
+      <label class="subscribe-consent" for="subscribeConsent">
+        <input id="subscribeConsent" type="checkbox" name="consent" required aria-required="true">
+        <span>Yes, email me updates about the services I chose. I can unsubscribe at any time.</span>
+      </label>
+      <div id="subscribeTurnstile"></div>
+      <button class="subscribe-btn" id="subscribeSubmit" type="submit">Subscribe</button>
+      <p class="subscribe-status" id="subscribeStatus" role="status" aria-live="polite"></p>
+    </form>
   </section>
 </div>
 </main>
@@ -2701,6 +2861,174 @@ render();
       else show('<strong>'+String(res.j.error||'Upload failed.').replace(/</g,'&lt;')+'</strong>');
     }).catch(function(){btn.disabled=false;show('<strong>Upload failed. Check your connection and try again.</strong>');});
   };
+})();
+</script>
+<script>
+/* Opt-in for services by us: its own explicit Turnstile widget
+   (action "subscribe"), separate from the Publish verification.
+   The sitekey comes from GET /api/config; without one (the
+   prototype) nothing is faked and the status says so. */
+(function(){
+  var form=document.getElementById('subscribeForm');
+  if(!form)return;
+  var emailInput=document.getElementById('subscribeEmail'),
+      storociaBox=document.getElementById('subscribeStorocia'),
+      kokoBox=document.getElementById('subscribeKoko'),
+      consentBox=document.getElementById('subscribeConsent'),
+      turnstileBox=document.getElementById('subscribeTurnstile'),
+      submitBtn=document.getElementById('subscribeSubmit'),
+      status=document.getElementById('subscribeStatus');
+  var siteKey='', configured=false, configSettled=false,
+      widgetId=null, token='', submitting=false;
+
+  function setStatus(message,kind){
+    status.textContent=message;
+    status.className='subscribe-status'+(kind?' '+kind:'');
+  }
+  function resetWidget(){
+    token='';
+    if(widgetId!==null&&window.turnstile){
+      try{window.turnstile.reset(widgetId);}catch(err){}
+    }
+  }
+  function renderWidget(){
+    if(widgetId!==null||!configured||!window.turnstile)return;
+    turnstileBox.classList.add('has-widget');
+    try{
+      widgetId=window.turnstile.render(turnstileBox,{
+        sitekey:siteKey,
+        action:'subscribe',
+        theme:'auto',
+        size:'flexible',
+        callback:function(value){token=value||'';},
+        'expired-callback':function(){token='';},
+        'timeout-callback':function(){token='';},
+        'error-callback':function(){
+          token='';
+          setStatus('Something went wrong. Try again.','err');
+        }
+      });
+    }catch(err){
+      widgetId=null;
+      setStatus('Something went wrong. Try again.','err');
+    }
+  }
+  function ensureTurnstile(){
+    if(window.turnstile){renderWidget();return;}
+    var existing=document.querySelector(
+      'script[src*="challenges.cloudflare.com/turnstile"]');
+    if(existing){
+      var waited=0;
+      var poll=setInterval(function(){
+        if(window.turnstile){clearInterval(poll);renderWidget();}
+        else if((waited+=200)>=10000){
+          clearInterval(poll);
+          setStatus('Something went wrong. Try again.','err');
+        }
+      },200);
+      return;
+    }
+    window.onSubscribeTurnstileLoad=function(){renderWidget();};
+    var script=document.createElement('script');
+    script.src='https://challenges.cloudflare.com/turnstile/v0/api.js'+
+      '?render=explicit&onload=onSubscribeTurnstileLoad';
+    script.async=true;
+    script.defer=true;
+    script.onerror=function(){
+      setStatus('Something went wrong. Try again.','err');
+    };
+    document.head.appendChild(script);
+  }
+
+  var configPromise;
+  try{
+    configPromise=fetch('/api/config',{headers:{'Accept':'application/json'}})
+      .then(function(res){
+        if(!res.ok)throw new Error('config');
+        return res.json();
+      })
+      .then(function(data){
+        siteKey=data&&typeof data.turnstileSiteKey==='string'
+          ?data.turnstileSiteKey.trim():'';
+        configured=!!siteKey;
+        configSettled=true;
+        if(configured)ensureTurnstile();
+        else setStatus('Verification is not configured yet.','err');
+      })
+      .catch(function(){
+        configured=false;
+        configSettled=true;
+        setStatus('Verification is not configured yet.','err');
+      });
+  }catch(err){
+    configured=false;
+    configSettled=true;
+    configPromise=Promise.resolve();
+    setStatus('Verification is not configured yet.','err');
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(submitting)return;
+    var email=emailInput.value.trim();
+    if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      setStatus('Please enter a valid email address.','err');
+      emailInput.focus();
+      return;
+    }
+    var services=[];
+    if(storociaBox.checked)services.push('storocia');
+    if(kokoBox.checked)services.push('koko');
+    if(!services.length){
+      setStatus('Choose at least one service.','err');
+      storociaBox.focus();
+      return;
+    }
+    if(!consentBox.checked){
+      setStatus('Please tick the consent box first.','err');
+      consentBox.focus();
+      return;
+    }
+    var proceed=function(){
+      if(!configured){
+        setStatus('Verification is not configured yet.','err');
+        return;
+      }
+      if(!token){
+        setStatus('Complete the verification above.','err');
+        return;
+      }
+      submitting=true;
+      submitBtn.disabled=true;
+      fetch('/api/subscribe',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({
+          email:email,
+          consent:true,
+          services:services,
+          'cf-turnstile-response':token
+        })
+      }).then(function(res){
+        return res.text().then(function(text){
+          var data=null;
+          try{data=text?JSON.parse(text):null;}catch(err){}
+          if(!res.ok||(data&&data.ok===false))throw new Error('subscribe');
+        });
+      }).then(function(){
+        setStatus("You're in — thanks for subscribing.",'ok');
+        resetWidget();
+      }).catch(function(){
+        setStatus('Something went wrong. Try again.','err');
+        resetWidget();
+      }).then(function(){
+        submitting=false;
+        submitBtn.disabled=false;
+      });
+    };
+    if(configSettled)proceed();
+    else configPromise.then(proceed);
+  });
 })();
 </script>
 </body>
