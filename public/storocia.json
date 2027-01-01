@@ -1,1 +1,27 @@
-{"apps": [{"arch": "iphoneos-arm", "bundle": "org.sasa.legacyqs", "category": "Tweaks", "description": "Material You quick settings and notifications, ported from iOS 8.4.1 to iOS 9.3.5 armv7.", "icon": "", "minOS": "9", "name": "LegacyQS", "version": "1.0.6-935", "downloads": {"deb": "https://storocia.us.ci/debs/org.sasa.legacyqs_1.0.6-935_iphoneos-arm.deb"}}], "source": {"icon": "", "name": "Storocia", "theme": {"accent": "#ff2d55", "background": "#ffffff", "primary": "#7b3fe4"}, "website": "https://storocia.us.ci/"}}
+{
+  "apps": [
+    {
+      "arch": "iphoneos-arm",
+      "bundle": "org.sasa.legacyqs",
+      "category": "Tweaks",
+      "description": "Material You quick settings and notifications, ported from iOS 8.4.1 to iOS 9.3.5 armv7.",
+      "icon": "https://storocia.us.ci/icons/legacyqs.png",
+      "minOS": "9",
+      "name": "LegacyQS",
+      "version": "1.0.6-935",
+      "downloads": {
+        "deb": "https://storocia.us.ci/debs/org.sasa.legacyqs_1.0.6-935_iphoneos-arm.deb"
+      }
+    }
+  ],
+  "source": {
+    "icon": "https://storocia.us.ci/icon.png",
+    "name": "Storocia",
+    "theme": {
+      "accent": "#ff2d55",
+      "background": "#ffffff",
+      "primary": "#7b3fe4"
+    },
+    "website": "https://storocia.us.ci/"
+  }
+}

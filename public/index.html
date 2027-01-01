@@ -95,7 +95,7 @@ nav.main a.publish-link:hover{color:var(--pink);background:rgba(255,45,85,.2)}
   display:flex;align-items:center;margin-left:6px;white-space:nowrap}
 .nav-repo:active{opacity:.75}
 /* Add repo: no section on the page — hovering (or tapping) the button
-   drops this little source card out of the nav pill. */
+   drops this little repo card out of the nav pill. */
 .repo-wrap{display:flex}
 .repo-pop{display:none;position:absolute;top:calc(100% + 10px);right:0;z-index:40;
   width:min(340px,calc(100vw - 32px));padding:16px 18px 8px;border-radius:18px;
@@ -342,10 +342,8 @@ section{margin:0 0 32px}
 .top-item .icon{width:52px;height:52px;border-radius:12px}
 .top-item .icon svg{width:27px;height:27px}
 .top-item .t{min-width:0}
-.top-item h3{margin:0;font-size:15px;font-weight:600;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
-.top-item p{margin:2px 0 0;font-size:13px;color:var(--muted);white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
+.top-item h3{margin:0;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.top-item p{margin:2px 0 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 @media(max-width:820px){.top-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:430px){.top-grid{grid-template-columns:1fr 1fr;gap:4px 8px;padding:12px}
   .top-item{gap:9px;padding:7px 4px}.top-item .icon{width:44px;height:44px;border-radius:10px}
@@ -1516,11 +1514,64 @@ html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .splash{display:none!important}}
-/* ---- Sources + source maker (added locally, awaiting approval) ---- */
-#sources{margin:34px 0 8px}
-#sources .sec-head{align-items:center;margin:0 4px 18px}
-#sources .sec-head h2{font-size:28px;font-weight:500;letter-spacing:0}
-#sources .src-intro{margin:0 4px 18px;font-size:15px;line-height:1.55;color:var(--muted);max-width:640px}
+/* ---- Packages + package maker (added locally, awaiting approval) ---- */
+#sources{margin:0}
+#sources .src-intro{margin:14px 4px 18px;font-size:15px;line-height:1.55;color:var(--muted);max-width:640px}
+/* Packages is its own page, styled like Cydia's Sources list: white
+   rows, hairlines, Edit/Add, package rows. UI style only — the page
+   itself is called Packages. */
+.cydia-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#f7f7f7;border:.5px solid #c8c7cc;border-bottom:1px solid #b5b5b5;
+  padding:8px 12px;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.cydia-bar .back-link{color:#007aff;font-size:17px;min-width:76px}
+.cydia-bar h1{margin:0;font-size:17px;font-weight:700;color:#000;text-align:center;flex:1}
+.cydia-edit{border:0;background:transparent;color:#007aff;font:inherit;font-size:17px;
+  min-width:76px;text-align:right;cursor:pointer;padding:6px 2px}
+#sources .src-panel{background:#efeff4;border:.5px solid #c8c7cc;border-radius:0;
+  box-shadow:none;padding:0 0 18px;margin:0 0 18px;color:#000;
+  font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
+#sources .src-panel>h3,#sources .src-panel>.src-sub,#sources .src-panel>.src-steps,
+#sources .src-panel>.src-note,#sources .src-panel>.src-details,
+#sources .src-panel>form,#sources .src-panel>.src-status,
+#sources .src-panel>.src-code-head,#sources .src-panel>.src-code,
+#sources .src-panel>.src-code-actions,#sources .src-panel>#mkPreview,
+#sources .src-panel>#srcList,#sources .src-panel>#srcDetail{margin-left:14px;margin-right:14px}
+#sources .src-panel>.pkg-tools{margin-left:14px;margin-right:14px}
+#sources .src-panel>h3{margin-top:18px;font-size:13px;font-weight:400;color:#6d6d72;
+  text-transform:uppercase;letter-spacing:.02em}
+#sources .src-panel>.src-sub{color:#6d6d72;font-size:13px}
+#sources .src-repo-list{border:.5px solid #c8c7cc;border-radius:0;background:#fff;margin-bottom:14px}
+#sources .src-repo-list li{display:flex;align-items:stretch;background:#fff}
+#sources .src-repo-row{flex:1;min-width:0;padding:8px 12px;background:#fff;color:#000}
+#sources .src-repo-row:active{background:#d9d9d9}
+#sources .src-repo-icon{width:44px;height:44px;border-radius:8px}
+#sources .src-repo-name{font-size:17px;font-weight:600;color:#000}
+#sources .src-repo-url{font-size:14px;color:#8e8e93}
+#sources .src-repo-state{font-size:13px;color:#8e8e93}
+#sources .src-chevron{color:#c7c7cc;font-size:22px}
+#sources .src-delete{display:none;flex:none;align-self:center;margin-left:10px;
+  width:28px;height:28px;border-radius:50%;border:0;background:#ff3b30;color:#fff;
+  font-size:20px;line-height:1;cursor:pointer}
+#sources.editing .src-delete{display:block}
+#sources .src-add-row input[type="url"]{border-radius:8px;background:#fff;color:#000;border-color:#c8c7cc}
+#sources .src-btn{border-radius:8px;background:#007aff}
+#sources .src-btn.src-btn-quiet{background:#e9e9eb;color:#007aff}
+#sources .src-card{border-radius:0;border-color:#c8c7cc;background:#fff;color:#000;padding:0;overflow:hidden}
+#sources .src-card-head{padding:12px;border-bottom:.5px solid #c8c7cc}
+#sources .src-card-icon{border-radius:8px;width:48px;height:48px}
+#sources .src-card-actions{padding:10px 12px;margin:0;border-bottom:.5px solid #c8c7cc}
+#sources .src-apps{margin:0}
+#sources .src-app{padding:8px 12px;border-top:.5px solid #c8c7cc;background:#fff;align-items:center}
+#sources .src-app:first-child{border-top:0}
+#sources .src-app-icon{width:44px;height:44px;border-radius:8px}
+#sources .src-app-name{font-size:16px;font-weight:700;color:#000}
+#sources .src-app-from{font-size:13px;color:#8e8e93}
+#sources .src-app-meta{font-size:12.5px;color:#8e8e93}
+#sources .src-app-desc{font-size:14px;color:#8e8e93}
+#sources .src-back{color:#007aff;font-size:17px;font-weight:400}
+#sources .src-field input,#sources .src-field select,#sources .src-field textarea,
+#sources .src-app-row{border-radius:8px;background:#fff;color:#000}
+#sources .src-code{border-radius:8px}
 .src-panel{background:var(--panel);border:.5px solid var(--hair);border-radius:28px;
   box-shadow:var(--shadow);padding:20px;margin:0 0 16px}
 .src-panel h3{margin:0 0 6px;font-size:20px;font-weight:600;letter-spacing:-.01em}
@@ -1603,10 +1654,124 @@ html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
 .src-code-head strong{font-size:15px}
 .src-code-actions{display:flex;gap:8px;flex-wrap:wrap}
 .src-code-actions .src-btn{min-height:38px;font-size:14px;padding:0 15px}
+.src-repo-list{list-style:none;margin:0 0 16px;padding:0;border:.5px solid var(--hair);
+  border-radius:20px;overflow:hidden;background:var(--panel2)}
+.src-repo-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;
+  background:transparent;color:var(--ink);padding:12px 14px;cursor:pointer;font:inherit}
+.src-repo-row:active{background:var(--chip)}
+.src-repo-list li+li{border-top:.5px solid var(--hair)}
+.src-repo-icon{width:44px;height:44px;border-radius:11px;flex:none;object-fit:cover;
+  background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:700}
+.src-repo-main{min-width:0;flex:1}
+.src-repo-name{font-size:16.5px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+.src-repo-url{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.src-repo-state{font-size:12.5px;color:var(--muted)}
+.src-repo-state.err{color:var(--red)}
+.src-chevron{flex:none;font-size:24px;line-height:1;color:var(--muted)}
+.src-back{border:0;background:transparent;color:var(--accent);font:inherit;font-size:16px;
+  font-weight:600;padding:6px 2px 12px;cursor:pointer}
 @media(max-width:560px){
-  #sources .sec-head h2{font-size:24px}
   .src-panel{border-radius:22px;padding:16px}
   .src-app{flex-wrap:wrap}
+}
+/* ---- Packages polish: easier to use, search/filter, skeleton,
+   empty states, keyboard focus, small-screen fixes.
+   Page is called Packages; internal ids keep their old names. ---- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#sources .src-repo-url,#sources .src-repo-state,#sources .src-app-from,
+#sources .src-app-meta,#sources .src-app-desc{color:#5f5f66}
+#sources .src-repo-name,#sources .src-repo-url,#sources .src-repo-state{display:block}
+#sources .src-repo-name,#sources .src-repo-url,#sources .src-card-name,
+#sources .src-card-url,#sources .src-app-name,#sources .src-app-from,
+#sources .src-app-meta,#sources .src-app-desc{overflow-wrap:anywhere;min-width:0}
+#sources .src-card-head>div{min-width:0;flex:1}
+#sources .src-app-main{min-width:0}
+#sources a:focus-visible,#sources button:focus-visible,
+#sources input:focus-visible,#sources select:focus-visible,
+#sources textarea:focus-visible,#sources summary:focus-visible,
+nav.main a:focus-visible,.nav-themes:focus-visible,.nav-repo:focus-visible{
+  outline:3px solid #007aff;outline-offset:2px}
+#sources .src-btn{min-height:44px;justify-content:center}
+#sources .src-btn[disabled]{opacity:.45;cursor:not-allowed}
+#sources .src-back{min-height:44px;display:inline-flex;align-items:center}
+#sources .src-delete{width:44px;height:44px;background:transparent;margin:0 0 0 2px;
+  display:none;align-items:center;justify-content:center}
+#sources.editing .src-delete{display:flex}
+#sources .src-delete-dot{width:28px;height:28px;border-radius:50%;background:#ff3b30;
+  color:#fff;font-size:20px;line-height:28px;text-align:center;flex:none}
+.cydia-bar .back-link,.cydia-edit{min-width:0;flex:none;min-height:44px;
+  display:inline-flex;align-items:center}
+.cydia-bar h1{min-width:0;overflow-wrap:anywhere}
+.pkg-tools{margin:0 14px 14px}
+.pkg-search-row{display:flex;gap:8px;flex-wrap:wrap}
+.pkg-search-row input[type="search"]{flex:1 1 200px;min-width:0;min-height:44px;
+  border-radius:10px;border:.5px solid #c8c7cc;background:#fff;color:#000;
+  padding:0 14px;font-size:16px}
+.pkg-clear{min-height:44px}
+.pkg-filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pkg-chip{border:.5px solid #c8c7cc;border-radius:999px;background:#fff;color:#007aff;
+  min-height:44px;padding:0 16px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.pkg-chip[aria-pressed="true"]{background:#007aff;color:#fff;border-color:#007aff}
+.pkg-count{margin:10px 2px 0;font-size:13px;color:#5f5f66}
+.pkg-search-label{display:block;margin:0 2px 8px;font-size:13px;color:#5f5f66}
+.pkg-hint{margin:8px 2px 0;font-size:12.5px;color:#5f5f66}
+.pkg-empty{border:.5px solid #c8c7cc;background:#fff;padding:22px 18px;margin-bottom:14px;
+  text-align:center;color:#000}
+.pkg-empty strong{display:block;font-size:17px;margin-bottom:6px;overflow-wrap:anywhere}
+.pkg-empty p{margin:0 auto 14px;font-size:14.5px;line-height:1.5;color:#5f5f66;max-width:420px}
+.pkg-skel{display:block;margin-top:6px}
+.pkg-skel i{display:block;height:12px;border-radius:6px;background:#e3e3e8;margin-top:7px;
+  max-width:340px;animation:pkg-pulse 1.2s ease-in-out infinite}
+.pkg-skel i.short{max-width:180px}
+.pkg-skel-card{border:.5px solid #c8c7cc;background:#fff;padding:16px 14px;color:#000}
+.pkg-skel-card .pkg-skel i{height:14px}
+@keyframes pkg-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pkg-skel i{animation:none}}
+.pkg-detail-tools{padding:10px 12px;border-bottom:.5px solid #c8c7cc;background:#fff}
+.pkg-detail-tools input[type="search"]{width:100%;min-height:44px;border-radius:10px;
+  border:.5px solid #c8c7cc;background:#f2f2f7;color:#000;padding:0 14px;font-size:16px}
+.pkg-detail-tools .pkg-filters{margin-top:10px}
+.pkg-file-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.pkg-file-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;
+  border-radius:8px;background:#e9e9eb;color:#007aff;font-size:14.5px;font-weight:600;
+  cursor:pointer}
+.pkg-file-btn:focus-within{outline:3px solid #007aff;outline-offset:2px}
+.pkg-file-name{font-size:13.5px;color:#5f5f66;overflow-wrap:anywhere;min-width:0;flex:1}
+.pkg-file-thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;
+  border:.5px solid #c8c7cc}
+.pkg-required{color:#c81e1e;font-weight:700}
+#sources .pkg-no-icon{background:#fff1f0;color:#c81e1e;border:1px solid #f3b8b3;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:11px;font-weight:700;line-height:1.15;padding:3px;flex:none}
+#sources .pkg-icon-skel{background:#e3e3e8;flex:none;
+  animation:pkg-pulse 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#sources .pkg-icon-skel{animation:none}}
+.src-undo{margin-left:10px;min-height:40px}
+#sources .src-form-grid{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+#sources .src-field input,#sources .src-field select,#sources .src-field textarea{min-width:0}
+#sources .src-add-row input[type="url"]{flex:1 1 200px;min-width:0;min-height:44px;font-size:16px}
+#sources .src-field input,#sources .src-field select,#sources .src-field textarea{font-size:16px}
+#sources .src-remove{min-height:44px}
+#sources .src-install-opts{flex-wrap:wrap}
+@media(max-width:560px){
+  #sources .src-panel{border-radius:0;padding:0 0 18px}
+  #sources .src-app{flex-wrap:nowrap}
+  .pkg-tools{margin-left:14px;margin-right:14px}
+}
+@media(max-width:480px){
+  #sources .src-add-row .src-btn{width:100%}
+  .pkg-search-row .pkg-clear{width:100%}
+  #sources .src-code-actions .src-btn{flex:1 1 auto}
+  .cydia-bar{padding:8px 8px}
+}
+@media(max-width:400px){
+  nav.main a{padding:8px 2px;font-size:11px;white-space:nowrap}
+  .nav-themes{padding:8px 2px;font-size:11px}
+  .nav-repo{padding:9px 5px;font-size:11px}
+  .logo .wordmark{font-size:12.5px}
+  html[data-theme="ios6"] .logo .wordmark{font-size:15px}
 }
 </style>
 </head>
@@ -1625,7 +1790,7 @@ html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
     <nav class="main" aria-label="Store">
       <a href="#apps" class="on" id="navApps">Apps</a>
       <a href="#about">About</a>
-      <a href="#sources">Sources</a>
+      <a href="#packages" id="navSources">Packages</a>
       <a href="#publish" class="publish-link" id="navPublish">Publish</a>
     </nav>
     <div class="themes-wrap" id="themesWrap">
@@ -1659,15 +1824,15 @@ html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
     </div>
     <div class="repo-wrap" id="repoWrap">
       <button class="nav-repo" id="addRepoBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="repoPop">Add repo</button>
-      <div class="repo-pop" id="repoPop" role="dialog" aria-label="Add the Storocia source">
-        <h2>Storocia source</h2>
+      <div class="repo-pop" id="repoPop" role="dialog" aria-label="Add the Storocia repo">
+        <h2>Add the Storocia repo</h2>
         <div class="repo-url">
           <code id="repoUrl">https://storocia.us.ci/</code>
           <button class="btn" id="copyRepo" type="button">Copy</button>
         </div>
         <ol class="steps">
           <li><b class="n">1</b><span>Open your package manager and go to <strong>Sources</strong>.</span></li>
-          <li><b class="n">2</b><span>Tap <strong>Edit → Add</strong> and paste the Storocia source URL.</span></li>
+          <li><b class="n">2</b><span>Tap <strong>Edit → Add</strong> and paste the Storocia repo address.</span></li>
         </ol>
       </div>
     </div>
@@ -1941,41 +2106,91 @@ html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
     </div>
   </section>
 
+  <section id="subscribeSection" aria-labelledby="subscribeHeading">
+    <h2 id="subscribeHeading">Stay in the loop</h2>
+    <p class="subscribe-body">Get occasional updates about services by us. No spam — only when there's something worth sharing.</p>
+    <form class="subscribe-card" id="subscribeForm" novalidate>
+      <div class="subscribe-services">
+        <label class="subscribe-choice" for="subscribeStorocia">
+          <input id="subscribeStorocia" type="checkbox" name="services" value="storocia">
+          <span>Storocia updates</span>
+        </label>
+        <label class="subscribe-choice" for="subscribeKoko">
+          <input id="subscribeKoko" type="checkbox" name="services" value="koko">
+          <span>Koko updates</span>
+        </label>
+      </div>
+      <input class="subscribe-email" id="subscribeEmail" type="email" name="email"
+        placeholder="Email address" aria-label="Email address"
+        autocomplete="email" required aria-required="true">
+      <label class="subscribe-consent" for="subscribeConsent">
+        <input id="subscribeConsent" type="checkbox" name="consent" required aria-required="true">
+        <span>Yes, email me updates about the services I chose. I can unsubscribe at any time.</span>
+      </label>
+      <div id="subscribeTurnstile"></div>
+      <button class="subscribe-btn" id="subscribeSubmit" type="submit">Subscribe</button>
+      <p class="subscribe-status" id="subscribeStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</div>
+<div id="sourcesPage" hidden>
   <section id="sources" aria-labelledby="sourcesHeading">
-    <div class="sec-head"><h2 id="sourcesHeading">Sources</h2></div>
-    <p class="src-intro">Storocia can list apps from other legacy stores too. Add a source by its web address and its apps show up here in their own tab, in that source's own colours.</p>
+    <div class="cydia-bar">
+      <a class="back-link" href="#top">‹ Store</a>
+      <h1 id="sourcesHeading">Packages</h1>
+      <button class="cydia-edit" id="srcEditBtn" type="button" aria-pressed="false" aria-label="Edit your packages">Edit</button>
+    </div>
+    <p class="src-intro">Packages are collections of apps and tweaks from Storocia and other legacy stores. Add a package by its web address, then tap it to see what is inside.</p>
 
     <div class="src-panel">
-      <h3>Your sources</h3>
-      <p class="src-sub">Added sources are remembered on this device.</p>
-      <div class="src-tabs" id="srcTabs" role="tablist" aria-label="Your sources"></div>
-      <div id="srcPanels"></div>
+      <h3>Your packages</h3>
+      <p class="src-sub">Tap a package to see its apps and tweaks. Packages you add are remembered on this device.</p>
+      <div class="pkg-tools" id="pkgTools">
+        <label class="pkg-search-label" for="pkgSearch">Search packages</label>
+        <div class="pkg-search-row">
+          <input id="pkgSearch" type="search" autocomplete="off" spellcheck="false"
+            placeholder="Search by package, app or tweak" aria-describedby="pkgCount">
+          <button class="src-btn src-btn-quiet pkg-clear" id="pkgClear" type="button" hidden>Clear search</button>
+        </div>
+        <div class="pkg-filters" role="group" aria-label="Filter packages">
+          <button class="pkg-chip" type="button" data-pkg-filter="all" aria-pressed="true">All packages</button>
+          <button class="pkg-chip" type="button" data-pkg-filter="ready" aria-pressed="false">Ready</button>
+          <button class="pkg-chip" type="button" data-pkg-filter="loading" aria-pressed="false">Loading</button>
+          <button class="pkg-chip" type="button" data-pkg-filter="error" aria-pressed="false">Couldn’t load</button>
+        </div>
+        <p class="pkg-count" id="pkgCount" role="status" aria-live="polite"></p>
+        <p class="pkg-hint">Tip: press / to search. Press Esc to go back.</p>
+      </div>
+      <div id="srcList"></div>
+      <div id="srcDetail" hidden></div>
+      <h3>Add a package</h3>
       <form id="srcAddForm">
         <div class="src-add-row">
           <input id="srcAddUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false"
-            placeholder="https://example.com/" aria-label="Source URL">
-          <button class="src-btn" type="submit">Add source</button>
+            placeholder="https://example.com/" aria-label="Package address">
+          <button class="src-btn" type="submit">Add a package</button>
         </div>
       </form>
-      <p class="src-status" id="srcAddStatus" role="status" aria-live="polite">Paste a source address and tap Add source. Storocia loads the storocia.json file from that address — the source has to allow other sites to read it (CORS).</p>
+      <p class="src-status" id="srcAddStatus" role="status" aria-live="polite">Paste a package address and tap Add a package. Storocia loads the storocia.json file from that address — the package has to allow other sites to read it (CORS).</p>
     </div>
 
     <div class="src-panel">
-      <h3>Make your own source</h3>
-      <p class="src-sub">Anyone can run a source. No server of your own needed.</p>
+      <h3>Make a package</h3>
+      <p class="src-sub">Anyone can make a package. No server of your own needed.</p>
       <ol class="src-steps">
-        <li><span class="n" aria-hidden="true"></span><span><strong>Build it below.</strong> Fill in the Source maker — no code needed — then download the zip. It contains <strong>storocia.json</strong> (your app list) and <strong>index.html</strong> (a simple page for your source).</span></li>
-        <li><span class="n" aria-hidden="true"></span><span><strong>Put it online.</strong> Upload both files to <strong>GitHub Pages</strong> or <strong>Cloudflare Pages</strong> so storocia.json sits at the root of your site, like <strong>https://example.com/storocia.json</strong>.</span></li>
+        <li><span class="n" aria-hidden="true"></span><span><strong>Build it below.</strong> Pick your options in the Package maker — no code needed — then download the zip. It contains <strong>storocia.json</strong> (your package list) and <strong>index.html</strong> (a simple page for your package). If you chose icon, .deb or .ipa files, they are inside the zip too.</span></li>
+        <li><span class="n" aria-hidden="true"></span><span><strong>Put it online.</strong> Upload everything in the zip to <strong>GitHub Pages</strong> or <strong>Cloudflare Pages</strong>, keeping the folders as they are, so storocia.json sits at the root of your site, like <strong>https://example.com/storocia.json</strong>.</span></li>
         <li><span class="n" aria-hidden="true"></span><span><strong>Allow Storocia to read it.</strong> GitHub Pages already allows this. On Cloudflare Pages, add a <strong>_headers</strong> file with the CORS line shown under the maker.</span></li>
-        <li><span class="n" aria-hidden="true"></span><span><strong>Add it here.</strong> Paste your site address into Add source above and check your apps and colours look right.</span></li>
-        <li><span class="n" aria-hidden="true"></span><span><strong>Share the same address.</strong> People add it in Storocia the same way. In <strong>Cydia, Melder or Zebra</strong> they go to <strong>Sources → Edit → Add</strong> and paste the same address.</span></li>
+        <li><span class="n" aria-hidden="true"></span><span><strong>Add it here.</strong> Paste your site address into Add a package above and check your apps, tweaks and colours look right.</span></li>
+        <li><span class="n" aria-hidden="true"></span><span><strong>Share the same address.</strong> People add it in Storocia under <strong>Packages</strong> the same way. In <strong>Cydia, Melder or Zebra</strong> they go to <strong>Sources → Edit → Add</strong> and paste the same address.</span></li>
       </ol>
-      <p class="src-note">One honest catch: Cydia, Melder and Zebra read apt repo files (Packages, Release and your .deb files), not storocia.json. The same address works in those apps only if your site is also an apt repo. The maker below makes the Storocia listing and page — it does not make the apt files.</p>
+      <p class="src-note">One honest catch: Cydia, Melder and Zebra read apt repo files (Packages, Release and your .deb files), not storocia.json. The same address works in those apps only if your site is also an apt repo. The Package maker below makes the Storocia listing and page — it does not make the apt files.</p>
       <details class="src-details">
         <summary>Example storocia.json</summary>
+        <p class="src-note">In storocia.json, your package details still live under “source” — source.name is the package name and source.icon is its icon or photo. That is just the file format; on Storocia it is called a package.</p>
         <pre class="src-code" id="srcExampleCode">{
   "source": {
-    "name": "My Source",
+    "name": "My Package",
     "icon": "https://example.com/icon.png",
     "theme": { "primary": "#7b3fe4", "background": "#ffffff", "accent": "#ff2d55" },
     "website": "https://example.com/"
@@ -2005,17 +2220,24 @@ html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
     </div>
 
     <div class="src-panel" id="sourceMaker">
-      <h3>Source maker — no code needed</h3>
-      <p class="src-sub">Fill this in and your storocia.json and index.html are written for you underneath, updating as you type.</p>
+      <h3>Package maker — no code needed</h3>
+      <p class="src-sub">Pick your options and your storocia.json and index.html are written for you underneath, updating as you type. An icon or photo is required for your package and for every app or tweak.</p>
       <form id="srcMakerForm">
         <div class="src-form-grid">
-          <label class="src-field">Source name
-            <input id="mkName" type="text" placeholder="My Source" autocomplete="off">
+          <label class="src-field">Package name <span class="pkg-required">(required)</span>
+            <input id="mkName" type="text" placeholder="My Package" autocomplete="off" required>
           </label>
-          <label class="src-field">Icon URL
+          <div class="src-field">
+            <label for="mkIcon">Package icon URL <span class="pkg-required">(required)</span></label>
             <input id="mkIcon" type="url" placeholder="https://example.com/icon.png" autocomplete="off" spellcheck="false">
-          </label>
-          <label class="src-field">Website
+            <span class="pkg-file-row">
+              <label class="pkg-file-btn">Choose icon photo<input id="mkIconFile" class="sr-only" type="file" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+              <img class="pkg-file-thumb" id="mkIconThumb" alt="" hidden>
+              <span class="pkg-file-name" id="mkIconFileName"></span>
+              <button class="src-btn src-btn-quiet" id="mkIconFileRemove" type="button" hidden>Remove photo</button>
+            </span>
+          </div>
+          <label class="src-field">Website (optional)
             <input id="mkWebsite" type="url" placeholder="https://example.com/" autocomplete="off" spellcheck="false">
           </label>
           <label class="src-field">Primary colour
@@ -2028,9 +2250,9 @@ html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
             <span class="src-colour-row"><input id="mkAccentPick" type="color" value="#ff2d55" aria-label="Pick accent colour"><input id="mkAccent" type="text" value="#ff2d55" spellcheck="false" aria-label="Accent colour hex"></span>
           </label>
         </div>
-        <label class="src-check"><input id="mkIncludePage" type="checkbox" checked> Include a simple index.html page for my source</label>
+        <label class="src-check"><input id="mkIncludePage" type="checkbox" checked> Include a simple index.html page for my package</label>
         <div id="mkApps"></div>
-        <button class="src-btn src-btn-quiet" id="mkAddApp" type="button">Add another app</button>
+        <button class="src-btn src-btn-quiet" id="mkAddApp" type="button">Add another app or tweak</button>
       </form>
 
       <div class="src-code-head"><strong>Live preview</strong></div>
@@ -2055,10 +2277,10 @@ html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
       <pre class="src-code" id="mkPageCode"></pre>
 
       <div class="src-code-actions">
-        <button class="src-btn" id="mkDownloadZip" type="button">Download both (.zip)</button>
+        <button class="src-btn" id="mkDownloadZip" type="button">Download package (.zip)</button>
       </div>
       <p class="src-status" id="mkStatus" role="status" aria-live="polite"></p>
-      <p class="src-note">Hosting on Cloudflare Pages? Add a file called _headers next to storocia.json containing this, so Storocia is allowed to read your source:</p>
+      <p class="src-note">Hosting on Cloudflare Pages? Add a file called _headers next to storocia.json containing this, so Storocia is allowed to read your package:</p>
       <pre class="src-code" id="srcHeadersCode">/storocia.json
   Access-Control-Allow-Origin: *</pre>
       <div class="src-code-actions">
@@ -2066,34 +2288,8 @@ html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
       </div>
     </div>
   </section>
-
-  <section id="subscribeSection" aria-labelledby="subscribeHeading">
-    <h2 id="subscribeHeading">Stay in the loop</h2>
-    <p class="subscribe-body">Get occasional updates about services by us. No spam — only when there's something worth sharing.</p>
-    <form class="subscribe-card" id="subscribeForm" novalidate>
-      <div class="subscribe-services">
-        <label class="subscribe-choice" for="subscribeStorocia">
-          <input id="subscribeStorocia" type="checkbox" name="services" value="storocia">
-          <span>Storocia updates</span>
-        </label>
-        <label class="subscribe-choice" for="subscribeKoko">
-          <input id="subscribeKoko" type="checkbox" name="services" value="koko">
-          <span>Koko updates</span>
-        </label>
-      </div>
-      <input class="subscribe-email" id="subscribeEmail" type="email" name="email"
-        placeholder="Email address" aria-label="Email address"
-        autocomplete="email" required aria-required="true">
-      <label class="subscribe-consent" for="subscribeConsent">
-        <input id="subscribeConsent" type="checkbox" name="consent" required aria-required="true">
-        <span>Yes, email me updates about the services I chose. I can unsubscribe at any time.</span>
-      </label>
-      <div id="subscribeTurnstile"></div>
-      <button class="subscribe-btn" id="subscribeSubmit" type="submit">Subscribe</button>
-      <p class="subscribe-status" id="subscribeStatus" role="status" aria-live="polite"></p>
-    </form>
-  </section>
 </div>
+
 </main>
 
 <footer>
@@ -2271,7 +2467,7 @@ document.getElementById('bannerNext').onclick=function(){stepBanner(1);};
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   setInterval(function(){
     if(document.hidden||!state.storefront||state.cat!=='All'||state.q||
-       location.hash==='#publish')return;
+       location.hash==='#publish'||location.hash==='#packages'||location.hash==='#sources')return;
     stepBanner(1);
   },6000);
 }
@@ -2382,7 +2578,7 @@ function openSheet(a){
       closeSheet();
       window.scrollTo({top:0,behavior:'smooth'});
       openRepo();
-      toast('Add the source, then install '+a.name+' from your package manager');
+      toast('Add the repo, then install '+a.name+' from your package manager');
     }else{
       toast(a.name+' is '+(a.status==='testing'?'still in testing':'coming soon')+' — check back after hardware tests');
     }
@@ -2954,13 +3150,17 @@ renderLegacy();
 
 function showPage(){
   var publish = location.hash==='#publish';
-  document.getElementById('storePage').hidden = publish;
-  document.getElementById('storeAbout').hidden = publish;
+  var sources = location.hash==='#packages'||location.hash==='#sources'; /* #sources is the old link, kept working */
+  document.getElementById('storePage').hidden = publish||sources;
+  document.getElementById('storeAbout').hidden = publish||sources;
   document.getElementById('publishPage').hidden = !publish;
-  document.getElementById('navApps').classList.toggle('on',!publish);
+  document.getElementById('sourcesPage').hidden = !sources;
+  document.getElementById('navApps').classList.toggle('on',!publish&&!sources);
+  document.getElementById('navSources').classList.toggle('on',sources);
   document.title = publish ? 'Publish an app — Storocia Legacy Store'
+    : sources ? 'Packages — Storocia Legacy Store'
     : 'Storocia Legacy Store';
-  if(publish){window.scrollTo(0,0);}
+  if(publish||sources){window.scrollTo(0,0);}
   else if(location.hash==='#apps'||location.hash==='#about'||location.hash==='#legacy'){
     var target=document.querySelector(location.hash==='#legacy'?'#apps':location.hash);
     if(target)target.scrollIntoView();
@@ -2978,6 +3178,18 @@ document.querySelectorAll('a[href="#publish"]').forEach(function(link){
     showPage();
     window.scrollTo(0,0);
     var head=document.querySelector('.publish-page-head h1');
+    if(head){head.setAttribute('tabindex','-1');try{head.focus({preventScroll:true});}catch(err){head.focus();}}
+  });
+});
+/* Packages is a page too, like Publish. Old #sources links still work. */
+document.querySelectorAll('a[href="#packages"],a[href="#sources"]').forEach(function(link){
+  link.addEventListener('click',function(e){
+    e.preventDefault();
+    try{if(location.hash!=='#packages'){history.pushState(null,'','#packages');}}
+    catch(err){location.hash='packages';}
+    showPage();
+    window.scrollTo(0,0);
+    var head=document.getElementById('sourcesHeading');
     if(head){head.setAttribute('tabindex','-1');try{head.focus({preventScroll:true});}catch(err){head.focus();}}
   });
 });
@@ -3251,9 +3463,11 @@ render();
 })();
 </script>
 <script>
-/* Sources + no-code source maker. Added locally, awaiting approval.
-   Fetches <source>/storocia.json, validates it, renders text only
-   (never innerHTML from a source), themes each card from the source. */
+/* Packages + no-code package maker. Added locally, awaiting approval.
+   Fetches <package>/storocia.json, validates it, renders text only
+   (never innerHTML from a package), themes each card from the package.
+   The page is called Packages; storocia.json still uses a "source"
+   object (source.name, source.icon) — that is the file format. */
 (function(){
 'use strict';
 function $(id){return document.getElementById(id);}
@@ -3261,10 +3475,25 @@ if(!$('sources'))return;
 
 function isColour(v){return typeof v==='string'&&/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(v.trim());}
 function colour(v,fallback){return isColour(v)?v.trim():fallback;}
+function isDataImage(v){return typeof v==='string'&&
+  /^data:image\/(?:png|jpeg|gif|webp);base64,[a-z0-9+/=]+$/i.test(v.trim());}
 function safeUrl(v,base){
   if(typeof v!=='string'||!v.trim())return '';
-  try{var u=new URL(v.trim(),base||location.href);
+  var raw=v.trim();
+  if(isDataImage(raw))return raw;
+  try{var u=new URL(raw,base||location.href);
     return (u.protocol==='http:'||u.protocol==='https:')?u.href:'';}catch(e){return '';}
+}
+/* For generated files: keep relative paths relative (icons/x.png,
+   debs/x.deb) instead of resolving them against storocia.us.ci. */
+function fileHref(v,base){
+  if(typeof v!=='string'||!v.trim())return '';
+  var raw=v.trim();
+  if(isDataImage(raw))return raw;
+  if(/^(?:https?:)?\/\//i.test(raw))return safeUrl(raw,base);
+  if(/^[a-z][a-z0-9+.-]*:/i.test(raw))return '';
+  if(base)return safeUrl(raw,base);
+  return raw.replace(/^\.\//,'');
 }
 function el(tag,cls,text){var n=document.createElement(tag);
   if(cls)n.className=cls; if(text!=null)n.textContent=text; return n;}
@@ -3285,10 +3514,24 @@ function downloadFile(name,text,type){
   document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
 }
+function skeleton(lines){
+  var s=el('span','pkg-skel');s.setAttribute('aria-hidden','true');
+  for(var i=0;i<(lines||2);i++)s.appendChild(el('i',i?'short':''));
+  return s;
+}
+function emptyState(title,text,buttonText,onButton){
+  var box=el('div','pkg-empty');
+  box.appendChild(el('strong',null,title));
+  box.appendChild(el('p',null,text));
+  if(buttonText){var b=el('button','src-btn src-btn-quiet',buttonText);b.type='button';
+    b.addEventListener('click',onButton);box.appendChild(b);}
+  return box;
+}
 
 /*SRCMAKER-ZIP-BEGIN*/
 /* Minimal store-only ZIP writer (no compression), so the maker can
-   hand over storocia.json + index.html as one .zip with no library. */
+   hand over storocia.json + index.html + chosen icon/.deb/.ipa files
+   as one .zip with no library. Files: {name, text} or {name, bytes}. */
 var CRC_TABLE=null;
 function crc32(bytes){
   if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;
@@ -3297,12 +3540,12 @@ function crc32(bytes){
   for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
   return (crc^0xFFFFFFFF)>>>0;
 }
-function makeZip(files){ /* files: [{name, text}] -> Uint8Array */
+function makeZip(files){
   var enc=new TextEncoder(),chunks=[],central=[],offset=0;
   function u16(v){return [v&255,(v>>>8)&255];}
   function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
   files.forEach(function(f){
-    var name=enc.encode(f.name),data=enc.encode(f.text),crc=crc32(data);
+    var name=enc.encode(f.name),data=f.bytes?f.bytes:enc.encode(f.text),crc=crc32(data);
     var local=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),
       u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
     chunks.push(new Uint8Array(local),name,data);
@@ -3321,44 +3564,90 @@ function makeZip(files){ /* files: [{name, text}] -> Uint8Array */
 }
 /*SRCMAKER-ZIP-END*/
 
-/* ---------- source loading + rendering ---------- */
-function normalizeSourceUrl(input){
+/* ---------- package loading + rendering ---------- */
+function normalizePackageUrl(input,upgradeHttp){
   var raw=String(input||'').trim();
-  if(!raw)throw new Error('Paste a source address first.');
+  if(!raw)throw new Error('Paste a package address first.');
   if(!/^https?:\/\//i.test(raw))raw='https://'+raw;
   var u;try{u=new URL(raw);}catch(e){throw new Error('That does not look like a web address.');}
-  if(u.protocol!=='http:'&&u.protocol!=='https:')throw new Error('Source addresses must start with https://');
+  var local=u.hostname==='localhost'||u.hostname==='127.0.0.1';
+  if(u.protocol==='http:'&&upgradeHttp&&!local)u.protocol='https:';
+  if(u.protocol!=='https:'&&!(u.protocol==='http:'&&local))
+    throw new Error('Package addresses must start with https://');
   u.search='';u.hash='';
   u.pathname=u.pathname.replace(/storocia\.json$/i,'');
   if(u.pathname.slice(-1)!=='/')u.pathname+='/';
   return u.href;
 }
-function validateManifest(data){
+function downloadUrl(v){
+  /* downloads.deb/.ipa may be a string or {url, size, sha256} (SPEC) */
+  if(typeof v==='string')return v;
+  if(v&&typeof v==='object'&&typeof v.url==='string')return v.url;
+  return '';
+}
+function validateManifest(data,base){
   if(!data||typeof data!=='object')throw new Error('storocia.json is not a JSON object.');
+  if(typeof data.formatVersion==='number'&&data.formatVersion>1)
+    throw new Error('This package needs a newer Storocia — update Storocia to open it.');
   if(!data.source||typeof data.source.name!=='string'||!data.source.name.trim())
-    throw new Error('storocia.json needs source.name.');
+    throw new Error('storocia.json needs source.name — the package name.');
+  if(typeof data.source.icon!=='string'||!fileHref(data.source.icon,base))
+    throw new Error('storocia.json needs source.icon — every package needs an icon or photo.');
+  if(data.source.website&&!fileHref(data.source.website,base))
+    throw new Error('storocia.json source.website must be a web address starting with https://');
   if(!Array.isArray(data.apps))throw new Error('storocia.json needs an apps list.');
+  if(data.apps.length>200)
+    throw new Error('This package lists more than 200 apps and tweaks, which Storocia does not open.');
   data.apps.forEach(function(a,i){
     if(!a||typeof a.name!=='string'||!a.name.trim())
-      throw new Error('App '+(i+1)+' in storocia.json needs a name.');});
+      throw new Error('App '+(i+1)+' in storocia.json needs a name.');
+    if(typeof a.icon!=='string'||!fileHref(a.icon,base))
+      throw new Error(a.name+' in storocia.json needs an icon or photo (apps['+i+'].icon).');
+    var d=(a.downloads&&typeof a.downloads==='object')?a.downloads:{};
+    ['deb','ipa'].forEach(function(kind){
+      if(d[kind]!=null&&downloadUrl(d[kind])&&!fileHref(downloadUrl(d[kind]),base))
+        throw new Error(a.name+'’s .'+kind+' download address in storocia.json is not a web address.');});
+  });
   return data;
 }
-function iconNode(url,name,cls){
-  var safe=safeUrl(url);
+function noIconNode(cls){
+  var d=el('span',cls+' pkg-no-icon','No icon');
+  d.setAttribute('role','img');d.setAttribute('aria-label','No icon');
+  return d;
+}
+function iconNode(url,name,cls,state){
+  var safe=fileHref(url);
   if(safe){var img=el('img',cls);img.src=safe;img.alt='';img.loading='lazy';
-    img.onerror=function(){var d=el('span',cls,(name||'?').charAt(0).toUpperCase());
-      if(img.parentNode)img.parentNode.replaceChild(d,img);};
+    img.onerror=function(){
+      if(img.parentNode)img.parentNode.replaceChild(noIconNode(cls),img);};
     return img;}
-  return el('span',cls,(name||'?').charAt(0).toUpperCase());
+  if(state==='loading'){
+    var skel=el('span',cls+' pkg-icon-skel');
+    skel.setAttribute('aria-hidden','true');
+    return skel;
+  }
+  return noIconNode(cls);
+}
+function downloadSize(v){
+  return (v&&typeof v==='object'&&typeof v.size==='number'&&v.size>0)?v.size:0;
+}
+function sizeLabel(bytes){
+  if(!bytes)return '';
+  if(bytes<1024)return bytes+' B';
+  if(bytes<1024*1024)return Math.round(bytes/1024)+' KB';
+  return (bytes/(1024*1024)).toFixed(1).replace(/\.0$/,'')+' MB';
 }
 function appDownloads(app,base){
   var d=(app&&app.downloads&&typeof app.downloads==='object')?app.downloads:{};
-  var out={deb:safeUrl(d.deb,base),ipa:safeUrl(d.ipa,base)};
+  var out={deb:fileHref(downloadUrl(d.deb),base),ipa:fileHref(downloadUrl(d.ipa),base),
+    debSize:downloadSize(d.deb),ipaSize:downloadSize(d.ipa)};
   if(!out.deb&&!out.ipa&&app.download){ /* older single-download manifests */
-    if(String(app.packageType).toLowerCase()==='ipa')out.ipa=safeUrl(app.download,base);
-    else out.deb=safeUrl(app.download,base);}
+    var single=fileHref(downloadUrl(app.download),base);
+    if(String(app.packageType).toLowerCase()==='ipa'){out.ipa=single;out.ipaSize=downloadSize(app.download);}
+    else{out.deb=single;out.debSize=downloadSize(app.download);}}
   return out;
 }
+function txt(v){return (typeof v==='string'||typeof v==='number')?String(v):'';}
 function renderCard(data,base,opts){
   opts=opts||{};
   var src=data.source,theme=src.theme||{};
@@ -3367,7 +3656,7 @@ function renderCard(data,base,opts){
   card.style.setProperty('--src-bg',colour(theme.background,'#ffffff'));
   card.style.setProperty('--src-accent',colour(theme.accent,'#ff2d55'));
   var head=el('div','src-card-head');
-  head.appendChild(iconNode(safeUrl(src.icon,base),src.name,'src-card-icon'));
+  head.appendChild(iconNode(fileHref(src.icon,base),src.name,'src-card-icon'));
   var titles=el('div');
   var nameRow=el('div','src-card-name',src.name);
   if(opts.builtin){nameRow.appendChild(document.createTextNode(' '));
@@ -3378,111 +3667,329 @@ function renderCard(data,base,opts){
   card.appendChild(head);
 
   var actions=el('div','src-card-actions');
-  var copyBtn=el('button','src-btn src-btn-quiet','Copy source URL');copyBtn.type='button';
-  copyBtn.addEventListener('click',function(){copyText(base,opts.statusEl,'Source URL copied.');});
+  var copyBtn=el('button','src-btn src-btn-quiet','Copy package URL');copyBtn.type='button';
+  copyBtn.addEventListener('click',function(){copyText(base,opts.statusEl,'Package URL copied.');});
   actions.appendChild(copyBtn);
-  var site=safeUrl(src.website,base);
+  var site=fileHref(src.website,base);
   if(site){var a=el('a','src-btn src-btn-quiet','Website');a.href=site;
     a.target='_blank';a.rel='noopener';actions.appendChild(a);}
-  if(opts.onRemove){var rm=el('button','src-btn src-btn-quiet','Remove source');rm.type='button';
+  if(opts.onRefresh){var rf=el('button','src-btn src-btn-quiet','Refresh package');rf.type='button';
+    rf.addEventListener('click',opts.onRefresh);actions.appendChild(rf);}
+  if(opts.onRemove){var rm=el('button','src-btn src-btn-quiet','Remove package');rm.type='button';
     rm.addEventListener('click',opts.onRemove);actions.appendChild(rm);}
   card.appendChild(actions);
 
-  if(!data.apps.length){card.appendChild(el('p','src-empty','This source has no apps yet.'));}
+  if(!data.apps.length){
+    card.appendChild(emptyState('This package has no apps or tweaks yet.',
+      'Check back later, or try another package.'));
+    return card;
+  }
   var list=el('ul','src-apps');
+  var rows=[];
   data.apps.forEach(function(app){
     var li=el('li','src-app');
-    li.appendChild(iconNode(safeUrl(app.icon,base),app.name,'src-app-icon'));
+    li.setAttribute('data-category',txt(app.category)||'Other');
+    li.setAttribute('data-search',([app.name,txt(app.category),txt(app.bundle),
+      txt(app.description),src.name].filter(Boolean).join(' ')).toLowerCase());
+    li.appendChild(iconNode(fileHref(app.icon,base),app.name,'src-app-icon'));
     var main=el('div','src-app-main');
     var downloads=appDownloads(app,base);
     main.appendChild(el('div','src-app-name',app.name));
+    main.appendChild(el('div','src-app-from','from '+src.name+(txt(app.category)?' ('+txt(app.category)+')':'')));
     var meta=[];
-    if(app.version)meta.push('Version '+app.version);
-    if(app.minOS)meta.push('iOS '+app.minOS+'+');
-    if(app.arch)meta.push(app.arch);
-    if(app.category)meta.push(app.category);
-    var dlKinds=[];if(downloads.deb)dlKinds.push('.deb');if(downloads.ipa)dlKinds.push('.ipa');
+    if(txt(app.version))meta.push('Version '+txt(app.version));
+    if(txt(app.minOS))meta.push('iOS '+txt(app.minOS)+'+');
+    if(txt(app.arch))meta.push(txt(app.arch));
+    var dlKinds=[];
+    if(downloads.deb)dlKinds.push('.deb'+(downloads.debSize?' '+sizeLabel(downloads.debSize):''));
+    if(downloads.ipa)dlKinds.push('.ipa'+(downloads.ipaSize?' '+sizeLabel(downloads.ipaSize):''));
     if(dlKinds.length)meta.push(dlKinds.join(' + '));
-    if(app.bundle)meta.push(app.bundle);
+    if(txt(app.bundle))meta.push(txt(app.bundle));
     if(meta.length)main.appendChild(el('div','src-app-meta',meta.join(' · ')));
-    if(app.description)main.appendChild(el('div','src-app-desc',app.description));
+    if(txt(app.description))main.appendChild(el('div','src-app-desc',txt(app.description)));
     li.appendChild(main);
     if(downloads.deb&&downloads.ipa){
       var wrap=el('span','src-install');
       var pick=el('button','src-btn src-app-get','GET');pick.type='button';
       pick.setAttribute('aria-expanded','false');
-      var opts=el('span','src-install-opts');opts.hidden=true;
+      pick.setAttribute('aria-haspopup','true');
+      pick.setAttribute('aria-label','Get '+app.name+' — choose .deb or .ipa');
+      var opts2=el('span','src-install-opts');opts2.hidden=true;
       [['Install .deb',downloads.deb],['Install .ipa',downloads.ipa]].forEach(function(o){
         var link=el('a','src-btn src-btn-quiet',o[0]);link.href=o[1];link.rel='noopener';
-        opts.appendChild(link);});
+        opts2.appendChild(link);});
       pick.addEventListener('click',function(){
-        opts.hidden=!opts.hidden;
-        pick.setAttribute('aria-expanded',opts.hidden?'false':'true');});
-      wrap.appendChild(pick);wrap.appendChild(opts);li.appendChild(wrap);
+        opts2.hidden=!opts2.hidden;
+        pick.setAttribute('aria-expanded',opts2.hidden?'false':'true');});
+      wrap.addEventListener('keydown',function(ev){
+        if(ev.key==='Escape'&&!opts2.hidden){opts2.hidden=true;
+          pick.setAttribute('aria-expanded','false');pick.focus();}});
+      wrap.appendChild(pick);wrap.appendChild(opts2);li.appendChild(wrap);
     }else if(downloads.deb||downloads.ipa){
       var get=el('a','src-btn src-app-get','GET');
-      get.href=downloads.deb||downloads.ipa;get.rel='noopener';li.appendChild(get);
+      get.href=downloads.deb||downloads.ipa;get.rel='noopener';
+      get.setAttribute('aria-label','Get '+app.name);
+      li.appendChild(get);
     }
-    list.appendChild(li);
+    rows.push(li);list.appendChild(li);
   });
-  if(data.apps.length)card.appendChild(list);
+
+  if(opts.searchable){
+    var tools=el('div','pkg-detail-tools');
+    var label=el('label','sr-only','Search in this package');
+    var input=el('input');input.type='search';input.autocomplete='off';input.spellcheck=false;
+    input.placeholder='Search apps and tweaks';
+    label.htmlFor=input.id='pkgDetailSearch';
+    tools.appendChild(label);tools.appendChild(input);
+    var cats=[];data.apps.forEach(function(app){
+      var c=txt(app.category)||'Other';if(cats.indexOf(c)<0)cats.push(c);});
+    var activeCat='All',chips=[];
+    if(cats.length>1){
+      var filters=el('div','pkg-filters');filters.setAttribute('role','group');
+      filters.setAttribute('aria-label','Filter by category');
+      ['All'].concat(cats).forEach(function(c){
+        var chip=el('button','pkg-chip',c);chip.type='button';
+        chip.setAttribute('aria-pressed',c==='All'?'true':'false');
+        chip.addEventListener('click',function(){activeCat=c;
+          chips.forEach(function(x){x.setAttribute('aria-pressed',x===chip?'true':'false');});
+          applyFilter();});
+        chips.push(chip);filters.appendChild(chip);});
+      tools.appendChild(filters);
+    }
+    var count=el('p','pkg-count');count.setAttribute('role','status');
+    count.setAttribute('aria-live','polite');tools.appendChild(count);
+    var none=emptyState('Nothing in this package matches your search.',
+      'Try a different search, or clear it to see everything in this package.',
+      'Clear search',function(){input.value='';activeCat='All';
+        chips.forEach(function(x,i){x.setAttribute('aria-pressed',i===0?'true':'false');});
+        applyFilter();input.focus();});
+    none.hidden=true;
+    function applyFilter(){
+      var q=input.value.trim().toLowerCase(),shown=0;
+      rows.forEach(function(li){
+        var ok=(activeCat==='All'||li.getAttribute('data-category')===activeCat)&&
+          (!q||li.getAttribute('data-search').indexOf(q)>=0);
+        li.hidden=!ok;if(ok)shown++;});
+      count.textContent=shown+' of '+rows.length+(rows.length===1?' app or tweak':' apps and tweaks');
+      none.hidden=shown!==0;list.hidden=shown===0;
+    }
+    input.addEventListener('input',applyFilter);
+    input.addEventListener('keydown',function(ev){
+      if(ev.key==='Escape'&&input.value){input.value='';applyFilter();ev.stopPropagation();}});
+    card.appendChild(tools);
+    card.appendChild(list);card.appendChild(none);
+    applyFilter();
+  }else{
+    card.appendChild(list);
+  }
   return card;
 }
 
-var tabsEl=$('srcTabs'),panelsEl=$('srcPanels'),addStatus=$('srcAddStatus');
-var entries=[],selectedId=null,nextId=1;
+var listEl=$('srcList'),detailEl=$('srcDetail'),addStatus=$('srcAddStatus');
+var entries=[],openId=null,nextId=1;
+var pkgQuery='',pkgFilter='all',focusAfterRender=null;
 function persist(){
   try{localStorage.setItem('storocia-sources-v1',JSON.stringify(
     entries.filter(function(e){return !e.builtin;}).map(function(e){return e.base;})));}catch(e){}
 }
-function renderTabs(){
-  tabsEl.textContent='';panelsEl.textContent='';
-  entries.forEach(function(entry){
-    var tab=el('button','src-tab',entry.label);tab.type='button';tab.setAttribute('role','tab');
-    tab.setAttribute('aria-selected',entry.id===selectedId?'true':'false');
-    tab.addEventListener('click',function(){selectedId=entry.id;renderTabs();});
-    tabsEl.appendChild(tab);
-    if(entry.id!==selectedId)return;
-    if(entry.state==='loading')panelsEl.appendChild(el('p','src-status','Loading '+entry.base+' …'));
-    else if(entry.state==='error'){
+function entryMatches(entry){
+  if(pkgFilter!=='all'&&entry.state!==pkgFilter)return false;
+  if(!pkgQuery)return true;
+  var hay=[entry.label,entry.base];
+  if(entry.data){hay.push(entry.data.source.name);
+    entry.data.apps.forEach(function(a){
+      hay.push(a.name,txt(a.category),txt(a.bundle),txt(a.description));});}
+  var text=hay.filter(Boolean).join(' ').toLowerCase();
+  return pkgQuery.toLowerCase().split(/\s+/).every(function(word){
+    return text.indexOf(word)>=0;});
+}
+function clearPkgSearch(focus){
+  pkgQuery='';pkgFilter='all';
+  var input=$('pkgSearch');if(input)input.value='';
+  document.querySelectorAll('[data-pkg-filter]').forEach(function(chip){
+    chip.setAttribute('aria-pressed',
+      chip.getAttribute('data-pkg-filter')==='all'?'true':'false');});
+  var clear=$('pkgClear');if(clear)clear.hidden=true;
+  renderSources();
+  if(focus&&input)input.focus();
+}
+function renderSources(){
+  /* keep keyboard focus when a loading package finishes and re-renders */
+  var active=document.activeElement,restoreFocus=null;
+  if(active&&detailEl.contains(active)&&active.classList.contains('src-back'))
+    restoreFocus='back';
+  else if(active&&listEl.contains(active)){
+    var rowEl=active.closest?active.closest('[data-entry-id]'):null;
+    if(rowEl)restoreFocus=rowEl.getAttribute('data-entry-id');
+    else if(active.classList.contains('src-delete'))
+      restoreFocus='delete:'+active.getAttribute('aria-label');
+  }
+  listEl.textContent='';detailEl.textContent='';
+  var open=entries.filter(function(e){return e.id===openId;})[0];
+  listEl.hidden=!!open;detailEl.hidden=!open;
+  var tools=$('pkgTools');if(tools)tools.hidden=!!open;
+  if(!open){
+    var shown=entries.filter(entryMatches);
+    var count=$('pkgCount');
+    if(count)count.textContent=(shown.length===1&&entries.length===1)?'1 package':
+      shown.length+' of '+entries.length+' packages';
+    if(!shown.length){
+      listEl.appendChild(emptyState(
+        pkgQuery?'No packages match “'+pkgQuery+'”.':'No packages here yet.',
+        pkgQuery?'Try a different search, or clear it to see every package.':
+          'Add a package by its web address below.',
+        (pkgQuery||pkgFilter!=='all')?'Clear search and filters':null,
+        function(){clearPkgSearch(true);}));
+    }else{
+      var ul=el('ul','src-repo-list');
+      shown.forEach(function(entry){
+        var li=el('li');var row=el('button','src-repo-row');row.type='button';
+        row.setAttribute('data-entry-id',String(entry.id));
+        var iconUrl=entry.data?fileHref(entry.data.source.icon,entry.base):'';
+        var icon=iconNode(iconUrl,entry.label,'src-repo-icon',entry.state);
+        if(entry.data&&entry.data.source.theme&&icon.tagName==='IMG')
+          icon.style.background=colour(entry.data.source.theme.primary,'#7b3fe4');
+        row.appendChild(icon);
+        var main=el('span','src-repo-main');
+        var nameRow=el('span','src-repo-name',entry.label);
+        if(entry.builtin){nameRow.appendChild(document.createTextNode(' '));
+          nameRow.appendChild(el('span','src-badge','Built in'));}
+        main.appendChild(nameRow);
+        main.appendChild(el('span','src-repo-url',entry.base));
+        var stateText='';
+        if(entry.state==='loading'){stateText='Loading…';
+          main.appendChild(skeleton(2));
+          main.appendChild(el('span','src-repo-state','Loading…'));}
+        else if(entry.state==='error'){stateText="Couldn't load";
+          main.appendChild(el('span','src-repo-state err',"Couldn't load — tap for details"));}
+        else if(entry.data){var n=entry.data.apps.length;
+          stateText=n+(n===1?' app or tweak':' apps and tweaks');
+          main.appendChild(el('span','src-repo-state',stateText));}
+        row.appendChild(main);
+        var chev=el('span','src-chevron','›');chev.setAttribute('aria-hidden','true');
+        row.appendChild(chev);
+        row.setAttribute('aria-label',entry.label+', '+entry.base+(stateText?', '+stateText:''));
+        row.addEventListener('click',function(){
+          openId=entry.id;focusAfterRender='back';renderSources();});
+        if(!entry.builtin){
+          var del=el('button','src-delete');del.type='button';
+          var dot=el('span','src-delete-dot','−');dot.setAttribute('aria-hidden','true');
+          del.appendChild(dot);
+          del.setAttribute('aria-label','Remove package '+entry.label);
+          del.addEventListener('click',function(){askRemoveEntry(entry);});
+          li.appendChild(del);
+        }
+        li.appendChild(row);ul.appendChild(li);
+      });
+      listEl.appendChild(ul);
+    }
+  }else{
+    var back=el('button','src-back','‹ Your packages');back.type='button';
+    back.addEventListener('click',function(){
+      openId=null;focusAfterRender=open.id;renderSources();});
+    detailEl.appendChild(back);
+    if(open.state==='loading'){
+      var skelCard=el('div','pkg-skel-card');
+      skelCard.appendChild(el('div','src-card-name',open.label));
+      skelCard.appendChild(el('div','src-card-url',open.base));
+      skelCard.appendChild(skeleton(3));
+      skelCard.appendChild(el('p','src-status','Loading '+open.base+' …'));
+      detailEl.appendChild(skelCard);
+    }else if(open.state==='error'){
       var box=el('div','src-card');
-      box.appendChild(el('div','src-card-name',entry.label));
-      box.appendChild(el('div','src-card-url',entry.base));
-      box.appendChild(el('p','src-empty',entry.error));
+      var head2=el('div','src-card-head');
+      head2.appendChild(iconNode('',open.label,'src-card-icon'));
+      var titles2=el('div');
+      titles2.appendChild(el('div','src-card-name',open.label));
+      titles2.appendChild(el('div','src-card-url',open.base));
+      head2.appendChild(titles2);box.appendChild(head2);
+      box.appendChild(emptyState("This package couldn't load.",open.error));
       var acts=el('div','src-card-actions');
       var retry=el('button','src-btn','Try again');retry.type='button';
-      retry.addEventListener('click',function(){loadEntry(entry);});
+      retry.addEventListener('click',function(){loadEntry(open);});
       acts.appendChild(retry);
-      if(!entry.builtin){var rm=el('button','src-btn src-btn-quiet','Remove source');rm.type='button';
-        rm.addEventListener('click',function(){removeEntry(entry);});acts.appendChild(rm);}
-      box.appendChild(acts);panelsEl.appendChild(box);
+      if(!open.builtin){var rm=el('button','src-btn src-btn-quiet','Remove package');rm.type='button';
+        rm.addEventListener('click',function(){askRemoveEntry(open);});acts.appendChild(rm);}
+      box.appendChild(acts);detailEl.appendChild(box);
     }else{
-      panelsEl.appendChild(renderCard(entry.data,entry.base,{
-        builtin:entry.builtin,statusEl:addStatus,
-        onRemove:entry.builtin?null:function(){removeEntry(entry);}}));
+      detailEl.appendChild(renderCard(open.data,open.base,{
+        builtin:open.builtin,statusEl:addStatus,searchable:true,
+        onRefresh:function(){loadEntry(open);},
+        onRemove:open.builtin?null:function(){askRemoveEntry(open);}}));
     }
-  });
+  }
+  if(focusAfterRender==null&&restoreFocus!=null)focusAfterRender=restoreFocus;
+  if(focusAfterRender!=null){
+    var target=null;
+    if(focusAfterRender==='back')target=detailEl.querySelector('.src-back');
+    else if(focusAfterRender==='search')target=$('pkgSearch');
+    else if(focusAfterRender==='edit')target=$('srcEditBtn');
+    else if(typeof focusAfterRender==='string'&&focusAfterRender.indexOf('delete:')===0)
+      target=listEl.querySelector('.src-delete[aria-label="'+
+        focusAfterRender.slice(7).replace(/"/g,'')+'"]');
+    else target=listEl.querySelector('[data-entry-id="'+focusAfterRender+'"]');
+    focusAfterRender=null;
+    if(target)target.focus();
+  }
+}
+function askRemoveEntry(entry){
+  if(entry.builtin)return;
+  addStatus.textContent='Remove package '+entry.label+' ('+entry.base+
+    ')? This only removes it from this device.';
+  addStatus.className='src-status';
+  var keep=el('button','src-btn src-btn-quiet src-undo','Keep package');keep.type='button';
+  var yes=el('button','src-btn src-undo','Remove package');yes.type='button';
+  keep.addEventListener('click',function(){
+    addStatus.textContent='Package kept: '+entry.label;
+    addStatus.className='src-status';
+    var row=listEl.querySelector('[data-entry-id="'+entry.id+'"]');
+    if(row&&!listEl.hidden)row.focus();});
+  yes.addEventListener('click',function(){removeEntry(entry);});
+  addStatus.appendChild(keep);addStatus.appendChild(yes);
+  addStatus.scrollIntoView({block:'nearest'});
+  keep.focus();
 }
 function removeEntry(entry){
+  if(entry.builtin)return;
+  var index=entries.indexOf(entry);
   entries=entries.filter(function(e){return e!==entry;});
-  if(selectedId===entry.id)selectedId=entries.length?entries[0].id:null;
-  persist();renderTabs();
-  addStatus.textContent='Removed '+entry.base;addStatus.className='src-status';
+  if(openId===entry.id)openId=null;
+  persist();renderSources();
+  addStatus.textContent='Removed package '+entry.label+' ('+entry.base+').';
+  addStatus.className='src-status';
+  var undo=el('button','src-btn src-btn-quiet src-undo','Undo');undo.type='button';
+  undo.addEventListener('click',function(){
+    entries.splice(Math.min(index,entries.length),0,entry);
+    persist();renderSources();
+    addStatus.textContent='Package restored: '+entry.label;
+    addStatus.className='src-status ok';
+    var row=listEl.querySelector('[data-entry-id="'+entry.id+'"]');
+    if(row)row.focus();
+  });
+  addStatus.appendChild(undo);
+  undo.focus();
 }
 function loadEntry(entry){
-  entry.state='loading';renderTabs();
+  entry.state='loading';renderSources();
   var manifest=entry.builtin?'storocia.json':entry.base+'storocia.json';
-  fetch(manifest,{headers:{'Accept':'application/json'}}).then(function(res){
+  var controller=(typeof AbortController!=='undefined')?new AbortController():null;
+  var timer=controller?setTimeout(function(){controller.abort();},15000):null;
+  fetch(manifest,{headers:{'Accept':'application/json'},
+    signal:controller?controller.signal:undefined}).then(function(res){
+    if(timer)clearTimeout(timer);
     if(!res.ok)throw new Error('No storocia.json found there (HTTP '+res.status+').');
     return res.json().catch(function(){throw new Error('storocia.json there is not valid JSON.');});
   }).then(function(data){
-    entry.data=validateManifest(data);entry.label=entry.data.source.name;entry.state='ready';
-    renderTabs();
+    entry.data=validateManifest(data,entry.base);entry.label=entry.data.source.name;entry.state='ready';
+    renderSources();
   }).catch(function(err){
+    if(timer)clearTimeout(timer);
     entry.state='error';
-    entry.error=(err&&err.message&&!/fetch|network/i.test(err.message))?err.message:
-      'Could not load that source. Check the address is right and the site allows other sites to read storocia.json (CORS).';
-    renderTabs();
+    entry.error=(err&&err.name==='AbortError')?
+      'That package took too long to load. Check the address and try again.':
+      (err&&err.message&&!/fetch|network/i.test(err.message))?err.message:
+      'Could not load that package. Check the address is right and the site allows other sites to read storocia.json (CORS).';
+    renderSources();
   });
 }
 function addEntry(base,builtin,label){
@@ -3490,23 +3997,71 @@ function addEntry(base,builtin,label){
   entries.push(entry);return entry;
 }
 var builtinEntry=addEntry('https://storocia.us.ci/',true,'Storocia');
-selectedId=builtinEntry.id;
-try{(JSON.parse(localStorage.getItem('storocia-sources-v1')||'[]')||[]).forEach(function(base){
-  try{addEntry(normalizeSourceUrl(base),false);}catch(e){}});}catch(e){}
-renderTabs();
+try{var savedPackages=JSON.parse(localStorage.getItem('storocia-sources-v1')||'[]');
+  (Array.isArray(savedPackages)?savedPackages:[]).forEach(function(base){
+  try{if(typeof base==='string')addEntry(normalizePackageUrl(base,true),false);}catch(e){}});}catch(e){}
+renderSources();
 entries.slice().forEach(loadEntry);
 
+/* search + filter */
+var pkgSearch=$('pkgSearch'),pkgClear=$('pkgClear');
+if(pkgSearch)pkgSearch.addEventListener('input',function(){
+  pkgQuery=pkgSearch.value.trim();
+  if(pkgClear)pkgClear.hidden=!pkgQuery;
+  renderSources();
+});
+if(pkgClear)pkgClear.addEventListener('click',function(){
+  pkgQuery='';pkgSearch.value='';pkgClear.hidden=true;renderSources();pkgSearch.focus();});
+document.querySelectorAll('[data-pkg-filter]').forEach(function(chip){
+  chip.addEventListener('click',function(){
+    pkgFilter=chip.getAttribute('data-pkg-filter');
+    document.querySelectorAll('[data-pkg-filter]').forEach(function(x){
+      x.setAttribute('aria-pressed',x===chip?'true':'false');});
+    renderSources();
+  });
+});
+/* keyboard: / searches, Esc goes back (or clears the search first) */
+document.addEventListener('keydown',function(ev){
+  var page=$('sourcesPage');
+  if(!page||page.hidden)return;
+  var tag=(ev.target&&ev.target.tagName||'').toLowerCase();
+  var typing=tag==='input'||tag==='textarea'||tag==='select'||ev.target.isContentEditable;
+  if(ev.key==='/'&&!typing){
+    ev.preventDefault();
+    if(openId!=null){openId=null;renderSources();}
+    if(pkgSearch)pkgSearch.focus();
+  }else if(ev.key==='Escape'){
+    if(ev.target===pkgSearch&&pkgQuery){
+      pkgQuery='';pkgSearch.value='';if(pkgClear)pkgClear.hidden=true;renderSources();
+    }else if(openId!=null&&!typing){
+      var was=openId;openId=null;focusAfterRender=was;renderSources();
+    }
+  }
+});
+
+var editBtn=$('srcEditBtn');
+if(editBtn)editBtn.addEventListener('click',function(){
+  var editing=$('sources').classList.toggle('editing');
+  editBtn.textContent=editing?'Done':'Edit';
+  editBtn.setAttribute('aria-pressed',editing?'true':'false');
+  editBtn.setAttribute('aria-label',editing?'Done editing your packages':'Edit your packages');
+  if(editing){openId=null;renderSources();
+    var first=listEl.querySelector('.src-delete');
+    if(first)first.focus();}
+});
 $('srcAddForm').addEventListener('submit',function(ev){
   ev.preventDefault();
   var base;
-  try{base=normalizeSourceUrl($('srcAddUrl').value);}
+  try{base=normalizePackageUrl($('srcAddUrl').value);}
   catch(err){addStatus.textContent=err.message;addStatus.className='src-status err';return;}
   var existing=entries.filter(function(e){return e.base===base;})[0];
-  if(existing){selectedId=existing.id;renderTabs();
-    addStatus.textContent='That source is already added.';addStatus.className='src-status';return;}
-  var entry=addEntry(base,false);selectedId=entry.id;persist();loadEntry(entry);
+  if(existing){openId=existing.id;focusAfterRender='back';renderSources();
+    addStatus.textContent='That package is already added — here it is.';
+    addStatus.className='src-status';return;}
+  var entry=addEntry(base,false);openId=entry.id;focusAfterRender='back';
+  persist();loadEntry(entry);
   $('srcAddUrl').value='';
-  addStatus.textContent='Adding '+base+' …';addStatus.className='src-status';
+  addStatus.textContent='Adding package '+base+' …';addStatus.className='src-status';
 });
 
 /* ---------- example + _headers helpers ---------- */
@@ -3517,10 +4072,11 @@ $('srcExampleDownload').addEventListener('click',function(){
 $('srcHeadersCopy').addEventListener('click',function(){
   copyText($('srcHeadersCode').textContent,$('mkStatus'),'_headers copied.');});
 
-/* ---------- no-code source maker ---------- */
+/* ---------- no-code package maker ---------- */
 var CATEGORIES=['Tweaks','Browsers','Games','Utilities','Themes','TVs','Other'];
 var ARCHES=['armv7','arm64','armv7 + arm64','iphoneos-arm'];
 var MIN_OS=['5','6','7','8','9','10'];
+var pkgIconFile=null;
 function field(labelText,control){
   var lab=el('label','src-field',labelText);lab.appendChild(control);return lab;}
 function textInput(key,placeholder,type){
@@ -3530,20 +4086,105 @@ function selectInput(key,options){
   var s=el('select');s.setAttribute('data-k',key);
   options.forEach(function(o){var opt=el('option',null,o[1]);opt.value=o[0];s.appendChild(opt);});
   return s;}
+function slug(v){return String(v||'app').toLowerCase().replace(/[^a-z0-9]+/g,'-')
+  .replace(/^-+|-+$/g,'')||'app';}
+function safeFileName(name){return String(name||'file').replace(/[^\w.+-]+/g,'_');}
+function fileExt(name){var m=/\.([a-z0-9]+)$/i.exec(name||'');return m?m[1].toLowerCase():'';}
+function makerStatus(msg,cls){
+  var s=$('mkStatus');
+  if(s.textContent!==msg)s.textContent=msg;
+  s.className='src-status'+(cls?' '+cls:'');
+}
+function readChosenFile(file,kind,done){
+  var ext=fileExt(file.name);
+  if(kind==='icon'&&['png','jpg','jpeg','gif','webp'].indexOf(ext)<0){
+    makerStatus('Choose an icon photo as a PNG, JPG, GIF or WebP file.','err');return;}
+  if(kind==='deb'&&ext!=='deb'){
+    makerStatus('Choose a .deb file, or paste its download address instead.','err');return;}
+  if(kind==='ipa'&&ext!=='ipa'){
+    makerStatus('Choose a .ipa file, or paste its download address instead.','err');return;}
+  if(kind==='icon'&&file.size>5*1024*1024){
+    makerStatus('That photo is too big — choose one under 5 MB.','err');return;}
+  if(kind!=='icon'&&file.size>100*1024*1024){
+    makerStatus('That file is too big here — choose one under 100 MB, or paste its download address instead.','err');return;}
+  var reader=new FileReader();
+  reader.onload=function(){
+    var chosen={name:file.name,ext:ext,bytes:new Uint8Array(reader.result),dataUrl:''};
+    if(kind==='icon'){
+      var r2=new FileReader();
+      r2.onload=function(){chosen.dataUrl=String(r2.result||'');done(chosen);};
+      r2.onerror=function(){done(chosen);};
+      r2.readAsDataURL(file);
+    }else done(chosen);
+  };
+  reader.onerror=function(){makerStatus('That file could not be read. Try choosing it again.','err');};
+  reader.readAsArrayBuffer(file);
+}
+/* A "Choose … file" button + chosen name + remove, tied to a URL field.
+   Choosing a file clears the URL; typing a URL clears the file. */
+function filePicker(kind,accept,buttonText,urlInput,onChange){
+  var wrap=el('span','pkg-file-row');
+  var label=el('label','pkg-file-btn',buttonText);
+  var input=el('input','sr-only');input.type='file';input.accept=accept;
+  label.appendChild(input);wrap.appendChild(label);
+  var thumb=null;
+  if(kind==='icon'){thumb=el('img','pkg-file-thumb');thumb.alt='';thumb.hidden=true;
+    wrap.appendChild(thumb);}
+  var name=el('span','pkg-file-name');wrap.appendChild(name);
+  var remove=el('button','src-btn src-btn-quiet','Remove file');remove.type='button';
+  remove.hidden=true;wrap.appendChild(remove);
+  var api={clear:function(){
+    input.value='';name.textContent='';remove.hidden=true;
+    if(thumb){thumb.hidden=true;thumb.removeAttribute('src');}
+    onChange(null);}};
+  input.addEventListener('change',function(){
+    var file=input.files&&input.files[0];if(!file)return;
+    readChosenFile(file,kind,function(chosen){
+      if(urlInput)urlInput.value='';
+      name.textContent=chosen.name;remove.hidden=false;
+      if(thumb&&chosen.dataUrl){thumb.src=chosen.dataUrl;thumb.hidden=false;}
+      onChange(chosen);updateMaker();
+    });
+  });
+  remove.addEventListener('click',function(){api.clear();updateMaker();});
+  if(urlInput)urlInput.addEventListener('input',function(){
+    if(urlInput.value.trim()&&!remove.hidden)api.clear();});
+  wrap._picker=api;
+  return wrap;
+}
+function complexField(labelText,urlInput,picker){
+  var div=el('div','src-field');
+  div.appendChild(el('span',null,labelText));
+  div.appendChild(urlInput);div.appendChild(picker);
+  return div;
+}
 function appRow(n){
   var row=el('div','src-app-row');
+  row._files={icon:null,deb:null,ipa:null};
   var head=el('div','src-app-row-head');
-  head.appendChild(el('strong',null,'App '+n));
-  var rm=el('button','src-remove','Remove app');rm.type='button';
+  head.appendChild(el('strong',null,'App or tweak '+n));
+  var rm=el('button','src-remove','Remove');rm.type='button';
+  rm.setAttribute('aria-label','Remove app or tweak '+n);
   rm.addEventListener('click',function(){
     if($('mkApps').children.length<=1){
-      $('mkStatus').textContent='Keep at least one app — clear its fields instead.';
-      $('mkStatus').className='src-status err';return;}
-    row.remove();renumberApps();updateMaker();});
+      makerStatus('Keep at least one app or tweak — clear its fields instead.','err');return;}
+    var name=rowValues(row).name;
+    var status=$('mkStatus');
+    status.textContent='Remove '+(name||'this app or tweak')+' from your package?';
+    status.className='src-status';
+    var keep=el('button','src-btn src-btn-quiet src-undo','Keep it');keep.type='button';
+    var yes=el('button','src-btn src-undo','Remove it');yes.type='button';
+    keep.addEventListener('click',function(){updateMaker();rm.focus();});
+    yes.addEventListener('click',function(){
+      row.remove();renumberApps();updateMaker();
+      var add=$('mkAddApp');if(add)add.focus();});
+    status.appendChild(keep);status.appendChild(yes);
+    status.scrollIntoView({block:'nearest'});
+    keep.focus();});
   head.appendChild(rm);row.appendChild(head);
   var grid=el('div','src-form-grid');
-  grid.appendChild(field('App name',textInput('name','My App')));
-  grid.appendChild(field('Bundle ID',textInput('bundle','com.example.myapp')));
+  grid.appendChild(field('App or tweak name (required)',textInput('name','My App')));
+  grid.appendChild(field('Bundle ID (optional)',textInput('bundle','com.example.myapp')));
   grid.appendChild(field('Version',textInput('version','1.0')));
   grid.appendChild(field('Minimum iOS',selectInput('minOS',
     MIN_OS.map(function(v){return [v,'iOS '+v];}))));
@@ -3551,14 +4192,25 @@ function appRow(n){
     ARCHES.map(function(v){return [v,v];}))));
   grid.appendChild(field('Category',selectInput('category',
     CATEGORIES.map(function(v){return [v,v];}))));
-  grid.appendChild(field('Icon URL',textInput('icon','https://example.com/myapp.png','url')));
-  grid.appendChild(field('.deb download URL (optional)',textInput('deb',
-    'https://example.com/debs/com.example.myapp_1.0_iphoneos-arm.deb','url')));
-  grid.appendChild(field('.ipa download URL (optional)',textInput('ipa',
-    'https://example.com/apps/com.example.myapp_1.0.ipa','url')));
+  var iconUrl=textInput('icon','https://example.com/myapp.png','url');
+  iconUrl.setAttribute('aria-label','Icon URL or photo (required)');
+  grid.appendChild(complexField('Icon URL or photo (required)',iconUrl,
+    filePicker('icon','image/png,image/jpeg,image/gif,image/webp',
+      'Choose icon photo',iconUrl,function(f){row._files.icon=f;})));
+  var debUrl=textInput('deb',
+    'https://example.com/debs/com.example.myapp_1.0_iphoneos-arm.deb','url');
+  debUrl.setAttribute('aria-label','.deb download URL (optional)');
+  grid.appendChild(complexField('.deb download URL (optional)',debUrl,
+    filePicker('deb','.deb','Choose .deb file',debUrl,
+      function(f){row._files.deb=f;})));
+  var ipaUrl=textInput('ipa','https://example.com/apps/com.example.myapp_1.0.ipa','url');
+  ipaUrl.setAttribute('aria-label','.ipa download URL (optional)');
+  grid.appendChild(complexField('.ipa download URL (optional)',ipaUrl,
+    filePicker('ipa','.ipa','Choose .ipa file',ipaUrl,
+      function(f){row._files.ipa=f;})));
   row.appendChild(grid);
   var desc=el('textarea');desc.setAttribute('data-k','description');
-  desc.placeholder='What the app does.';
+  desc.placeholder='What the app or tweak does.';
   row.appendChild(field('Description',desc));
   row.querySelector('[data-k="minOS"]').value='9';
   row.querySelector('[data-k="category"]').value='Utilities';
@@ -3566,39 +4218,118 @@ function appRow(n){
 }
 function renumberApps(){
   Array.prototype.forEach.call($('mkApps').children,function(row,i){
-    row.querySelector('.src-app-row-head strong').textContent='App '+(i+1);});
+    row.querySelector('.src-app-row-head strong').textContent='App or tweak '+(i+1);
+    row.querySelector('.src-remove')
+      .setAttribute('aria-label','Remove app or tweak '+(i+1));});
 }
 $('mkApps').appendChild(appRow(1));
 $('mkAddApp').addEventListener('click',function(){
-  $('mkApps').appendChild(appRow($('mkApps').children.length+1));updateMaker();});
+  var row=appRow($('mkApps').children.length+1);
+  $('mkApps').appendChild(row);updateMaker();
+  var first=row.querySelector('[data-k="name"]');if(first)first.focus();});
 
-function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
-  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function makerData(){
-  var apps=Array.prototype.map.call($('mkApps').children,function(row){
-    var app={};
-    row.querySelectorAll('[data-k]').forEach(function(c){app[c.getAttribute('data-k')]=c.value.trim();});
-    var downloads={};
-    if(app.deb)downloads.deb=app.deb;
-    if(app.ipa)downloads.ipa=app.ipa;
-    return {name:app.name||'My App',bundle:app.bundle,version:app.version||'1.0',
-      minOS:app.minOS,arch:app.arch,category:app.category,description:app.description,
-      icon:app.icon,downloads:downloads};
+/* package icon photo picker (next to the URL field in the HTML) */
+(function(){
+  var input=$('mkIconFile'),url=$('mkIcon'),name=$('mkIconFileName'),
+      thumb=$('mkIconThumb'),remove=$('mkIconFileRemove');
+  if(!input)return;
+  function clear(){
+    pkgIconFile=null;input.value='';name.textContent='';remove.hidden=true;
+    thumb.hidden=true;thumb.removeAttribute('src');
+  }
+  input.addEventListener('change',function(){
+    var file=input.files&&input.files[0];if(!file)return;
+    readChosenFile(file,'icon',function(chosen){
+      pkgIconFile=chosen;url.value='';
+      name.textContent=chosen.name;remove.hidden=false;
+      if(chosen.dataUrl){thumb.src=chosen.dataUrl;thumb.hidden=false;}
+      updateMaker();
+    });
   });
-  return {source:{name:$('mkName').value.trim()||'My Source',icon:$('mkIcon').value.trim(),
+  remove.addEventListener('click',function(){clear();updateMaker();});
+  url.addEventListener('input',function(){
+    if(url.value.trim()&&pkgIconFile)clear();});
+})();
+
+function escHtml(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function rowValues(row){
+  var app={};
+  row.querySelectorAll('[data-k]').forEach(function(c){
+    app[c.getAttribute('data-k')]=c.value.trim();});
+  return app;
+}
+function iconPathFor(row,app,i){
+  return 'icons/'+slug(app.bundle||app.name||'app')+'-'+(i+1)+'.'+row._files.icon.ext;
+}
+function makerData(){
+  var apps=Array.prototype.map.call($('mkApps').children,function(row,i){
+    var app=rowValues(row);
+    var downloads={};
+    if(row._files.deb)downloads.deb='debs/'+safeFileName(row._files.deb.name);
+    else if(app.deb)downloads.deb=app.deb;
+    if(row._files.ipa)downloads.ipa='apps/'+safeFileName(row._files.ipa.name);
+    else if(app.ipa)downloads.ipa=app.ipa;
+    return {name:app.name,bundle:app.bundle,version:app.version||'1.0',
+      minOS:app.minOS,arch:app.arch,category:app.category,description:app.description,
+      icon:row._files.icon?iconPathFor(row,app,i):app.icon,downloads:downloads};
+  });
+  return {source:{name:$('mkName').value.trim(),
+    icon:pkgIconFile?'icon.'+pkgIconFile.ext:$('mkIcon').value.trim(),
     theme:{primary:colour($('mkPrimary').value,'#7b3fe4'),
       background:colour($('mkBackground').value,'#ffffff'),
       accent:colour($('mkAccent').value,'#ff2d55')},
     website:$('mkWebsite').value.trim()},apps:apps};
 }
+function chosenFiles(){
+  var files=[];
+  if(pkgIconFile)files.push({name:'icon.'+pkgIconFile.ext,bytes:pkgIconFile.bytes});
+  Array.prototype.forEach.call($('mkApps').children,function(row,i){
+    var app=rowValues(row);
+    if(row._files.icon)files.push({name:iconPathFor(row,app,i),bytes:row._files.icon.bytes});
+    if(row._files.deb)files.push({name:'debs/'+safeFileName(row._files.deb.name),
+      bytes:row._files.deb.bytes});
+    if(row._files.ipa)files.push({name:'apps/'+safeFileName(row._files.ipa.name),
+      bytes:row._files.ipa.bytes});
+  });
+  return files;
+}
+function isWebAddress(v){return /^https?:\/\/[^\s]+\.[^\s]+$/i.test(v||'');}
+function makerProblems(data){
+  var problems=[];
+  if(!data.source.name)problems.push('Add a package name.');
+  if(!data.source.icon)problems.push('Add a package icon or photo.');
+  else if(!pkgIconFile&&!isWebAddress(data.source.icon))
+    problems.push('The package icon address must start with https:// — or choose an icon photo instead.');
+  if(data.source.website&&!isWebAddress(data.source.website))
+    problems.push('The website address must start with https://, or leave it empty.');
+  data.apps.forEach(function(app,i){
+    var row=$('mkApps').children[i],label='App or tweak '+(i+1);
+    if(!app.name)problems.push(label+' needs a name.');
+    if(!app.icon)problems.push(label+' needs an icon or photo.');
+    else if(!(row&&row._files.icon)&&!isWebAddress(app.icon))
+      problems.push(label+'’s icon address must start with https:// — or choose an icon photo instead.');
+    if(app.bundle&&!/^[a-z0-9][a-z0-9.-]*$/i.test(app.bundle))
+      problems.push(label+'’s bundle ID looks wrong — it should look like com.example.myapp.');
+    var d=app.downloads||{};
+    if(!d.deb&&!d.ipa)
+      problems.push(label+' needs a .deb or .ipa download — paste a download address or choose a file.');
+    if(d.deb&&!(row&&row._files.deb)&&!isWebAddress(d.deb))
+      problems.push(label+'’s .deb address must start with https://.');
+    if(d.ipa&&!(row&&row._files.ipa)&&!isWebAddress(d.ipa))
+      problems.push(label+'’s .ipa address must start with https://.');
+  });
+  return problems;
+}
 function makerPage(data){
-  var s=data.source,t=s.theme,site=safeUrl(s.website);
+  var s=data.source,t=s.theme,site=fileHref(s.website);
+  var pkgIcon=fileHref(s.icon);
   var apps=data.apps.map(function(a){
-    var dls=appDownloads(a),icon=safeUrl(a.icon);
+    var dls=appDownloads(a),icon=fileHref(a.icon);
     var meta=[a.version?'Version '+a.version:'',a.minOS?'iOS '+a.minOS+'+':'',
       a.arch,a.category].filter(Boolean).join(' · ');
     return '    <li>\n'+(icon?'      <img src="'+escHtml(icon)+'" alt="">\n':'')+
-      '      <div><strong>'+escHtml(a.name)+'</strong>\n'+
+      '      <div><strong>'+escHtml(a.name||'My App')+'</strong>\n'+
       '      <small>'+escHtml(meta)+'</small>\n'+
       (a.description?'      <p>'+escHtml(a.description)+'</p>\n':'')+'      </div>\n'+
       ((dls.deb&&dls.ipa)?
@@ -3609,20 +4340,22 @@ function makerPage(data){
   }).join('\n');
   return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'+
   '<meta name="viewport" content="width=device-width, initial-scale=1">\n'+
-  '<title>'+escHtml(s.name)+'</title>\n<style>\n'+
+  '<title>'+escHtml(s.name||'My Package')+'</title>\n<style>\n'+
   'body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:'+t.background+
   ';color:#1c1c1e;margin:0;padding:24px 16px}\n'+
   'main{max-width:640px;margin:0 auto}\n'+
   'h1{color:'+t.primary+';margin:0 0 4px}\n'+
+  '.pkg-icon{width:64px;height:64px;border-radius:14px}\n'+
   'ul{list-style:none;padding:0}li{display:flex;gap:12px;align-items:flex-start;'+
   'padding:14px 0;border-top:1px solid rgba(60,60,67,.18)}\n'+
   'li img{width:48px;height:48px;border-radius:12px}\n'+
   'small{color:#6e6e73}p{margin:4px 0 0}\n'+
   '.get{margin-left:auto;background:'+t.accent+';color:#fff;text-decoration:none;'+
   'font-weight:700;border-radius:999px;padding:8px 18px}\n</style>\n</head>\n<body>\n<main>\n'+
-  '  <h1>'+escHtml(s.name)+'</h1>\n'+
+  (pkgIcon?'  <img class="pkg-icon" src="'+escHtml(pkgIcon)+'" alt="">\n':'')+
+  '  <h1>'+escHtml(s.name||'My Package')+'</h1>\n'+
   (site?'  <p><a href="'+escHtml(site)+'">'+escHtml(site)+'</a></p>\n':'')+
-  '  <p>Add this source in Storocia, or in Cydia, Melder or Zebra under Sources.</p>\n'+
+  '  <p>Add this package in Storocia under Packages, or in Cydia, Melder or Zebra under Sources → Edit → Add.</p>\n'+
   '  <ul>\n'+apps+'\n  </ul>\n</main>\n</body>\n</html>\n';
 }
 function updateMaker(){
@@ -3630,10 +4363,31 @@ function updateMaker(){
   $('mkJsonCode').textContent=JSON.stringify(data,null,2);
   var include=$('mkIncludePage').checked;
   $('mkPageCode').textContent=include?makerPage(data):
-    'Tick “Include a simple index.html page” above to generate this file.';
-  $('mkCopyPage').disabled=!include;$('mkDownloadPage').disabled=!include;
-  var preview=$('mkPreview');preview.textContent='';
-  preview.appendChild(renderCard(data,safeUrl(data.source.website)||'https://example.com/',{}));
+    'Tick “Include a simple index.html page for my package” above to generate this file.';
+  /* preview uses the chosen photos directly; the code uses file paths */
+  var preview=JSON.parse(JSON.stringify(data));
+  preview.source.name=preview.source.name||'My Package';
+  if(pkgIconFile&&pkgIconFile.dataUrl)preview.source.icon=pkgIconFile.dataUrl;
+  preview.apps.forEach(function(app,i){
+    app.name=app.name||'My App';
+    var row=$('mkApps').children[i];
+    if(row&&row._files.icon&&row._files.icon.dataUrl)app.icon=row._files.icon.dataUrl;
+  });
+  var previewEl=$('mkPreview');previewEl.textContent='';
+  previewEl.appendChild(renderCard(preview,
+    safeUrl(data.source.website)||'https://example.com/',{}));
+  var problems=makerProblems(data),files=chosenFiles();
+  var ready=!problems.length;
+  $('mkDownloadZip').disabled=!ready;
+  $('mkCopyJson').disabled=!ready||files.length>0;
+  $('mkDownloadJson').disabled=!ready||files.length>0;
+  $('mkCopyPage').disabled=!ready||!include||files.length>0;
+  $('mkDownloadPage').disabled=!ready||!include||files.length>0;
+  if(!ready)makerStatus('Before you can get the code: '+problems.join(' '),'err');
+  else if(files.length)makerStatus(
+    'Ready. Download the package (.zip) — it includes your chosen files. '+
+    'Upload everything in the zip, keeping the folders as they are.','ok');
+  else makerStatus('Ready. Copy the code or download the package (.zip).','ok');
 }
 [['mkPrimaryPick','mkPrimary'],['mkBackgroundPick','mkBackground'],['mkAccentPick','mkAccent']]
 .forEach(function(pair){
@@ -3650,22 +4404,22 @@ $('mkCopyJson').addEventListener('click',function(){
   copyText($('mkJsonCode').textContent,$('mkStatus'),'storocia.json copied.');});
 $('mkDownloadJson').addEventListener('click',function(){
   downloadFile('storocia.json',$('mkJsonCode').textContent+'\n','application/json');
-  $('mkStatus').textContent='storocia.json downloaded.';$('mkStatus').className='src-status ok';});
+  makerStatus('storocia.json downloaded.','ok');});
 $('mkCopyPage').addEventListener('click',function(){
   copyText($('mkPageCode').textContent,$('mkStatus'),'index.html copied.');});
 $('mkDownloadPage').addEventListener('click',function(){
   downloadFile('index.html',$('mkPageCode').textContent,'text/html;charset=utf-8');
-  $('mkStatus').textContent='index.html downloaded.';$('mkStatus').className='src-status ok';});
+  makerStatus('index.html downloaded.','ok');});
 $('mkDownloadZip').addEventListener('click',function(){
   var files=[{name:'storocia.json',text:$('mkJsonCode').textContent+'\n'}];
   if($('mkIncludePage').checked)files.push({name:'index.html',text:$('mkPageCode').textContent});
+  files=files.concat(chosenFiles());
   var blob=new Blob([makeZip(files)],{type:'application/zip'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='storocia-source.zip';
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='storocia-package.zip';
   document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
-  $('mkStatus').textContent=files.length>1?'Zip downloaded — storocia.json and index.html inside.':
-    'Zip downloaded — storocia.json inside.';
-  $('mkStatus').className='src-status ok';
+  makerStatus('Package zip downloaded — upload everything inside it, keeping the folders as they are.','ok');
 });
 })();
 </script>
