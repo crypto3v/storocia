@@ -1516,6 +1516,98 @@ html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .splash{display:none!important}}
+/* ---- Sources + source maker (added locally, awaiting approval) ---- */
+#sources{margin:34px 0 8px}
+#sources .sec-head{align-items:center;margin:0 4px 18px}
+#sources .sec-head h2{font-size:28px;font-weight:500;letter-spacing:0}
+#sources .src-intro{margin:0 4px 18px;font-size:15px;line-height:1.55;color:var(--muted);max-width:640px}
+.src-panel{background:var(--panel);border:.5px solid var(--hair);border-radius:28px;
+  box-shadow:var(--shadow);padding:20px;margin:0 0 16px}
+.src-panel h3{margin:0 0 6px;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.src-panel .src-sub{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.5}
+.src-card{--src-primary:#7b3fe4;--src-bg:#ffffff;--src-accent:#ff2d55;
+  background:var(--src-bg);border:.5px solid var(--hair);border-radius:22px;
+  padding:16px;margin:0 0 14px;color:#1c1c1e}
+.src-card-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.src-card-icon{width:52px;height:52px;border-radius:14px;flex:none;object-fit:cover;
+  background:var(--src-primary);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:700}
+.src-card-name{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.src-card-url{font-size:13px;color:#6e6e73;word-break:break-all}
+.src-badge{display:inline-block;background:var(--src-accent);color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 9px;vertical-align:2px}
+.src-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.src-btn{border:0;border-radius:999px;padding:0 18px;min-height:40px;font-size:15px;font-weight:600;
+  background:var(--accent);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.src-btn:active{opacity:.75}
+.src-btn.src-btn-quiet{background:var(--chip);color:var(--ink)}
+.src-card .src-btn{background:var(--src-primary)}
+.src-card .src-btn.src-btn-quiet{background:rgba(120,120,128,.16);color:#1c1c1e}
+.src-status{margin:12px 4px 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.src-status.err{color:var(--red)}
+.src-status.ok{color:var(--green)}
+.src-apps{list-style:none;margin:14px 0 0;padding:0}
+.src-app{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:.5px solid rgba(60,60,67,.18)}
+.src-app-icon{width:48px;height:48px;border-radius:12px;flex:none;object-fit:cover;
+  background:var(--src-primary);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:700}
+.src-app-main{min-width:0;flex:1}
+.src-app-name{font-weight:700;font-size:16px}
+.src-app-meta{font-size:12.5px;color:#6e6e73;margin:2px 0}
+.src-app-desc{font-size:13.5px;line-height:1.45;color:#3a3a3c}
+.src-app-get{flex:none;align-self:center}
+.src-install{flex:none;align-self:center;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.src-install-opts{display:flex;gap:6px}
+.src-install-opts[hidden]{display:none}
+.src-install-opts .src-btn{min-height:36px;font-size:13.5px;padding:0 13px}
+.src-empty{margin:14px 0 2px;font-size:14px;color:#6e6e73}
+.src-add-row{display:flex;gap:8px;flex-wrap:wrap}
+.src-add-row input[type="url"]{flex:1;min-width:220px;min-height:44px;border-radius:14px;
+  border:.5px solid var(--hair);background:var(--panel2);color:var(--ink);padding:0 14px;font-size:15px}
+.src-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.src-tab{border:0;border-radius:999px;padding:0 16px;min-height:38px;font-size:14.5px;font-weight:600;
+  background:var(--chip);color:var(--ink)}
+.src-tab[aria-selected="true"]{background:var(--accent);color:#fff}
+.src-steps{margin:0;padding:0;list-style:none;counter-reset:srcstep}
+.src-steps li{display:flex;gap:12px;padding:10px 0;border-top:.5px solid var(--hair);
+  font-size:14.5px;line-height:1.55;color:var(--muted)}
+.src-steps li:first-child{border-top:0}
+.src-steps li strong{color:var(--ink)}
+.src-steps .n{counter-increment:srcstep;flex:none;width:24px;height:24px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;margin-top:1px}
+.src-steps .n::before{content:counter(srcstep)}
+.src-note{margin:14px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.src-code{background:#1c1c1e;color:#f2f2f7;border-radius:16px;padding:14px 16px;margin:12px 0;
+  font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  overflow:auto;max-height:340px;white-space:pre}
+.src-details summary{cursor:pointer;font-weight:600;font-size:15px;padding:6px 0}
+.src-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 14px}
+.src-field{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600}
+.src-field input[type="text"],.src-field input[type="url"],.src-field select,.src-field textarea{
+  min-height:44px;border-radius:14px;border:.5px solid var(--hair);background:var(--panel2);
+  color:var(--ink);padding:0 12px;font-size:15px;font-weight:400;width:100%}
+.src-field textarea{padding:10px 12px;min-height:64px;resize:vertical}
+.src-colour-row{display:flex;gap:8px;align-items:center}
+.src-colour-row input[type="color"]{width:52px;height:44px;flex:none;border:.5px solid var(--hair);
+  border-radius:14px;background:var(--panel2);padding:4px;cursor:pointer}
+.src-colour-row input[type="text"]{flex:1;min-width:0}
+.src-check{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:600;margin:0 0 14px}
+.src-check input{width:20px;height:20px;accent-color:var(--accent)}
+.src-app-row{border:.5px solid var(--hair);border-radius:20px;padding:16px;margin:0 0 14px;background:var(--panel2)}
+.src-app-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.src-app-row-head strong{font-size:16px}
+.src-remove{border:0;border-radius:999px;padding:0 14px;min-height:36px;font-size:14px;font-weight:600;
+  background:rgba(255,59,48,.12);color:var(--red)}
+.src-code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.src-code-head strong{font-size:15px}
+.src-code-actions{display:flex;gap:8px;flex-wrap:wrap}
+.src-code-actions .src-btn{min-height:38px;font-size:14px;padding:0 15px}
+@media(max-width:560px){
+  #sources .sec-head h2{font-size:24px}
+  .src-panel{border-radius:22px;padding:16px}
+  .src-app{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -1533,6 +1625,7 @@ html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
     <nav class="main" aria-label="Store">
       <a href="#apps" class="on" id="navApps">Apps</a>
       <a href="#about">About</a>
+      <a href="#sources">Sources</a>
       <a href="#publish" class="publish-link" id="navPublish">Publish</a>
     </nav>
     <div class="themes-wrap" id="themesWrap">
@@ -1844,6 +1937,132 @@ html[data-theme="ios7"] .subscribe-status.ok{color:#248a3d}
           <span class="about-chip"><span class="st-dot test"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
           <span class="about-chip"><span class="st-dot soon"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 19.5h14M6.5 15.5a8 8 0 0 1 11 0"/><path d="M12 11V5.5M9.5 8 12 5.5 14.5 8"/></svg></span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sources" aria-labelledby="sourcesHeading">
+    <div class="sec-head"><h2 id="sourcesHeading">Sources</h2></div>
+    <p class="src-intro">Storocia can list apps from other legacy stores too. Add a source by its web address and its apps show up here in their own tab, in that source's own colours.</p>
+
+    <div class="src-panel">
+      <h3>Your sources</h3>
+      <p class="src-sub">Added sources are remembered on this device.</p>
+      <div class="src-tabs" id="srcTabs" role="tablist" aria-label="Your sources"></div>
+      <div id="srcPanels"></div>
+      <form id="srcAddForm">
+        <div class="src-add-row">
+          <input id="srcAddUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+            placeholder="https://example.com/" aria-label="Source URL">
+          <button class="src-btn" type="submit">Add source</button>
+        </div>
+      </form>
+      <p class="src-status" id="srcAddStatus" role="status" aria-live="polite">Paste a source address and tap Add source. Storocia loads the storocia.json file from that address — the source has to allow other sites to read it (CORS).</p>
+    </div>
+
+    <div class="src-panel">
+      <h3>Make your own source</h3>
+      <p class="src-sub">Anyone can run a source. No server of your own needed.</p>
+      <ol class="src-steps">
+        <li><span class="n" aria-hidden="true"></span><span><strong>Build it below.</strong> Fill in the Source maker — no code needed — then download the zip. It contains <strong>storocia.json</strong> (your app list) and <strong>index.html</strong> (a simple page for your source).</span></li>
+        <li><span class="n" aria-hidden="true"></span><span><strong>Put it online.</strong> Upload both files to <strong>GitHub Pages</strong> or <strong>Cloudflare Pages</strong> so storocia.json sits at the root of your site, like <strong>https://example.com/storocia.json</strong>.</span></li>
+        <li><span class="n" aria-hidden="true"></span><span><strong>Allow Storocia to read it.</strong> GitHub Pages already allows this. On Cloudflare Pages, add a <strong>_headers</strong> file with the CORS line shown under the maker.</span></li>
+        <li><span class="n" aria-hidden="true"></span><span><strong>Add it here.</strong> Paste your site address into Add source above and check your apps and colours look right.</span></li>
+        <li><span class="n" aria-hidden="true"></span><span><strong>Share the same address.</strong> People add it in Storocia the same way. In <strong>Cydia, Melder or Zebra</strong> they go to <strong>Sources → Edit → Add</strong> and paste the same address.</span></li>
+      </ol>
+      <p class="src-note">One honest catch: Cydia, Melder and Zebra read apt repo files (Packages, Release and your .deb files), not storocia.json. The same address works in those apps only if your site is also an apt repo. The maker below makes the Storocia listing and page — it does not make the apt files.</p>
+      <details class="src-details">
+        <summary>Example storocia.json</summary>
+        <pre class="src-code" id="srcExampleCode">{
+  "source": {
+    "name": "My Source",
+    "icon": "https://example.com/icon.png",
+    "theme": { "primary": "#7b3fe4", "background": "#ffffff", "accent": "#ff2d55" },
+    "website": "https://example.com/"
+  },
+  "apps": [
+    {
+      "name": "My App",
+      "bundle": "com.example.myapp",
+      "version": "1.0",
+      "minOS": "9",
+      "arch": "armv7",
+      "category": "Utilities",
+      "description": "What the app does.",
+      "icon": "https://example.com/myapp.png",
+      "downloads": {
+        "deb": "https://example.com/debs/com.example.myapp_1.0_iphoneos-arm.deb",
+        "ipa": "https://example.com/apps/com.example.myapp_1.0.ipa"
+      }
+    }
+  ]
+}</pre>
+        <div class="src-code-actions">
+          <button class="src-btn src-btn-quiet" id="srcExampleCopy" type="button">Copy example</button>
+          <button class="src-btn src-btn-quiet" id="srcExampleDownload" type="button">Download example</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="src-panel" id="sourceMaker">
+      <h3>Source maker — no code needed</h3>
+      <p class="src-sub">Fill this in and your storocia.json and index.html are written for you underneath, updating as you type.</p>
+      <form id="srcMakerForm">
+        <div class="src-form-grid">
+          <label class="src-field">Source name
+            <input id="mkName" type="text" placeholder="My Source" autocomplete="off">
+          </label>
+          <label class="src-field">Icon URL
+            <input id="mkIcon" type="url" placeholder="https://example.com/icon.png" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="src-field">Website
+            <input id="mkWebsite" type="url" placeholder="https://example.com/" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="src-field">Primary colour
+            <span class="src-colour-row"><input id="mkPrimaryPick" type="color" value="#7b3fe4" aria-label="Pick primary colour"><input id="mkPrimary" type="text" value="#7b3fe4" spellcheck="false" aria-label="Primary colour hex"></span>
+          </label>
+          <label class="src-field">Background colour
+            <span class="src-colour-row"><input id="mkBackgroundPick" type="color" value="#ffffff" aria-label="Pick background colour"><input id="mkBackground" type="text" value="#ffffff" spellcheck="false" aria-label="Background colour hex"></span>
+          </label>
+          <label class="src-field">Accent colour
+            <span class="src-colour-row"><input id="mkAccentPick" type="color" value="#ff2d55" aria-label="Pick accent colour"><input id="mkAccent" type="text" value="#ff2d55" spellcheck="false" aria-label="Accent colour hex"></span>
+          </label>
+        </div>
+        <label class="src-check"><input id="mkIncludePage" type="checkbox" checked> Include a simple index.html page for my source</label>
+        <div id="mkApps"></div>
+        <button class="src-btn src-btn-quiet" id="mkAddApp" type="button">Add another app</button>
+      </form>
+
+      <div class="src-code-head"><strong>Live preview</strong></div>
+      <div id="mkPreview"></div>
+
+      <div class="src-code-head">
+        <strong>storocia.json</strong>
+        <span class="src-code-actions">
+          <button class="src-btn src-btn-quiet" id="mkCopyJson" type="button">Copy storocia.json</button>
+          <button class="src-btn src-btn-quiet" id="mkDownloadJson" type="button">Download storocia.json</button>
+        </span>
+      </div>
+      <pre class="src-code" id="mkJsonCode"></pre>
+
+      <div class="src-code-head">
+        <strong>index.html</strong>
+        <span class="src-code-actions">
+          <button class="src-btn src-btn-quiet" id="mkCopyPage" type="button">Copy index.html</button>
+          <button class="src-btn src-btn-quiet" id="mkDownloadPage" type="button">Download index.html</button>
+        </span>
+      </div>
+      <pre class="src-code" id="mkPageCode"></pre>
+
+      <div class="src-code-actions">
+        <button class="src-btn" id="mkDownloadZip" type="button">Download both (.zip)</button>
+      </div>
+      <p class="src-status" id="mkStatus" role="status" aria-live="polite"></p>
+      <p class="src-note">Hosting on Cloudflare Pages? Add a file called _headers next to storocia.json containing this, so Storocia is allowed to read your source:</p>
+      <pre class="src-code" id="srcHeadersCode">/storocia.json
+  Access-Control-Allow-Origin: *</pre>
+      <div class="src-code-actions">
+        <button class="src-btn src-btn-quiet" id="srcHeadersCopy" type="button">Copy _headers</button>
       </div>
     </div>
   </section>
@@ -3029,6 +3248,425 @@ render();
     if(configSettled)proceed();
     else configPromise.then(proceed);
   });
+})();
+</script>
+<script>
+/* Sources + no-code source maker. Added locally, awaiting approval.
+   Fetches <source>/storocia.json, validates it, renders text only
+   (never innerHTML from a source), themes each card from the source. */
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+if(!$('sources'))return;
+
+function isColour(v){return typeof v==='string'&&/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(v.trim());}
+function colour(v,fallback){return isColour(v)?v.trim():fallback;}
+function safeUrl(v,base){
+  if(typeof v!=='string'||!v.trim())return '';
+  try{var u=new URL(v.trim(),base||location.href);
+    return (u.protocol==='http:'||u.protocol==='https:')?u.href:'';}catch(e){return '';}
+}
+function el(tag,cls,text){var n=document.createElement(tag);
+  if(cls)n.className=cls; if(text!=null)n.textContent=text; return n;}
+function copyText(text,statusEl,okMsg){
+  function done(){if(statusEl){statusEl.textContent=okMsg;statusEl.className='src-status ok';}}
+  function fail(){if(statusEl){statusEl.textContent='Copy did not work here — select the code and copy it by hand.';
+    statusEl.className='src-status err';}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fail);return;}
+  var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')?done():fail();}catch(e){fail();}
+  document.body.removeChild(ta);
+}
+function downloadFile(name,text,type){
+  var blob=new Blob([text],{type:type||'text/plain;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+
+/*SRCMAKER-ZIP-BEGIN*/
+/* Minimal store-only ZIP writer (no compression), so the maker can
+   hand over storocia.json + index.html as one .zip with no library. */
+var CRC_TABLE=null;
+function crc32(bytes){
+  if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;
+    for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRC_TABLE[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function makeZip(files){ /* files: [{name, text}] -> Uint8Array */
+  var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+  function u16(v){return [v&255,(v>>>8)&255];}
+  function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+  files.forEach(function(f){
+    var name=enc.encode(f.name),data=enc.encode(f.text),crc=crc32(data);
+    var local=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),
+      u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    chunks.push(new Uint8Array(local),name,data);
+    central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),
+      u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),
+      u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset))),name);
+    offset+=local.length+name.length+data.length;
+  });
+  var centralSize=central.reduce(function(s,c){return s+c.length;},0);
+  var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),
+    u16(files.length),u16(files.length),u32(centralSize),u32(offset),u16(0)));
+  var all=chunks.concat(central,[end]);
+  var total=all.reduce(function(s,c){return s+c.length;},0),out=new Uint8Array(total),pos=0;
+  all.forEach(function(c){out.set(c,pos);pos+=c.length;});
+  return out;
+}
+/*SRCMAKER-ZIP-END*/
+
+/* ---------- source loading + rendering ---------- */
+function normalizeSourceUrl(input){
+  var raw=String(input||'').trim();
+  if(!raw)throw new Error('Paste a source address first.');
+  if(!/^https?:\/\//i.test(raw))raw='https://'+raw;
+  var u;try{u=new URL(raw);}catch(e){throw new Error('That does not look like a web address.');}
+  if(u.protocol!=='http:'&&u.protocol!=='https:')throw new Error('Source addresses must start with https://');
+  u.search='';u.hash='';
+  u.pathname=u.pathname.replace(/storocia\.json$/i,'');
+  if(u.pathname.slice(-1)!=='/')u.pathname+='/';
+  return u.href;
+}
+function validateManifest(data){
+  if(!data||typeof data!=='object')throw new Error('storocia.json is not a JSON object.');
+  if(!data.source||typeof data.source.name!=='string'||!data.source.name.trim())
+    throw new Error('storocia.json needs source.name.');
+  if(!Array.isArray(data.apps))throw new Error('storocia.json needs an apps list.');
+  data.apps.forEach(function(a,i){
+    if(!a||typeof a.name!=='string'||!a.name.trim())
+      throw new Error('App '+(i+1)+' in storocia.json needs a name.');});
+  return data;
+}
+function iconNode(url,name,cls){
+  var safe=safeUrl(url);
+  if(safe){var img=el('img',cls);img.src=safe;img.alt='';img.loading='lazy';
+    img.onerror=function(){var d=el('span',cls,(name||'?').charAt(0).toUpperCase());
+      if(img.parentNode)img.parentNode.replaceChild(d,img);};
+    return img;}
+  return el('span',cls,(name||'?').charAt(0).toUpperCase());
+}
+function appDownloads(app,base){
+  var d=(app&&app.downloads&&typeof app.downloads==='object')?app.downloads:{};
+  var out={deb:safeUrl(d.deb,base),ipa:safeUrl(d.ipa,base)};
+  if(!out.deb&&!out.ipa&&app.download){ /* older single-download manifests */
+    if(String(app.packageType).toLowerCase()==='ipa')out.ipa=safeUrl(app.download,base);
+    else out.deb=safeUrl(app.download,base);}
+  return out;
+}
+function renderCard(data,base,opts){
+  opts=opts||{};
+  var src=data.source,theme=src.theme||{};
+  var card=el('div','src-card');
+  card.style.setProperty('--src-primary',colour(theme.primary,'#7b3fe4'));
+  card.style.setProperty('--src-bg',colour(theme.background,'#ffffff'));
+  card.style.setProperty('--src-accent',colour(theme.accent,'#ff2d55'));
+  var head=el('div','src-card-head');
+  head.appendChild(iconNode(safeUrl(src.icon,base),src.name,'src-card-icon'));
+  var titles=el('div');
+  var nameRow=el('div','src-card-name',src.name);
+  if(opts.builtin){nameRow.appendChild(document.createTextNode(' '));
+    nameRow.appendChild(el('span','src-badge','Built in'));}
+  titles.appendChild(nameRow);
+  titles.appendChild(el('div','src-card-url',base));
+  head.appendChild(titles);
+  card.appendChild(head);
+
+  var actions=el('div','src-card-actions');
+  var copyBtn=el('button','src-btn src-btn-quiet','Copy source URL');copyBtn.type='button';
+  copyBtn.addEventListener('click',function(){copyText(base,opts.statusEl,'Source URL copied.');});
+  actions.appendChild(copyBtn);
+  var site=safeUrl(src.website,base);
+  if(site){var a=el('a','src-btn src-btn-quiet','Website');a.href=site;
+    a.target='_blank';a.rel='noopener';actions.appendChild(a);}
+  if(opts.onRemove){var rm=el('button','src-btn src-btn-quiet','Remove source');rm.type='button';
+    rm.addEventListener('click',opts.onRemove);actions.appendChild(rm);}
+  card.appendChild(actions);
+
+  if(!data.apps.length){card.appendChild(el('p','src-empty','This source has no apps yet.'));}
+  var list=el('ul','src-apps');
+  data.apps.forEach(function(app){
+    var li=el('li','src-app');
+    li.appendChild(iconNode(safeUrl(app.icon,base),app.name,'src-app-icon'));
+    var main=el('div','src-app-main');
+    var downloads=appDownloads(app,base);
+    main.appendChild(el('div','src-app-name',app.name));
+    var meta=[];
+    if(app.version)meta.push('Version '+app.version);
+    if(app.minOS)meta.push('iOS '+app.minOS+'+');
+    if(app.arch)meta.push(app.arch);
+    if(app.category)meta.push(app.category);
+    var dlKinds=[];if(downloads.deb)dlKinds.push('.deb');if(downloads.ipa)dlKinds.push('.ipa');
+    if(dlKinds.length)meta.push(dlKinds.join(' + '));
+    if(app.bundle)meta.push(app.bundle);
+    if(meta.length)main.appendChild(el('div','src-app-meta',meta.join(' · ')));
+    if(app.description)main.appendChild(el('div','src-app-desc',app.description));
+    li.appendChild(main);
+    if(downloads.deb&&downloads.ipa){
+      var wrap=el('span','src-install');
+      var pick=el('button','src-btn src-app-get','GET');pick.type='button';
+      pick.setAttribute('aria-expanded','false');
+      var opts=el('span','src-install-opts');opts.hidden=true;
+      [['Install .deb',downloads.deb],['Install .ipa',downloads.ipa]].forEach(function(o){
+        var link=el('a','src-btn src-btn-quiet',o[0]);link.href=o[1];link.rel='noopener';
+        opts.appendChild(link);});
+      pick.addEventListener('click',function(){
+        opts.hidden=!opts.hidden;
+        pick.setAttribute('aria-expanded',opts.hidden?'false':'true');});
+      wrap.appendChild(pick);wrap.appendChild(opts);li.appendChild(wrap);
+    }else if(downloads.deb||downloads.ipa){
+      var get=el('a','src-btn src-app-get','GET');
+      get.href=downloads.deb||downloads.ipa;get.rel='noopener';li.appendChild(get);
+    }
+    list.appendChild(li);
+  });
+  if(data.apps.length)card.appendChild(list);
+  return card;
+}
+
+var tabsEl=$('srcTabs'),panelsEl=$('srcPanels'),addStatus=$('srcAddStatus');
+var entries=[],selectedId=null,nextId=1;
+function persist(){
+  try{localStorage.setItem('storocia-sources-v1',JSON.stringify(
+    entries.filter(function(e){return !e.builtin;}).map(function(e){return e.base;})));}catch(e){}
+}
+function renderTabs(){
+  tabsEl.textContent='';panelsEl.textContent='';
+  entries.forEach(function(entry){
+    var tab=el('button','src-tab',entry.label);tab.type='button';tab.setAttribute('role','tab');
+    tab.setAttribute('aria-selected',entry.id===selectedId?'true':'false');
+    tab.addEventListener('click',function(){selectedId=entry.id;renderTabs();});
+    tabsEl.appendChild(tab);
+    if(entry.id!==selectedId)return;
+    if(entry.state==='loading')panelsEl.appendChild(el('p','src-status','Loading '+entry.base+' …'));
+    else if(entry.state==='error'){
+      var box=el('div','src-card');
+      box.appendChild(el('div','src-card-name',entry.label));
+      box.appendChild(el('div','src-card-url',entry.base));
+      box.appendChild(el('p','src-empty',entry.error));
+      var acts=el('div','src-card-actions');
+      var retry=el('button','src-btn','Try again');retry.type='button';
+      retry.addEventListener('click',function(){loadEntry(entry);});
+      acts.appendChild(retry);
+      if(!entry.builtin){var rm=el('button','src-btn src-btn-quiet','Remove source');rm.type='button';
+        rm.addEventListener('click',function(){removeEntry(entry);});acts.appendChild(rm);}
+      box.appendChild(acts);panelsEl.appendChild(box);
+    }else{
+      panelsEl.appendChild(renderCard(entry.data,entry.base,{
+        builtin:entry.builtin,statusEl:addStatus,
+        onRemove:entry.builtin?null:function(){removeEntry(entry);}}));
+    }
+  });
+}
+function removeEntry(entry){
+  entries=entries.filter(function(e){return e!==entry;});
+  if(selectedId===entry.id)selectedId=entries.length?entries[0].id:null;
+  persist();renderTabs();
+  addStatus.textContent='Removed '+entry.base;addStatus.className='src-status';
+}
+function loadEntry(entry){
+  entry.state='loading';renderTabs();
+  var manifest=entry.builtin?'storocia.json':entry.base+'storocia.json';
+  fetch(manifest,{headers:{'Accept':'application/json'}}).then(function(res){
+    if(!res.ok)throw new Error('No storocia.json found there (HTTP '+res.status+').');
+    return res.json().catch(function(){throw new Error('storocia.json there is not valid JSON.');});
+  }).then(function(data){
+    entry.data=validateManifest(data);entry.label=entry.data.source.name;entry.state='ready';
+    renderTabs();
+  }).catch(function(err){
+    entry.state='error';
+    entry.error=(err&&err.message&&!/fetch|network/i.test(err.message))?err.message:
+      'Could not load that source. Check the address is right and the site allows other sites to read storocia.json (CORS).';
+    renderTabs();
+  });
+}
+function addEntry(base,builtin,label){
+  var entry={id:nextId++,base:base,builtin:!!builtin,label:label||base,state:'loading'};
+  entries.push(entry);return entry;
+}
+var builtinEntry=addEntry('https://storocia.us.ci/',true,'Storocia');
+selectedId=builtinEntry.id;
+try{(JSON.parse(localStorage.getItem('storocia-sources-v1')||'[]')||[]).forEach(function(base){
+  try{addEntry(normalizeSourceUrl(base),false);}catch(e){}});}catch(e){}
+renderTabs();
+entries.slice().forEach(loadEntry);
+
+$('srcAddForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var base;
+  try{base=normalizeSourceUrl($('srcAddUrl').value);}
+  catch(err){addStatus.textContent=err.message;addStatus.className='src-status err';return;}
+  var existing=entries.filter(function(e){return e.base===base;})[0];
+  if(existing){selectedId=existing.id;renderTabs();
+    addStatus.textContent='That source is already added.';addStatus.className='src-status';return;}
+  var entry=addEntry(base,false);selectedId=entry.id;persist();loadEntry(entry);
+  $('srcAddUrl').value='';
+  addStatus.textContent='Adding '+base+' …';addStatus.className='src-status';
+});
+
+/* ---------- example + _headers helpers ---------- */
+$('srcExampleCopy').addEventListener('click',function(){
+  copyText($('srcExampleCode').textContent,addStatus,'Example storocia.json copied.');});
+$('srcExampleDownload').addEventListener('click',function(){
+  downloadFile('storocia.json',$('srcExampleCode').textContent+'\n','application/json');});
+$('srcHeadersCopy').addEventListener('click',function(){
+  copyText($('srcHeadersCode').textContent,$('mkStatus'),'_headers copied.');});
+
+/* ---------- no-code source maker ---------- */
+var CATEGORIES=['Tweaks','Browsers','Games','Utilities','Themes','TVs','Other'];
+var ARCHES=['armv7','arm64','armv7 + arm64','iphoneos-arm'];
+var MIN_OS=['5','6','7','8','9','10'];
+function field(labelText,control){
+  var lab=el('label','src-field',labelText);lab.appendChild(control);return lab;}
+function textInput(key,placeholder,type){
+  var i=el('input');i.type=type||'text';i.placeholder=placeholder||'';
+  i.setAttribute('data-k',key);i.autocomplete='off';i.spellcheck=false;return i;}
+function selectInput(key,options){
+  var s=el('select');s.setAttribute('data-k',key);
+  options.forEach(function(o){var opt=el('option',null,o[1]);opt.value=o[0];s.appendChild(opt);});
+  return s;}
+function appRow(n){
+  var row=el('div','src-app-row');
+  var head=el('div','src-app-row-head');
+  head.appendChild(el('strong',null,'App '+n));
+  var rm=el('button','src-remove','Remove app');rm.type='button';
+  rm.addEventListener('click',function(){
+    if($('mkApps').children.length<=1){
+      $('mkStatus').textContent='Keep at least one app — clear its fields instead.';
+      $('mkStatus').className='src-status err';return;}
+    row.remove();renumberApps();updateMaker();});
+  head.appendChild(rm);row.appendChild(head);
+  var grid=el('div','src-form-grid');
+  grid.appendChild(field('App name',textInput('name','My App')));
+  grid.appendChild(field('Bundle ID',textInput('bundle','com.example.myapp')));
+  grid.appendChild(field('Version',textInput('version','1.0')));
+  grid.appendChild(field('Minimum iOS',selectInput('minOS',
+    MIN_OS.map(function(v){return [v,'iOS '+v];}))));
+  grid.appendChild(field('Architecture',selectInput('arch',
+    ARCHES.map(function(v){return [v,v];}))));
+  grid.appendChild(field('Category',selectInput('category',
+    CATEGORIES.map(function(v){return [v,v];}))));
+  grid.appendChild(field('Icon URL',textInput('icon','https://example.com/myapp.png','url')));
+  grid.appendChild(field('.deb download URL (optional)',textInput('deb',
+    'https://example.com/debs/com.example.myapp_1.0_iphoneos-arm.deb','url')));
+  grid.appendChild(field('.ipa download URL (optional)',textInput('ipa',
+    'https://example.com/apps/com.example.myapp_1.0.ipa','url')));
+  row.appendChild(grid);
+  var desc=el('textarea');desc.setAttribute('data-k','description');
+  desc.placeholder='What the app does.';
+  row.appendChild(field('Description',desc));
+  row.querySelector('[data-k="minOS"]').value='9';
+  row.querySelector('[data-k="category"]').value='Utilities';
+  return row;
+}
+function renumberApps(){
+  Array.prototype.forEach.call($('mkApps').children,function(row,i){
+    row.querySelector('.src-app-row-head strong').textContent='App '+(i+1);});
+}
+$('mkApps').appendChild(appRow(1));
+$('mkAddApp').addEventListener('click',function(){
+  $('mkApps').appendChild(appRow($('mkApps').children.length+1));updateMaker();});
+
+function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function makerData(){
+  var apps=Array.prototype.map.call($('mkApps').children,function(row){
+    var app={};
+    row.querySelectorAll('[data-k]').forEach(function(c){app[c.getAttribute('data-k')]=c.value.trim();});
+    var downloads={};
+    if(app.deb)downloads.deb=app.deb;
+    if(app.ipa)downloads.ipa=app.ipa;
+    return {name:app.name||'My App',bundle:app.bundle,version:app.version||'1.0',
+      minOS:app.minOS,arch:app.arch,category:app.category,description:app.description,
+      icon:app.icon,downloads:downloads};
+  });
+  return {source:{name:$('mkName').value.trim()||'My Source',icon:$('mkIcon').value.trim(),
+    theme:{primary:colour($('mkPrimary').value,'#7b3fe4'),
+      background:colour($('mkBackground').value,'#ffffff'),
+      accent:colour($('mkAccent').value,'#ff2d55')},
+    website:$('mkWebsite').value.trim()},apps:apps};
+}
+function makerPage(data){
+  var s=data.source,t=s.theme,site=safeUrl(s.website);
+  var apps=data.apps.map(function(a){
+    var dls=appDownloads(a),icon=safeUrl(a.icon);
+    var meta=[a.version?'Version '+a.version:'',a.minOS?'iOS '+a.minOS+'+':'',
+      a.arch,a.category].filter(Boolean).join(' · ');
+    return '    <li>\n'+(icon?'      <img src="'+escHtml(icon)+'" alt="">\n':'')+
+      '      <div><strong>'+escHtml(a.name)+'</strong>\n'+
+      '      <small>'+escHtml(meta)+'</small>\n'+
+      (a.description?'      <p>'+escHtml(a.description)+'</p>\n':'')+'      </div>\n'+
+      ((dls.deb&&dls.ipa)?
+        '      <span><a class="get" href="'+escHtml(dls.deb)+'">Install .deb</a> '+
+        '<a class="get" href="'+escHtml(dls.ipa)+'">Install .ipa</a></span>\n':
+        (dls.deb||dls.ipa)?'      <a class="get" href="'+escHtml(dls.deb||dls.ipa)+'">GET</a>\n':'')+
+      '    </li>';
+  }).join('\n');
+  return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'+
+  '<meta name="viewport" content="width=device-width, initial-scale=1">\n'+
+  '<title>'+escHtml(s.name)+'</title>\n<style>\n'+
+  'body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:'+t.background+
+  ';color:#1c1c1e;margin:0;padding:24px 16px}\n'+
+  'main{max-width:640px;margin:0 auto}\n'+
+  'h1{color:'+t.primary+';margin:0 0 4px}\n'+
+  'ul{list-style:none;padding:0}li{display:flex;gap:12px;align-items:flex-start;'+
+  'padding:14px 0;border-top:1px solid rgba(60,60,67,.18)}\n'+
+  'li img{width:48px;height:48px;border-radius:12px}\n'+
+  'small{color:#6e6e73}p{margin:4px 0 0}\n'+
+  '.get{margin-left:auto;background:'+t.accent+';color:#fff;text-decoration:none;'+
+  'font-weight:700;border-radius:999px;padding:8px 18px}\n</style>\n</head>\n<body>\n<main>\n'+
+  '  <h1>'+escHtml(s.name)+'</h1>\n'+
+  (site?'  <p><a href="'+escHtml(site)+'">'+escHtml(site)+'</a></p>\n':'')+
+  '  <p>Add this source in Storocia, or in Cydia, Melder or Zebra under Sources.</p>\n'+
+  '  <ul>\n'+apps+'\n  </ul>\n</main>\n</body>\n</html>\n';
+}
+function updateMaker(){
+  var data=makerData();
+  $('mkJsonCode').textContent=JSON.stringify(data,null,2);
+  var include=$('mkIncludePage').checked;
+  $('mkPageCode').textContent=include?makerPage(data):
+    'Tick “Include a simple index.html page” above to generate this file.';
+  $('mkCopyPage').disabled=!include;$('mkDownloadPage').disabled=!include;
+  var preview=$('mkPreview');preview.textContent='';
+  preview.appendChild(renderCard(data,safeUrl(data.source.website)||'https://example.com/',{}));
+}
+[['mkPrimaryPick','mkPrimary'],['mkBackgroundPick','mkBackground'],['mkAccentPick','mkAccent']]
+.forEach(function(pair){
+  $(pair[0]).addEventListener('input',function(){$(pair[1]).value=$(pair[0]).value;updateMaker();});
+  $(pair[1]).addEventListener('input',function(){
+    if(isColour($(pair[1]).value))$(pair[0]).value=$(pair[1]).value.trim();updateMaker();});
+});
+$('srcMakerForm').addEventListener('input',updateMaker);
+$('srcMakerForm').addEventListener('change',updateMaker);
+$('srcMakerForm').addEventListener('submit',function(ev){ev.preventDefault();});
+updateMaker();
+
+$('mkCopyJson').addEventListener('click',function(){
+  copyText($('mkJsonCode').textContent,$('mkStatus'),'storocia.json copied.');});
+$('mkDownloadJson').addEventListener('click',function(){
+  downloadFile('storocia.json',$('mkJsonCode').textContent+'\n','application/json');
+  $('mkStatus').textContent='storocia.json downloaded.';$('mkStatus').className='src-status ok';});
+$('mkCopyPage').addEventListener('click',function(){
+  copyText($('mkPageCode').textContent,$('mkStatus'),'index.html copied.');});
+$('mkDownloadPage').addEventListener('click',function(){
+  downloadFile('index.html',$('mkPageCode').textContent,'text/html;charset=utf-8');
+  $('mkStatus').textContent='index.html downloaded.';$('mkStatus').className='src-status ok';});
+$('mkDownloadZip').addEventListener('click',function(){
+  var files=[{name:'storocia.json',text:$('mkJsonCode').textContent+'\n'}];
+  if($('mkIncludePage').checked)files.push({name:'index.html',text:$('mkPageCode').textContent});
+  var blob=new Blob([makeZip(files)],{type:'application/zip'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='storocia-source.zip';
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+  $('mkStatus').textContent=files.length>1?'Zip downloaded — storocia.json and index.html inside.':
+    'Zip downloaded — storocia.json inside.';
+  $('mkStatus').className='src-status ok';
+});
 })();
 </script>
 </body>
