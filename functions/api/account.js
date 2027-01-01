@@ -543,8 +543,14 @@ async function deleteAccount(request, env, body) {
     return fail("Password is incorrect.", 401);
   }
   // Explicit deletes (not relying only on FK cascade, which depends on
-  // PRAGMA foreign_keys): records -> zones -> sessions -> user.
+  // PRAGMA foreign_keys): repo apps -> repos -> records -> zones ->
+  // sessions -> user. Requires schema-repos.sql to have been run before
+  // this code is deployed (see REPOS.md deploy order).
   await env.DB.batch([
+    env.DB.prepare(
+      "DELETE FROM repo_apps WHERE repo_id IN (SELECT id FROM repos WHERE user_id = ?)",
+    ).bind(session.user.id),
+    env.DB.prepare("DELETE FROM repos WHERE user_id = ?").bind(session.user.id),
     env.DB.prepare(
       "DELETE FROM dns_records WHERE zone_id IN (SELECT id FROM connected_domains WHERE user_id = ?)",
     ).bind(session.user.id),
