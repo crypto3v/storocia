@@ -229,6 +229,32 @@ pre.zone-file{background:var(--panel2);border:1px solid var(--hair);border-radiu
   padding:15px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   font-size:13.5px;line-height:1.6;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0}
 
+/* ---- subdomain repo ---- */
+.repo-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;margin:0;padding:0}
+.repo-steps li{background:var(--panel2);border-radius:16px;padding:14px 16px}
+.repo-steps strong{display:block;font-size:15.5px;margin-bottom:3px}
+.repo-steps span{color:var(--muted);font-size:14px;line-height:1.5}
+@media(max-width:640px){.repo-steps{grid-template-columns:1fr}}
+.repo-address{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:15px;overflow-wrap:anywhere}
+.repo-status{display:none;border-radius:14px;padding:12px 15px;margin:12px 0 0;
+  font-size:14.5px;line-height:1.5;background:var(--panel2);color:var(--ink)}
+.repo-status.show{display:block}
+.repo-status.good{background:var(--green-bg)}
+.repo-status.bad{background:var(--red-bg)}
+.repo-colours{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:560px){.repo-colours{grid-template-columns:1fr}}
+.field input[type="color"]{width:100%;min-height:52px;border:1.5px solid var(--field-border);
+  border-radius:14px;background:var(--panel);padding:6px;cursor:pointer}
+.repo-item{border:1px solid var(--hair);border-radius:18px;padding:18px;margin:12px 0}
+.repo-item h4{margin:0 0 4px;font-size:18px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.repo-meta{color:var(--muted);font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;margin:2px 0}
+.repo-item h5{margin:18px 0 6px;font-size:15.5px}
+.app-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:.5px solid var(--hair)}
+.app-row .app-main{flex:1;min-width:0}
+.app-row .app-title{font-size:15.5px;font-weight:600;overflow-wrap:anywhere}
+.app-row .app-sub{color:var(--muted);font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+
 /* ---- guides ---- */
 details.guide{border-top:.5px solid var(--hair)}
 details.guide:first-of-type{border-top:0}
@@ -391,6 +417,178 @@ footer{color:var(--muted);font-size:13.5px;line-height:1.6;text-align:center;pad
       </div>
     </div>
     <p class="note">This account is for the Storocia website only. It does not sign you in to the iPod app.</p>
+
+    <!-- ===== subdomain repo ===== -->
+    <section class="card" id="repoCard" aria-labelledby="repoHeading" style="margin-top:26px">
+      <h2 id="repoHeading">Your subdomain repo</h2>
+      <p class="lede">Get your own repo address on Storocia. No DNS records for you to add yourself — Storocia handles the DNS side.</p>
+      <ol class="repo-steps">
+        <li><strong>1. Pick your name</strong><span>Choose the name in your address, like your-name.storocia.us.ci.</span></li>
+        <li><strong>2. Add your apps</strong><span>Add each app with its icon and download links.</span></li>
+        <li><strong>3. Share your address</strong><span>Share your repo address and people can add it in Storocia.</span></li>
+      </ol>
+      <p class="note warn"><strong>One honest catch.</strong> Subdomain addresses like your-name.storocia.us.ci still need the wildcard setting switched on by the Storocia owner, so that address will not open yet. Until then your repo works at its fallback address, storocia.us.ci/r/your-name/ — share that one for now. You still do not need to add any DNS records yourself.</p>
+      <div class="form-error" id="repoError" role="alert" style="margin-top:16px"></div>
+      <div class="form-ok" id="repoOk" role="status" style="margin-top:16px"></div>
+
+      <h3 style="margin:22px 0 12px;font-size:18px">1. Pick your name</h3>
+      <form id="repoCreateForm" novalidate>
+        <label class="field" id="repoSlugField">
+          <span class="lab">Your name</span>
+          <input id="repoSlug" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+                 placeholder="your-name" aria-describedby="repoSlugHint">
+          <span class="hint" id="repoSlugHint">3 to 30 characters. Lowercase letters, numbers and hyphens only.</span>
+          <span class="hint">Your address will be <strong class="repo-address" id="repoSlugPreview">your-name.storocia.us.ci</strong></span>
+          <span class="err" id="repoSlugErr"></span>
+        </label>
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn tonal small" type="button" id="repoCheckSlug">Check availability</button>
+        </div>
+        <p class="repo-status" id="repoSlugStatus" role="status"></p>
+
+        <div class="field-row" style="margin-top:18px">
+          <label class="field" id="repoNameField">
+            <span class="lab">Repo name</span>
+            <input id="repoName" type="text" autocomplete="off" placeholder="My Repo">
+            <span class="hint">The name people see at the top of your repo.</span>
+            <span class="err" id="repoNameErr"></span>
+          </label>
+          <label class="field" id="repoIconField">
+            <span class="lab">Repo icon address</span>
+            <input id="repoIcon" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"
+                   placeholder="https://example.com/icon.png">
+            <span class="hint">Required. A link to your icon picture, starting with https://. The picture is not previewed here.</span>
+            <span class="err" id="repoIconErr"></span>
+          </label>
+        </div>
+        <label class="field" id="repoDescriptionField">
+          <span class="lab">Description (optional)</span>
+          <textarea id="repoDescription" rows="3" placeholder="What is in your repo?"></textarea>
+          <span class="err" id="repoDescriptionErr"></span>
+        </label>
+        <label class="field" id="repoWebsiteField">
+          <span class="lab">Website (optional)</span>
+          <input id="repoWebsite" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"
+                 placeholder="https://example.com">
+          <span class="hint">A link to your website, starting with https://.</span>
+          <span class="err" id="repoWebsiteErr"></span>
+        </label>
+        <p style="font-size:14px;font-weight:600;margin:0 0 7px">Repo colours</p>
+        <div class="repo-colours">
+          <label class="field" id="repoPrimaryField">
+            <span class="lab">Main colour</span>
+            <input id="repoPrimary" type="color" value="#7b3fe4">
+            <span class="err" id="repoPrimaryErr"></span>
+          </label>
+          <label class="field" id="repoBackgroundField">
+            <span class="lab">Background colour</span>
+            <input id="repoBackground" type="color" value="#ffffff">
+            <span class="err" id="repoBackgroundErr"></span>
+          </label>
+          <label class="field" id="repoAccentField">
+            <span class="lab">Accent colour</span>
+            <input id="repoAccent" type="color" value="#ff2d55">
+            <span class="err" id="repoAccentErr"></span>
+          </label>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="submit" id="repoCreateSubmit">Create my repo</button>
+        </div>
+      </form>
+
+      <h3 style="margin:26px 0 4px;font-size:18px">Your repos</h3>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn tonal small" type="button" id="repoRefresh">Refresh repos</button>
+      </div>
+      <div id="repoList"></div>
+
+      <h3 style="margin:26px 0 12px;font-size:18px">2. Add your apps</h3>
+      <form id="repoAppForm" novalidate>
+        <label class="field" id="appRepoField">
+          <span class="lab">Your repo</span>
+          <select id="appRepo"></select>
+          <span class="err" id="appRepoErr"></span>
+        </label>
+        <div class="field-row">
+          <label class="field" id="appNameField">
+            <span class="lab">App name</span>
+            <input id="appName" type="text" autocomplete="off" placeholder="My App">
+            <span class="err" id="appNameErr"></span>
+          </label>
+          <label class="field" id="appBundleField">
+            <span class="lab">Bundle ID</span>
+            <input id="appBundle" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+                   placeholder="com.example.myapp">
+            <span class="hint">The app's bundle identifier, like com.example.myapp.</span>
+            <span class="err" id="appBundleErr"></span>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field" id="appVersionField">
+            <span class="lab">Version</span>
+            <input id="appVersion" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+                   placeholder="1.0.0">
+            <span class="err" id="appVersionErr"></span>
+          </label>
+          <label class="field" id="appMinOsField">
+            <span class="lab">Minimum iOS</span>
+            <input id="appMinOs" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+                   placeholder="9.3.5">
+            <span class="err" id="appMinOsErr"></span>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field" id="appArchField">
+            <span class="lab">Architecture</span>
+            <select id="appArch">
+              <option value="armv7">armv7 (32-bit, iPod touch 5 and older)</option>
+              <option value="arm64">arm64 (64-bit)</option>
+              <option value="arm64e">arm64e (newer 64-bit)</option>
+              <option value="universal">universal (32-bit and 64-bit)</option>
+            </select>
+            <span class="err" id="appArchErr"></span>
+          </label>
+          <label class="field" id="appCategoryField">
+            <span class="lab">Category</span>
+            <input id="appCategory" type="text" autocomplete="off" placeholder="Tweaks">
+            <span class="err" id="appCategoryErr"></span>
+          </label>
+        </div>
+        <label class="field" id="appDescriptionField">
+          <span class="lab">Description</span>
+          <textarea id="appDescription" rows="3" placeholder="What does this app do?"></textarea>
+          <span class="err" id="appDescriptionErr"></span>
+        </label>
+        <label class="field" id="appIconField">
+          <span class="lab">App icon address</span>
+          <input id="appIcon" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"
+                 placeholder="https://example.com/icon.png">
+          <span class="hint">Required. A link to the app icon picture, starting with https://. The picture is not previewed here.</span>
+          <span class="err" id="appIconErr"></span>
+        </label>
+        <div class="field-row">
+          <label class="field" id="appDebField">
+            <span class="lab">Download address (.deb)</span>
+            <input id="appDeb" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"
+                   placeholder="https://example.com/myapp.deb">
+            <span class="err" id="appDebErr"></span>
+          </label>
+          <label class="field" id="appIpaField">
+            <span class="lab">Download address (.ipa)</span>
+            <input id="appIpa" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"
+                   placeholder="https://example.com/myapp.ipa">
+            <span class="hint">Add at least one download address, .deb or .ipa, starting with https://.</span>
+            <span class="err" id="appIpaErr"></span>
+          </label>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="submit" id="repoAppSubmit">Add app</button>
+        </div>
+      </form>
+
+      <h3 style="margin:26px 0 6px;font-size:18px">3. Share your address</h3>
+      <p class="lede" style="margin-bottom:0">When your apps are in, press Copy address on your repo above and share it. Until subdomain addresses are switched on, share the fallback address instead — press Copy fallback address.</p>
+    </section>
 
     <!-- ===== DNS dashboard ===== -->
     <section class="card" id="dnsDashboard" aria-labelledby="dnsDashHeading" style="margin-top:26px">
@@ -1007,6 +1205,7 @@ function showDashboard(user){
   if(user.emailVerified){chip.textContent="Email verified";chip.className="chip ok";}
   else{chip.textContent="Email not verified";chip.className="chip wait";}
   $("profileCreated").textContent=formatDate(user.createdAt);
+  loadRepos();
   loadDns();
 }
 function checkSession(){
@@ -1107,6 +1306,306 @@ $("deleteForm").addEventListener("submit",function(e){
         if(r.ok){toast("Your Storocia account has been deleted.","good");showSignedOut();loadConfig();}
         else showBox("deleteError",errorText(r,"Your account could not be deleted. Check your password and try again."));
       }).catch(function(){setBusy(btn,false);showBox("deleteError","We could not reach Storocia. Your account has not been deleted.");});
+  });
+});
+
+/* ---------- subdomain repo ---------- */
+/* Icon pictures are never previewed here: the account page CSP only
+   allows same-origin and data: images, so an https icon link is shown
+   as text only. All repo and app text is put on the page with
+   textContent only, through el(). */
+var repos=[];
+function cleanSlug(v){return String(v||"").trim().toLowerCase();}
+function slugError(slug){
+  if(!slug)return "Type the name you want, for example your-name.";
+  if(slug.length<3||slug.length>30)
+    return "Your name must be 3 to 30 characters.";
+  if(!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(slug))
+    return "Use lowercase letters, numbers and hyphens only, starting and ending with a letter or number.";
+  return "";
+}
+function isHttpsUrl(v){
+  try{return new URL(String(v||"").trim()).protocol==="https:";}catch(e){return false;}
+}
+function repoPost(body,fallbackAction){
+  /* The backend in this workspace uses action names like "create-repo";
+     the earlier agreed contract used "create". Try the workspace name
+     first and only retry with the contract name if the server says the
+     action is unknown, which means nothing was changed. */
+  return api("/api/repos",{body:body}).then(function(r){
+    if(fallbackAction&&r.data&&r.data.error==="Unknown action."){
+      var retry={};Object.keys(body).forEach(function(k){retry[k]=body[k];});
+      retry.action=fallbackAction;
+      return api("/api/repos",{body:retry});
+    }
+    return r;
+  });
+}
+function repoAddress(repo){
+  if(repo&&isHttpsUrl(repo.url))return String(repo.url).trim();
+  return "https://"+String((repo&&repo.slug)||"")+".storocia.us.ci/";
+}
+function repoFallbackAddress(repo){
+  if(repo&&isHttpsUrl(repo.fallbackUrl))return String(repo.fallbackUrl).trim();
+  return "https://storocia.us.ci/r/"+String((repo&&repo.slug)||"")+"/";
+}
+function repoJsonAddress(repo){
+  /* The fallback address is the one that works until the wildcard
+     setting is switched on, so the storocia.json address people add
+     in Storocia is built from the fallback address for now. */
+  return repoFallbackAddress(repo).replace(/\/?$/,"/")+"storocia.json";
+}
+function slugStatus(message,kind){
+  var box=$("repoSlugStatus");
+  box.textContent=message||"";
+  box.className="repo-status"+(message?" show":"")+(kind?" "+kind:"");
+}
+$("repoSlug").addEventListener("input",function(){
+  var slug=cleanSlug($("repoSlug").value);
+  $("repoSlugPreview").textContent=(slug||"your-name")+".storocia.us.ci";
+  slugStatus("","");
+  fieldError("repoSlugField","repoSlugErr","");
+});
+$("repoCheckSlug").addEventListener("click",function(){
+  var slug=cleanSlug($("repoSlug").value);
+  var err=slugError(slug);
+  if(!fieldError("repoSlugField","repoSlugErr",err)){slugStatus("","");$("repoSlug").focus();return;}
+  var btn=$("repoCheckSlug");setBusy(btn,true,"Checking");slugStatus("","");
+  api("/api/repos?action=check&slug="+encodeURIComponent(slug)).then(function(r){
+    if(r.data&&typeof r.data.available==="boolean")return r;
+    return api("/api/repos",{body:{action:"check-slug",slug:slug}});
+  }).then(function(r){
+    setBusy(btn,false);
+    var data=r.data||{};
+    if(typeof data.available==="boolean"){
+      if(data.available)slugStatus(slug+".storocia.us.ci is available.","good");
+      else if(data.mine)slugStatus(slug+".storocia.us.ci is already yours.","bad");
+      else{
+        var reason=(typeof data.reason==="string"&&data.reason)?data.reason:
+          ((typeof data.error==="string"&&data.error)?data.error:"");
+        slugStatus(slug+".storocia.us.ci is not available."+(reason?" "+reason:""),"bad");
+      }
+      return;
+    }
+    slugStatus(errorText(r,"Availability could not be checked. Please try again."),"bad");
+  }).catch(function(){
+    setBusy(btn,false);
+    slugStatus("We could not reach Storocia, so availability could not be checked.","bad");
+  });
+});
+$("repoCreateForm").addEventListener("submit",function(e){
+  e.preventDefault();showBox("repoError","");showBox("repoOk","");
+  var slug=cleanSlug($("repoSlug").value);
+  var name=$("repoName").value.trim();
+  var icon=$("repoIcon").value.trim();
+  var description=$("repoDescription").value.trim();
+  var website=$("repoWebsite").value.trim();
+  var ok=true;
+  ok=fieldError("repoSlugField","repoSlugErr",slugError(slug))&&ok;
+  ok=fieldError("repoNameField","repoNameErr",name?"":"Type your repo name.")&&ok;
+  ok=fieldError("repoIconField","repoIconErr",
+    !icon?"Type the address of your repo icon picture.":
+    (!isHttpsUrl(icon)?"The icon address must start with https://.":""))&&ok;
+  ok=fieldError("repoWebsiteField","repoWebsiteErr",
+    website&&!isHttpsUrl(website)?"The website address must start with https://, or leave it empty.":"")&&ok;
+  if(!ok)return;
+  var btn=$("repoCreateSubmit");setBusy(btn,true,"Creating");
+  repoPost({action:"create-repo",slug:slug,name:name,icon:icon,
+    description:description,website:website,
+    theme:{primary:$("repoPrimary").value,background:$("repoBackground").value,
+           accent:$("repoAccent").value}},"create").then(function(r){
+    setBusy(btn,false);
+    if(r.ok){
+      toast("Repo created. Now add your apps.","good");
+      showBox("repoOk","Your repo "+slug+".storocia.us.ci is created. Now add your apps below. "+
+        "Until subdomain addresses are switched on, share "+repoFallbackAddress({slug:slug})+".");
+      $("repoCreateForm").reset();
+      $("repoSlugPreview").textContent="your-name.storocia.us.ci";
+      slugStatus("","");
+      loadRepos().then(function(){$("appRepo").value=slug;});
+    }else showBox("repoError",errorText(r,"Your repo could not be created. Please check the form and try again."));
+  }).catch(function(){
+    setBusy(btn,false);
+    showBox("repoError","We could not reach Storocia. Your repo has not been created.");
+  });
+});
+function renderRepos(){
+  var list=$("repoList");clear(list);
+  var select=$("appRepo");
+  var keep=select.value;
+  clear(select);
+  if(!repos.length){
+    var empty=el("div","empty");
+    empty.appendChild(el("strong",null,"No repo yet"));
+    empty.appendChild(el("span",null,"Pick a name above and press Create my repo. Then add your apps below."));
+    list.appendChild(empty);
+    var none=el("option",null,"Create a repo first");none.value="";select.appendChild(none);
+    return;
+  }
+  repos.forEach(function(repo){
+    var opt=el("option",null,(repo.name||repo.slug)+" ("+repo.slug+".storocia.us.ci)");
+    opt.value=repo.slug;select.appendChild(opt);
+
+    var item=el("div","repo-item");
+    item.appendChild(el("h4",null,repo.name||repo.slug));
+    var addr=el("p","repo-meta");
+    addr.appendChild(el("span","repo-address",repoAddress(repo)));
+    item.appendChild(addr);
+    item.appendChild(el("p","repo-meta","Works now at: "+repoFallbackAddress(repo)));
+    if(repo.description)item.appendChild(el("p","repo-meta",repo.description));
+    if(repo.website&&isHttpsUrl(repo.website)){
+      var siteP=el("p","repo-meta");
+      var site=el("a",null,"Website");
+      site.href=String(repo.website).trim();site.target="_blank";site.rel="noopener noreferrer";
+      siteP.appendChild(site);item.appendChild(siteP);
+    }
+    var actions=el("div","btn-row");
+    var copyAddr=el("button","btn tonal small","Copy address");copyAddr.type="button";
+    copyAddr.addEventListener("click",function(){copyText(repoAddress(repo),"Repo address copied.",copyAddr);});
+    var copyJson=el("button","btn tonal small","Copy storocia.json address");copyJson.type="button";
+    copyJson.addEventListener("click",function(){copyText(repoJsonAddress(repo),"storocia.json address copied.",copyJson);});
+    var copyFallback=el("button","btn tonal small","Copy fallback address");copyFallback.type="button";
+    copyFallback.addEventListener("click",function(){copyText(repoFallbackAddress(repo),"Fallback address copied.",copyFallback);});
+    var open=el("a","btn tonal small","Open repo");
+    open.href=repoFallbackAddress(repo);open.target="_blank";open.rel="noopener noreferrer";
+    var del=el("button","btn danger-text small","Delete repo");del.type="button";
+    del.addEventListener("click",function(){
+      confirmDialog("Delete this repo?",
+        "This deletes "+(repo.name||repo.slug)+" ("+repo.slug+".storocia.us.ci) and all of its apps from Storocia. This cannot be undone.",
+        "Delete repo").then(function(yes){
+        if(!yes)return;
+        showBox("repoError","");showBox("repoOk","");setBusy(del,true,"Deleting");
+        repoPost({action:"delete-repo",slug:repo.slug,confirm:repo.slug},"delete").then(function(r){
+          setBusy(del,false);
+          if(r.ok){toast("Repo deleted.","good");loadRepos();}
+          else showBox("repoError",errorText(r,"The repo could not be deleted."));
+        }).catch(function(){
+          setBusy(del,false);
+          showBox("repoError","We could not reach Storocia. The repo has not been deleted.");
+        });
+      });
+    });
+    actions.appendChild(copyAddr);actions.appendChild(copyJson);
+    actions.appendChild(copyFallback);actions.appendChild(open);actions.appendChild(del);
+    item.appendChild(actions);
+
+    item.appendChild(el("h5",null,"Apps in this repo"));
+    var apps=Array.isArray(repo.apps)?repo.apps:[];
+    if(!apps.length)item.appendChild(el("p","repo-meta","No apps yet. Add your first app below."));
+    apps.forEach(function(app){
+      var row=el("div","app-row");
+      var main=el("div","app-main");
+      main.appendChild(el("div","app-title",app.name||app.bundle||"App"));
+      var parts=[];
+      if(app.bundle)parts.push(String(app.bundle));
+      if(app.version)parts.push("Version "+app.version);
+      if(app.minOS)parts.push("iOS "+app.minOS+" or later");
+      if(app.arch)parts.push(String(app.arch));
+      if(app.category)parts.push(String(app.category));
+      if(app.status)parts.push(String(app.status));
+      if(parts.length)main.appendChild(el("div","app-sub",parts.join(" · ")));
+      if(app.description)main.appendChild(el("div","app-sub",app.description));
+      var downloads=app.downloads||{};
+      var kinds=[];
+      if(downloads.deb)kinds.push(".deb");
+      if(downloads.ipa)kinds.push(".ipa");
+      main.appendChild(el("div","app-sub","Downloads: "+(kinds.length?kinds.join(" and "):"No download links")));
+      row.appendChild(main);
+      var delApp=el("button","btn danger-text small","Delete app");delApp.type="button";
+      delApp.addEventListener("click",function(){
+        confirmDialog("Delete this app?",
+          "This deletes "+(app.name||app.bundle||"this app")+" from "+(repo.name||repo.slug)+". This cannot be undone.",
+          "Delete app").then(function(yes){
+          if(!yes)return;
+          showBox("repoError","");showBox("repoOk","");setBusy(delApp,true,"Deleting");
+          repoPost({action:"delete-app",slug:repo.slug,appId:app.id},"app-delete").then(function(r){
+            setBusy(delApp,false);
+            if(r.ok){toast("App deleted.","good");loadRepos();}
+            else showBox("repoError",errorText(r,"The app could not be deleted."));
+          }).catch(function(){
+            setBusy(delApp,false);
+            showBox("repoError","We could not reach Storocia. The app has not been deleted.");
+          });
+        });
+      });
+      row.appendChild(delApp);
+      item.appendChild(row);
+    });
+    list.appendChild(item);
+  });
+  if(keep&&repos.some(function(repo){return repo.slug===keep;}))select.value=keep;
+}
+function loadRepos(){
+  var btn=$("repoRefresh");setBusy(btn,true,"Refreshing");
+  return api("/api/repos").then(function(r){
+    setBusy(btn,false);
+    if(r.ok&&r.data&&Array.isArray(r.data.repos)){
+      repos=r.data.repos;renderRepos();return;
+    }
+    repos=[];renderRepos();
+    showBox("repoError",errorText(r,"Your repos could not be loaded."));
+  }).catch(function(){
+    setBusy(btn,false);
+    repos=[];renderRepos();
+    showBox("repoError","We could not reach Storocia, so your repos could not be loaded.");
+  });
+}
+$("repoRefresh").addEventListener("click",function(){
+  showBox("repoError","");showBox("repoOk","");loadRepos();
+});
+$("repoAppForm").addEventListener("submit",function(e){
+  e.preventDefault();showBox("repoError","");showBox("repoOk","");
+  var slug=$("appRepo").value;
+  var name=$("appName").value.trim();
+  var bundle=$("appBundle").value.trim();
+  var version=$("appVersion").value.trim();
+  var minOS=$("appMinOs").value.trim();
+  var arch=$("appArch").value;
+  var category=$("appCategory").value.trim();
+  var description=$("appDescription").value.trim();
+  var icon=$("appIcon").value.trim();
+  var deb=$("appDeb").value.trim();
+  var ipa=$("appIpa").value.trim();
+  var ok=true;
+  ok=fieldError("appRepoField","appRepoErr",slug?"":"Pick which repo this app goes in.")&&ok;
+  ok=fieldError("appNameField","appNameErr",name?"":"Type the app name.")&&ok;
+  ok=fieldError("appBundleField","appBundleErr",
+    !bundle?"Type the bundle ID, like com.example.myapp.":
+    (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(bundle.toLowerCase())?"Bundle ID must look like com.example.myapp.":""))&&ok;
+  ok=fieldError("appVersionField","appVersionErr",version?"":"Type the app version, like 1.0.0.")&&ok;
+  ok=fieldError("appMinOsField","appMinOsErr",
+    !minOS?"Type the minimum iOS version, like 9.3.5.":
+    (!/^\d{1,2}(\.\d{1,2}){0,2}$/.test(minOS)?"Minimum iOS must look like 9 or 9.3.5.":""))&&ok;
+  ok=fieldError("appCategoryField","appCategoryErr",category?"":"Type a category, like Tweaks.")&&ok;
+  ok=fieldError("appDescriptionField","appDescriptionErr",description?"":"Type a short description of the app.")&&ok;
+  ok=fieldError("appIconField","appIconErr",
+    !icon?"Type the address of the app icon picture.":
+    (!isHttpsUrl(icon)?"The icon address must start with https://.":""))&&ok;
+  ok=fieldError("appDebField","appDebErr",
+    deb&&!isHttpsUrl(deb)?"The .deb download address must start with https://, or leave it empty.":
+    (!deb&&!ipa?"Add at least one download address, .deb or .ipa.":""))&&ok;
+  ok=fieldError("appIpaField","appIpaErr",
+    ipa&&!isHttpsUrl(ipa)?"The .ipa download address must start with https://, or leave it empty.":"")&&ok;
+  if(!ok)return;
+  var app={name:name,bundle:bundle.toLowerCase(),version:version,minOS:minOS,arch:arch,
+    category:category,description:description,icon:icon,downloads:{}};
+  if(deb)app.downloads.deb=deb;
+  if(ipa)app.downloads.ipa=ipa;
+  var btn=$("repoAppSubmit");setBusy(btn,true,"Adding");
+  /* Flat app fields for the workspace backend, nested app for the
+     earlier contract; both describe the same app. */
+  var addBody={action:"add-app",slug:slug,app:app};
+  Object.keys(app).forEach(function(k){addBody[k]=app[k];});
+  repoPost(addBody,"app-add").then(function(r){
+    setBusy(btn,false);
+    if(r.ok){
+      toast("App added to your repo.","good");
+      $("repoAppForm").reset();
+      loadRepos().then(function(){$("appRepo").value=slug;});
+    }else showBox("repoError",errorText(r,"The app could not be added. Please check the form and try again."));
+  }).catch(function(){
+    setBusy(btn,false);
+    showBox("repoError","We could not reach Storocia. The app has not been added.");
   });
 });
 
