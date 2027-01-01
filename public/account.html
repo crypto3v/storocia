@@ -1,0 +1,1767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/icon.png">
+<title>Account — Storocia</title>
+<meta name="description" content="Your Storocia account, connected domains and DNS records.">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<style>
+/* Storocia account: UIKit grouped-table clarity (inset groups, hairlines,
+   quiet section headers) with a Material 3 dashboard feel (filled pill
+   buttons, outlined fields, tonal chips, snackbar toasts, dialogs).
+   Same colours and wordmark as the store. */
+:root{
+  --bg:#f2f2f7; --panel:#ffffff; --panel2:#f2f2f7; --ink:#000000; --muted:#6e6e73;
+  --hair:rgba(60,60,67,.18); --link:#007aff; --accent:#007aff; --pink:#ff2d55;
+  --green:#248a3d; --green-bg:rgba(52,199,89,.14); --red:#d70015; --red-bg:rgba(255,59,48,.10);
+  --amber:#b25000; --amber-bg:rgba(255,149,0,.14); --chip:#efeff4;
+  --nav-bg:rgba(248,248,250,.78); --nav-ink:#000; --nav-dim:#6e6e73; --nav-on:rgba(118,118,128,.16);
+  --field-border:#c7c7cc; --shadow:0 2px 14px rgba(0,0,0,.07),0 1px 3px rgba(0,0,0,.05);
+  --shadow-big:0 18px 44px rgba(0,0,0,.20),0 3px 10px rgba(0,0,0,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#000;--panel:#1c1c1e;--panel2:#2c2c2e;--ink:#fff;--muted:#aeaeb2;
+  --hair:rgba(84,84,88,.5);--link:#0a84ff;--accent:#0a84ff;--chip:#2c2c2e;
+  --green:#30d158;--green-bg:rgba(48,209,88,.16);--red:#ff6961;--red-bg:rgba(255,105,97,.14);
+  --amber:#ffb340;--amber-bg:rgba(255,179,64,.16);--field-border:#48484a;
+  --nav-bg:rgba(28,28,30,.78);--nav-ink:#fff;--nav-dim:#aeaeb2;--nav-on:rgba(118,118,128,.32);
+  --shadow:0 2px 14px rgba(0,0,0,.45);--shadow-big:0 18px 44px rgba(0,0,0,.6)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word;
+  background:
+    radial-gradient(900px 480px at 85% -120px,rgba(255,45,85,.10),transparent 60%),
+    radial-gradient(800px 460px at -10% 0,rgba(0,122,255,.10),transparent 60%),
+    var(--bg);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),28px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+
+/* ---- top navigation: same floating pill as the store ---- */
+.topbar{position:sticky;top:0;z-index:30;padding:12px 0 6px}
+.nav-pill{width:min(1028px,calc(100% - 32px));margin:0 auto;display:flex;align-items:center;gap:6px;
+  padding:7px 7px 7px 12px;border-radius:999px;color:var(--nav-ink);
+  background:var(--nav-bg);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);
+  border:.5px solid var(--hair);box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;min-height:38px;margin-right:auto;padding-right:8px}
+.logo img{width:34px;height:34px;border-radius:9px;display:block;flex:none}
+.logo .wordmark{display:inline-block;font-family:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive;
+  font-size:26px;font-weight:700;line-height:1;letter-spacing:.01em;transform:rotate(-2deg);
+  background:linear-gradient(92deg,#0a64ff,#7b3fe4,#e83e8c,#ff8a00);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 3px 8px rgba(90,60,220,.30))}
+@media (prefers-color-scheme:dark){
+  .logo .wordmark{background:linear-gradient(92deg,#5eb1ff,#b78bf2,#ff7ab0,#ffb35c);
+    -webkit-background-clip:text;background-clip:text;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.5)) drop-shadow(0 3px 10px rgba(140,90,255,.45))}}
+nav.main{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+nav.main a{color:var(--nav-dim);text-decoration:none;font-size:15px;font-weight:500;
+  padding:8px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav.main a:hover{color:var(--nav-ink)}
+nav.main a.on{background:var(--nav-on);color:var(--nav-ink);font-weight:600}
+@media(max-width:560px){
+  nav.main a{padding:8px 9px;font-size:13.5px}
+  .logo .wordmark{font-size:21px}
+  .logo img{width:30px;height:30px}}
+
+/* ---- page head ---- */
+.hero{margin:14px 0 18px;border-radius:24px;background:var(--panel);box-shadow:var(--shadow);
+  padding:26px 28px;display:flex;gap:20px;align-items:center}
+.hero img.app-icon{width:76px;height:76px;border-radius:18px;flex:none;display:block;
+  box-shadow:0 6px 18px rgba(90,60,220,.28)}
+.hero h1{margin:0 0 6px;font-size:clamp(27px,4.4vw,38px);line-height:1.12;letter-spacing:-.02em;font-weight:700}
+.hero p{margin:0;color:var(--muted);font-size:16px;line-height:1.5;max-width:62ch}
+@media(max-width:560px){.hero{padding:20px;gap:14px}.hero img.app-icon{width:56px;height:56px;border-radius:14px}}
+
+/* ---- banners / notes ---- */
+.banner{border-radius:18px;padding:16px 18px;margin:0 0 18px;font-size:15px;line-height:1.55;
+  background:var(--amber-bg);color:var(--ink);border:1px solid var(--hair)}
+.banner strong{display:block;margin-bottom:2px}
+.note{border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.55;
+  background:var(--panel2);color:var(--muted);margin:14px 0 0}
+.note strong{color:var(--ink)}
+.note.warn{background:var(--amber-bg);color:var(--ink)}
+.note.good{background:var(--green-bg);color:var(--ink)}
+.note.bad{background:var(--red-bg);color:var(--ink)}
+
+/* ---- cards and UIKit-style grouped rows ---- */
+.card{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);
+  padding:24px 26px;margin:0 0 18px}
+@media(max-width:560px){.card{padding:20px 18px;border-radius:20px}}
+.card>h2{margin:0 0 6px;font-size:22px;letter-spacing:-.015em;font-weight:700}
+.card>.lede{margin:0 0 16px;color:var(--muted);font-size:15px;line-height:1.55;max-width:70ch}
+.section-head{margin:26px 4px 8px;font-size:13px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted)}
+.group{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin:0 0 6px}
+.row{display:flex;align-items:center;gap:14px;padding:13px 16px;min-height:52px}
+.row+.row{border-top:.5px solid var(--hair)}
+.row .row-main{flex:1;min-width:0}
+.row .row-title{font-size:16px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.row .row-sub{font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:1px;overflow-wrap:anywhere}
+.row .row-value{font-size:15px;color:var(--muted);text-align:right;overflow-wrap:anywhere}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:560px){.row{flex-wrap:wrap}.row .row-value{text-align:left}}
+
+/* ---- status chips ---- */
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;
+  font-size:13px;font-weight:600;background:var(--chip);color:var(--muted);line-height:1.3}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.chip.ok{background:var(--green-bg);color:var(--green)}
+.chip.wait{background:var(--amber-bg);color:var(--amber)}
+.chip.bad{background:var(--red-bg);color:var(--red)}
+.chip.plain::before{display:none}
+
+/* ---- buttons: M3 filled / tonal / text, pill shaped ---- */
+.btn{border:0;border-radius:999px;padding:0 22px;min-height:46px;font-weight:600;font-size:15.5px;
+  color:#fff;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;transition:filter .15s ease,transform .1s ease}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn.pink{background:var(--pink)}
+.btn.tonal{background:var(--chip);color:var(--ink)}
+.btn.danger{background:var(--red);color:#fff}
+.btn.small{min-height:44px;padding:0 16px;font-size:14px}
+.btn.danger-text{background:var(--red-bg);color:var(--red)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.spinner{width:16px;height:16px;border-radius:50%;flex:none;
+  border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
+.btn.tonal .spinner{border-color:var(--hair);border-top-color:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation-duration:2s}html{scroll-behavior:auto}}
+
+/* ---- segmented control (Sign in / Create account) ---- */
+.seg{display:flex;background:var(--panel2);border-radius:999px;padding:4px;gap:4px;margin:0 0 20px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;min-height:44px;
+  font-size:15.5px;font-weight:600;color:var(--muted);padding:6px 10px}
+.seg button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+
+/* ---- M3 outlined fields with labels above, hints and errors below ---- */
+.field{display:block;margin:0 0 16px}
+.field>span.lab{display:block;font-size:14px;font-weight:600;margin:0 0 7px}
+.field .hint{display:block;font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:6px}
+.field .err{display:none;font-size:13.5px;color:var(--red);line-height:1.45;margin-top:6px;font-weight:500}
+.field.invalid .err{display:block}
+.field input[type="text"],.field input[type="email"],.field input[type="password"],
+.field input[type="number"],.field select,.field textarea{
+  width:100%;min-height:52px;border:1.5px solid var(--field-border);border-radius:14px;
+  background:var(--panel);padding:12px 15px;font-size:16px}
+.field textarea{min-height:0;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,122,255,.22)}
+.field.invalid input{border-color:var(--red)}
+.field.invalid input:focus{box-shadow:0 0 0 3px rgba(255,59,48,.20)}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:84px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  border:0;background:var(--chip);color:var(--ink);border-radius:999px;
+  min-height:44px;min-width:64px;padding:0 14px;font-size:13.5px;font-weight:600}
+.strength{display:flex;gap:5px;margin-top:9px}
+.strength i{flex:1;height:5px;border-radius:99px;background:var(--chip)}
+.strength[data-level="1"] i:nth-child(1){background:var(--red)}
+.strength[data-level="2"] i:nth-child(-n+2){background:#ff9500}
+.strength[data-level="3"] i:nth-child(-n+3){background:#ffcc00}
+.strength[data-level="4"] i{background:var(--green)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.field-row{grid-template-columns:1fr}}
+.form-error{display:none;border-radius:14px;padding:13px 15px;margin:0 0 16px;
+  background:var(--red-bg);color:var(--ink);font-size:14.5px;line-height:1.5}
+.form-error.show{display:block}
+.form-ok{display:none;border-radius:14px;padding:13px 15px;margin:0 0 16px;
+  background:var(--green-bg);color:var(--ink);font-size:14.5px;line-height:1.5}
+.form-ok.show{display:block}
+.turnstile-box{min-height:70px;display:flex;align-items:center;margin:4px 0 6px}
+.turnstile-box .ts-note{color:var(--muted);font-size:14px;line-height:1.5}
+
+/* ---- wizard steps ---- */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px}
+.steps>li{display:flex;gap:14px}
+.steps .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;
+  font-weight:700;font-size:15px;display:grid;place-items:center;margin-top:1px}
+.steps .step-body{flex:1;min-width:0}
+.steps h3{margin:4px 0 6px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.steps p{margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.55;max-width:68ch}
+.inline-form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.inline-form .field{flex:1;min-width:min(280px,100%);margin:0}
+.inline-form .btn{margin-top:2px}
+
+/* ---- record tables: dashboard table on wide screens, cards on phones ---- */
+.table-wrap{border:1px solid var(--hair);border-radius:16px;overflow:hidden;margin:12px 0}
+table.records{width:100%;border-collapse:collapse;font-size:14.5px}
+table.records th{text-align:left;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;padding:11px 14px;background:var(--panel2);
+  border-bottom:.5px solid var(--hair)}
+table.records td{padding:12px 14px;vertical-align:top;border-bottom:.5px solid var(--hair);
+  overflow-wrap:anywhere;line-height:1.45}
+table.records tr:last-child td{border-bottom:0}
+table.records td code,code.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13.5px;overflow-wrap:anywhere}
+.type-tag{display:inline-block;border-radius:8px;background:var(--chip);color:var(--ink);
+  font-weight:700;font-size:12.5px;padding:3px 9px;letter-spacing:.03em}
+td .cell-actions{display:flex;gap:7px;flex-wrap:wrap}
+@media(max-width:719px){
+  .table-wrap{border:0;border-radius:0;overflow:visible}
+  table.records thead{display:none}
+  table.records,table.records tbody,table.records tr,table.records td{display:block;width:100%}
+  table.records tr{border:1px solid var(--hair);border-radius:16px;padding:8px 14px;margin:0 0 10px;background:var(--panel)}
+  table.records td{border-bottom:.5px solid var(--hair);padding:9px 0;display:flex;gap:14px;align-items:flex-start}
+  table.records td:last-child{border-bottom:0}
+  table.records td::before{content:attr(data-label);flex:none;width:86px;font-size:12px;font-weight:600;
+    letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  table.records td .cell-val{flex:1;min-width:0}
+}
+.empty{border:1.5px dashed var(--field-border);border-radius:18px;padding:26px 20px;
+  text-align:center;color:var(--muted);font-size:15px;line-height:1.55;margin:12px 0}
+.empty strong{display:block;color:var(--ink);font-size:16.5px;margin-bottom:4px}
+.example-banner{border-radius:14px;padding:12px 15px;margin:12px 0 0;font-size:14.5px;line-height:1.55;
+  background:var(--amber-bg);color:var(--ink)}
+pre.zone-file{background:var(--panel2);border:1px solid var(--hair);border-radius:14px;
+  padding:15px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13.5px;line-height:1.6;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0}
+
+/* ---- guides ---- */
+details.guide{border-top:.5px solid var(--hair)}
+details.guide:first-of-type{border-top:0}
+details.guide summary{cursor:pointer;padding:15px 2px;min-height:44px;font-size:16px;font-weight:600;
+  list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary::after{content:"›";color:var(--muted);font-size:22px;line-height:1;
+  transform:rotate(90deg);transition:transform .18s ease;flex:none}
+details.guide[open] summary::after{transform:rotate(-90deg)}
+details.guide .guide-body{padding:0 2px 16px;color:var(--muted);font-size:15px;line-height:1.6}
+details.guide ol,details.guide ul{margin:0;padding-left:22px}
+details.guide li{margin:0 0 7px}
+details.guide strong{color:var(--ink)}
+
+/* ---- danger zone ---- */
+.card.danger{border:1.5px solid rgba(255,59,48,.45)}
+.card.danger>h2{color:var(--red)}
+
+/* ---- toast (M3 snackbar) ---- */
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));
+  z-index:60;display:flex;flex-direction:column;gap:8px;width:min(520px,calc(100% - 32px))}
+.toast{background:#2c2c2e;color:#fff;border-radius:14px;padding:14px 17px;font-size:15px;line-height:1.45;
+  box-shadow:var(--shadow-big);display:flex;gap:12px;align-items:flex-start;
+  animation:toast-in .22s cubic-bezier(.2,.9,.3,1.2)}
+@media (prefers-color-scheme:dark){.toast{background:#f2f2f7;color:#000}}
+.toast.bad{border-left:5px solid var(--red)}
+.toast.good{border-left:5px solid var(--green)}
+.toast button{border:0;background:none;color:inherit;font-weight:700;padding:0 6px;flex:none;min-height:44px}
+@keyframes toast-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---- dialog ---- */
+.dialog-backdrop{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);
+  display:grid;place-items:center;padding:18px}
+.dialog{background:var(--panel);color:var(--ink);border-radius:26px;box-shadow:var(--shadow-big);
+  width:min(440px,100%);padding:24px;animation:toast-in .2s ease-out}
+.dialog h2{margin:0 0 8px;font-size:20px;letter-spacing:-.01em}
+.dialog p{margin:0;color:var(--muted);font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.dialog .btn-row{justify-content:flex-end}
+
+footer{color:var(--muted);font-size:13.5px;line-height:1.6;text-align:center;padding:10px 16px 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="nav-pill">
+    <a class="logo" href="/" aria-label="Storocia — back to the store">
+      <img src="/icon.png" alt="" width="34" height="34">
+      <span class="wordmark">Storocia</span>
+    </a>
+    <nav class="main" aria-label="Storocia">
+      <a href="/">Store</a>
+      <a href="/account.html" class="on" aria-current="page">Account</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <img class="app-icon" src="/icon.png" alt="Storocia app icon" width="76" height="76">
+    <div>
+      <h1>Your Storocia account</h1>
+      <p>Sign in to connect your own domain to Storocia and manage its DNS records. Your account lives on this website only — it is not part of the iPod app.</p>
+    </div>
+  </div>
+
+  <div class="banner" id="notLiveBanner" hidden role="status">
+    <strong>Accounts are not live yet.</strong>
+    <span id="notLiveText">The account service did not answer, so signing in and creating an account are switched off for now. Nothing you type here has been sent or saved. Please try again later.</span>
+  </div>
+
+  <p class="note" id="loadingNote" role="status">Checking whether you are signed in.</p>
+
+  <!-- ============ signed out ============ -->
+  <section class="card" id="authCard" hidden aria-labelledby="authHeading">
+    <h2 id="authHeading">Sign in or create an account</h2>
+    <p class="lede">One account for the Storocia website. There is no password reset email yet, so please save your password somewhere safe — if you lose it, we cannot email you a new one.</p>
+
+    <div class="seg" role="tablist" aria-label="Sign in or create an account">
+      <button type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="loginPanel">Sign in</button>
+      <button type="button" role="tab" id="tabRegister" aria-selected="false" aria-controls="registerPanel">Create account</button>
+    </div>
+
+    <form id="loginPanel" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+      <div class="form-error" id="loginError" role="alert"></div>
+      <label class="field" id="loginEmailField">
+        <span class="lab">Email address</span>
+        <input id="loginEmail" type="email" name="email" autocomplete="email" inputmode="email" required>
+        <span class="err" id="loginEmailErr"></span>
+      </label>
+      <label class="field" id="loginPasswordField">
+        <span class="lab">Password</span>
+        <span class="pw-wrap">
+          <input id="loginPassword" type="password" name="password" autocomplete="current-password" required>
+          <button type="button" class="pw-toggle" data-pw-toggle="loginPassword" aria-label="Show password">Show</button>
+        </span>
+        <span class="err" id="loginPasswordErr"></span>
+      </label>
+      <div class="turnstile-box" id="loginTurnstile"><span class="ts-note">Loading the robot check.</span></div>
+      <div class="btn-row">
+        <button class="btn" type="submit" id="loginSubmit">Sign in</button>
+      </div>
+    </form>
+
+    <form id="registerPanel" role="tabpanel" aria-labelledby="tabRegister" novalidate hidden>
+      <div class="form-error" id="registerError" role="alert"></div>
+      <label class="field" id="registerNameField">
+        <span class="lab">Display name</span>
+        <input id="registerName" type="text" name="displayName" autocomplete="name" maxlength="80" required>
+        <span class="hint">The name shown on your account. It does not have to be your real name.</span>
+        <span class="err" id="registerNameErr"></span>
+      </label>
+      <label class="field" id="registerEmailField">
+        <span class="lab">Email address</span>
+        <input id="registerEmail" type="email" name="email" autocomplete="email" inputmode="email" required>
+        <span class="err" id="registerEmailErr"></span>
+      </label>
+      <label class="field" id="registerPasswordField">
+        <span class="lab">Password</span>
+        <span class="pw-wrap">
+          <input id="registerPassword" type="password" name="password" autocomplete="new-password" required>
+          <button type="button" class="pw-toggle" data-pw-toggle="registerPassword" aria-label="Show password">Show</button>
+        </span>
+        <span class="strength" id="registerStrength" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="hint" id="registerStrengthHint">Use at least 10 characters. A few random words together make a strong password that is easy to remember.</span>
+        <span class="err" id="registerPasswordErr"></span>
+      </label>
+      <div class="turnstile-box" id="registerTurnstile"><span class="ts-note">Loading the robot check.</span></div>
+      <div class="btn-row">
+        <button class="btn pink" type="submit" id="registerSubmit">Create account</button>
+      </div>
+      <p class="note"><strong>Please save your password.</strong> There is no password reset email yet, so a lost password cannot be recovered by email. Use a password you do not use anywhere else.</p>
+    </form>
+  </section>
+
+  <!-- ============ signed in ============ -->
+  <div id="dashboard" hidden>
+
+    <p class="section-head">Profile</p>
+    <div class="group" aria-label="Your profile">
+      <div class="row">
+        <img src="/icon.png" alt="" width="44" height="44" style="border-radius:11px;flex:none">
+        <div class="row-main">
+          <div class="row-title" id="profileName">Your account</div>
+          <div class="row-sub" id="profileEmail"></div>
+        </div>
+        <span class="chip plain" id="profileVerified"></span>
+      </div>
+      <div class="row">
+        <div class="row-main"><div class="row-title">Account created</div></div>
+        <div class="row-value" id="profileCreated"></div>
+      </div>
+      <div class="row">
+        <div class="row-main">
+          <div class="row-title">Sign out</div>
+          <div class="row-sub">Sign out of Storocia on this browser.</div>
+        </div>
+        <div class="row-actions"><button class="btn tonal small" type="button" id="logoutBtn">Sign out</button></div>
+      </div>
+    </div>
+    <p class="note">This account is for the Storocia website only. It does not sign you in to the iPod app.</p>
+
+    <!-- ===== DNS dashboard ===== -->
+    <section class="card" id="dnsDashboard" aria-labelledby="dnsDashHeading" style="margin-top:26px">
+      <h2 id="dnsDashHeading">DNS dashboard</h2>
+      <p class="lede">Keep the DNS records for your domains in one place, then copy or download them as a zone file to add at your DNS host. Storocia is not a registrar or a DNS host, so saving a record here does not publish it by itself — it takes effect where your domain's nameservers point.</p>
+      <div class="form-error" id="zoneError" role="alert"></div>
+      <div class="btn-row" style="margin-top:0"><button class="btn tonal small" type="button" id="refreshDns">Refresh domains and zones</button></div>
+
+      <h3 style="margin:18px 0 4px;font-size:17px">Your DNS zones</h3>
+      <div id="zoneList"></div>
+
+      <form class="inline-form" id="createZoneForm" novalidate style="margin-top:14px">
+        <label class="field" id="createZoneField">
+          <span class="lab">Create a zone for a domain</span>
+          <input id="createZoneDomain" type="text" inputmode="url" autocomplete="off"
+                 placeholder="example.com" aria-describedby="createZoneHint">
+          <span class="hint" id="createZoneHint">Type the domain without https:// and without a trailing slash. Creating a zone also starts connecting the domain, so verification records will appear in the Connect section below.</span>
+          <span class="err" id="createZoneErr"></span>
+        </label>
+        <button class="btn" type="submit" id="createZoneSubmit">Create zone</button>
+      </form>
+
+      <div class="btn-row">
+        <button class="btn tonal small" type="button" id="exampleToggle" aria-expanded="false" aria-controls="examplePreview">Show an example preview</button>
+      </div>
+      <div id="examplePreview" hidden>
+        <p class="example-banner"><strong>EXAMPLE ONLY.</strong> The records below are made-up example data so you can see what a zone looks like. They are not your records, they are not saved, and they are not live DNS.</p>
+        <div class="table-wrap">
+          <table class="records">
+            <caption class="sr-only">Example DNS records, not live data</caption>
+            <thead><tr><th scope="col">Type</th><th scope="col">Name</th><th scope="col">Value</th><th scope="col">TTL</th><th scope="col">Priority</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Type"><span class="cell-val"><span class="type-tag">A</span></span></td>
+                  <td data-label="Name"><span class="cell-val"><code>example.com</code></span></td>
+                  <td data-label="Value"><span class="cell-val"><code>192.0.2.1</code></span></td>
+                  <td data-label="TTL"><span class="cell-val">3600</span></td>
+                  <td data-label="Priority"><span class="cell-val">—</span></td></tr>
+              <tr><td data-label="Type"><span class="cell-val"><span class="type-tag">CNAME</span></span></td>
+                  <td data-label="Name"><span class="cell-val"><code>www.example.com</code></span></td>
+                  <td data-label="Value"><span class="cell-val"><code>example.com</code></span></td>
+                  <td data-label="TTL"><span class="cell-val">3600</span></td>
+                  <td data-label="Priority"><span class="cell-val">—</span></td></tr>
+              <tr><td data-label="Type"><span class="cell-val"><span class="type-tag">MX</span></span></td>
+                  <td data-label="Name"><span class="cell-val"><code>example.com</code></span></td>
+                  <td data-label="Value"><span class="cell-val"><code>mail.example.com</code></span></td>
+                  <td data-label="TTL"><span class="cell-val">3600</span></td>
+                  <td data-label="Priority"><span class="cell-val">10</span></td></tr>
+              <tr><td data-label="Type"><span class="cell-val"><span class="type-tag">TXT</span></span></td>
+                  <td data-label="Name"><span class="cell-val"><code>_storocia.example.com</code></span></td>
+                  <td data-label="Value"><span class="cell-val"><code>storocia-verify=EXAMPLE-ONLY</code></span></td>
+                  <td data-label="TTL"><span class="cell-val">3600</span></td>
+                  <td data-label="Priority"><span class="cell-val">—</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="zoneView" hidden>
+        <h3 style="margin:24px 0 4px;font-size:19px" id="zoneViewTitle">Zone</h3>
+        <p class="lede" id="zoneViewSub" style="margin-bottom:4px"></p>
+        <label class="field" id="recordSearchField" style="margin-top:14px">
+          <span class="lab">Search records in this zone</span>
+          <input id="recordSearch" type="search" autocomplete="off" placeholder="Search by type, name or value">
+          <span class="hint" id="recordSearchHint"></span>
+        </label>
+        <div id="zoneRecords"></div>
+
+        <form id="recordForm" novalidate style="margin-top:18px">
+          <h3 style="margin:0 0 12px;font-size:17px" id="recordFormTitle">Add a record</h3>
+          <div class="form-error" id="recordError" role="alert"></div>
+          <div class="field-row">
+            <label class="field" id="recordTypeField">
+              <span class="lab">Type</span>
+              <select id="recordType">
+                <option value="A">A — points to an IPv4 address</option>
+                <option value="AAAA">AAAA — points to an IPv6 address</option>
+                <option value="CNAME">CNAME — points to another name</option>
+                <option value="MX">MX — mail server</option>
+                <option value="TXT">TXT — text, often for verification</option>
+                <option value="NS">NS — nameserver</option>
+                <option value="SRV">SRV — service location</option>
+                <option value="CAA">CAA — certificate authority</option>
+              </select>
+              <span class="err" id="recordTypeErr"></span>
+            </label>
+            <label class="field" id="recordNameField">
+              <span class="lab">Name</span>
+              <input id="recordName" type="text" autocomplete="off" placeholder="www">
+              <span class="hint" id="recordNameHint">Use @ for the domain itself, or a short name like www.</span>
+              <span class="err" id="recordNameErr"></span>
+            </label>
+          </div>
+          <label class="field" id="recordValueField">
+            <span class="lab">Value</span>
+            <input id="recordValue" type="text" autocomplete="off" placeholder="192.0.2.1">
+            <span class="hint" id="recordValueHint">For an A record this is an IPv4 address.</span>
+            <span class="err" id="recordValueErr"></span>
+          </label>
+          <div class="field-row">
+            <label class="field" id="recordTtlField">
+              <span class="lab">TTL (seconds)</span>
+              <input id="recordTtl" type="number" min="60" max="86400" step="60" value="3600" inputmode="numeric">
+              <span class="hint">How long other servers remember this record. 3600 is one hour.</span>
+              <span class="err" id="recordTtlErr"></span>
+            </label>
+            <label class="field" id="recordPriorityField">
+              <span class="lab">Priority</span>
+              <input id="recordPriority" type="number" min="0" max="65535" step="1" inputmode="numeric" placeholder="10">
+              <span class="hint">Only used by MX and SRV records. Lower wins.</span>
+              <span class="err" id="recordPriorityErr"></span>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="submit" id="recordSubmit">Add record</button>
+            <button class="btn tonal" type="button" id="recordCancelEdit" hidden>Cancel editing</button>
+          </div>
+        </form>
+
+        <h3 style="margin:24px 0 4px;font-size:17px">Zone file</h3>
+        <p class="lede" style="margin-bottom:0">Copy or download this zone file and import it at your DNS host, or use it as a checklist while you type the records in by hand.</p>
+        <pre class="zone-file" id="zoneFilePreview" aria-label="Zone file preview"></pre>
+        <div class="btn-row">
+          <button class="btn tonal" type="button" id="copyZoneFile">Copy zone file</button>
+          <button class="btn tonal" type="button" id="downloadZoneFile">Download zone file</button>
+          <button class="btn danger-text" type="button" id="deleteZoneBtn">Delete this zone</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== connect wizard ===== -->
+    <section class="card" aria-labelledby="connectHeading">
+      <h2 id="connectHeading">Connect a domain to Storocia</h2>
+      <p class="lede">Point a domain you already own at the Storocia store. Storocia is not a registrar or a DNS host, so you keep your domain where it is and add two records there: one proves the domain is yours, and one sends visitors to Storocia.</p>
+      <div class="form-error" id="dnsError" role="alert"></div>
+      <div class="form-ok" id="dnsOk" role="status"></div>
+
+      <ol class="steps">
+        <li>
+          <span class="n" aria-hidden="true">1</span>
+          <div class="step-body">
+            <h3>Enter your domain</h3>
+            <p>A subdomain like store.example.com or www.example.com is the easiest. The bare domain itself, like example.com, needs special handling — see the warning in step 2.</p>
+            <form class="inline-form" id="addDomainForm" novalidate>
+              <label class="field" id="addDomainField">
+                <span class="lab">Domain</span>
+                <input id="addDomainInput" type="text" inputmode="url" autocomplete="off" placeholder="store.example.com">
+                <span class="hint">Type it without https:// and without a trailing slash.</span>
+                <span class="err" id="addDomainErr"></span>
+              </label>
+              <button class="btn" type="submit" id="addDomainSubmit">Add domain</button>
+            </form>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">2</span>
+          <div class="step-body">
+            <h3>Add these records at your DNS host</h3>
+            <p id="step2Intro">Add a domain in step 1 and the exact records to copy will appear here.</p>
+            <div id="step2Records"></div>
+            <p class="note warn"><strong>Using the bare domain (the apex), like example.com?</strong> A plain CNAME record is not allowed at the apex. If your DNS is on Cloudflare, use CNAME flattening in your Cloudflare zone. If your domain is on int.yt, use its reverse proxy instead. A www or other subdomain avoids this problem completely.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">3</span>
+          <div class="step-body">
+            <h3>Verify</h3>
+            <p>DNS changes can take a few minutes, and sometimes a few hours, to spread. When you have added both records, press Verify. You can also run the public checker below to see what the rest of the internet sees right now.</p>
+            <div class="btn-row" style="margin-top:0">
+              <button class="btn pink" type="button" id="verifyBtn" disabled>Verify domain</button>
+              <span id="verifyStatus" role="status"></span>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <h3 style="margin:26px 0 4px;font-size:17px">Connected domains</h3>
+      <div id="domainList"></div>
+    </section>
+
+    <!-- ===== public checker ===== -->
+    <section class="card" aria-labelledby="checkerHeading">
+      <h2 id="checkerHeading">Public DNS checker</h2>
+      <p class="lede">Look up what public DNS says about any domain right now. This reads public records only and changes nothing.</p>
+      <div class="form-error" id="checkError" role="alert"></div>
+      <form class="inline-form" id="checkForm" novalidate>
+        <label class="field" id="checkField">
+          <span class="lab">Domain to check</span>
+          <input id="checkInput" type="text" inputmode="url" autocomplete="off" placeholder="store.example.com">
+          <span class="err" id="checkErr"></span>
+        </label>
+        <button class="btn" type="submit" id="checkSubmit">Check DNS</button>
+      </form>
+      <div id="checkResults" style="margin-top:14px"></div>
+    </section>
+
+    <!-- ===== guides ===== -->
+    <section class="card" aria-labelledby="guidesHeading">
+      <h2 id="guidesHeading">Where to add the records</h2>
+      <p class="lede">The records are the same everywhere. Only the buttons you press to add them change.</p>
+
+      <details class="guide">
+        <summary>int.yt</summary>
+        <div class="guide-body">
+          <ol>
+            <li>Sign in at <strong>panel.dns.int.yt</strong> — that is the Intent-DNS panel. panel.int.yt is a different Intent service.</li>
+            <li>Open your domain, then its DNS records.</li>
+            <li>Add a <strong>TXT</strong> record with the name and value from step 2 above.</li>
+            <li>For a subdomain, add a <strong>CNAME</strong> record pointing to <strong>storocia.pages.dev</strong>.</li>
+            <li>For the bare domain, use the int.yt <strong>reverse proxy</strong> pointing at storocia.pages.dev instead of a CNAME, because a CNAME is not allowed at the apex.</li>
+            <li>Save, wait a few minutes, then come back here and press <strong>Verify domain</strong>.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="guide">
+        <summary>Cloudflare</summary>
+        <div class="guide-body">
+          <ol>
+            <li>Sign in to Cloudflare and open your domain's zone.</li>
+            <li>Go to <strong>DNS</strong>, then <strong>Records</strong>, then <strong>Add record</strong>.</li>
+            <li>Add the <strong>TXT</strong> record from step 2. In the Name box you can type just the part before your domain.</li>
+            <li>Add a <strong>CNAME</strong> record for your subdomain or www, with the target <strong>storocia.pages.dev</strong>.</li>
+            <li>For the bare domain, Cloudflare's <strong>CNAME flattening</strong> lets the apex point at storocia.pages.dev. Set the proxy status the way you want it, then save.</li>
+            <li>Wait a few minutes, then come back here and press <strong>Verify domain</strong>.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="guide">
+        <summary>Another registrar or DNS host</summary>
+        <div class="guide-body">
+          <ol>
+            <li>Sign in where you bought the domain, or where its nameservers point.</li>
+            <li>Find the section called <strong>DNS</strong>, <strong>DNS records</strong>, <strong>Zone editor</strong> or similar.</li>
+            <li>Add a <strong>TXT</strong> record with the name and value from step 2. Some hosts want only the part before your domain in the Name box, and some want the whole name — if the record does not appear in the public checker, try the other way.</li>
+            <li>Add a <strong>CNAME</strong> record for your subdomain or www, pointing to <strong>storocia.pages.dev</strong>. Do not put a CNAME on the bare domain; use www instead, or move the zone to a host with apex flattening or a reverse proxy.</li>
+            <li>Leave the TTL at the default, or set 3600. Save the records.</li>
+            <li>Wait for the change to spread, check it with the public checker above, then press <strong>Verify domain</strong>.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="guide">
+        <summary>Keeping your account and domain safe</summary>
+        <div class="guide-body">
+          <ul>
+            <li>Use a <strong>unique password</strong> for Storocia that you do not use anywhere else, and save it somewhere safe. There is no password reset email yet.</li>
+            <li>Turn on <strong>DNSSEC</strong> at your registrar if it offers it, so other servers can check your records have not been tampered with.</li>
+            <li>Keep <strong>registrar lock</strong> (sometimes called transfer lock) switched on, so your domain cannot be moved away without you unlocking it first.</li>
+            <li>Use a strong, unique password and two-factor sign-in at your registrar too — whoever controls the registrar controls the domain.</li>
+            <li>Only add records you recognise. If a TXT value here ever changes, update it at your DNS host and verify again.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== change password ===== -->
+    <section class="card" aria-labelledby="changePwHeading">
+      <h2 id="changePwHeading">Change your password</h2>
+      <p class="lede">You will need your current password. There is no password reset email yet, so save the new one somewhere safe.</p>
+      <form id="changePwForm" novalidate>
+        <div class="form-error" id="changePwError" role="alert"></div>
+        <div class="form-ok" id="changePwOk" role="status"></div>
+        <label class="field" id="currentPwField">
+          <span class="lab">Current password</span>
+          <span class="pw-wrap">
+            <input id="currentPassword" type="password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" data-pw-toggle="currentPassword" aria-label="Show password">Show</button>
+          </span>
+          <span class="err" id="currentPwErr"></span>
+        </label>
+        <label class="field" id="newPwField">
+          <span class="lab">New password</span>
+          <span class="pw-wrap">
+            <input id="newPassword" type="password" autocomplete="new-password" required>
+            <button type="button" class="pw-toggle" data-pw-toggle="newPassword" aria-label="Show password">Show</button>
+          </span>
+          <span class="strength" id="newPwStrength" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="hint" id="newPwStrengthHint">Use at least 10 characters, and do not reuse a password from another site.</span>
+          <span class="err" id="newPwErr"></span>
+        </label>
+        <div class="btn-row">
+          <button class="btn" type="submit" id="changePwSubmit">Change password</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== danger zone ===== -->
+    <section class="card danger" aria-labelledby="deleteHeading">
+      <h2 id="deleteHeading">Delete your account</h2>
+      <p class="lede">This deletes your Storocia account and its connected domains and DNS zones from Storocia. It does not delete your domain at your registrar, and it does not remove records you added at your DNS host — remove those yourself if you no longer want them. This cannot be undone.</p>
+      <form id="deleteForm" novalidate>
+        <div class="form-error" id="deleteError" role="alert"></div>
+        <label class="field" id="deletePwField">
+          <span class="lab">Your password</span>
+          <span class="pw-wrap">
+            <input id="deletePassword" type="password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" data-pw-toggle="deletePassword" aria-label="Show password">Show</button>
+          </span>
+          <span class="err" id="deletePwErr"></span>
+        </label>
+        <label class="field" id="deleteConfirmField">
+          <span class="lab">Type DELETE to confirm</span>
+          <input id="deleteConfirm" type="text" autocomplete="off" required>
+          <span class="err" id="deleteConfirmErr"></span>
+        </label>
+        <div class="btn-row">
+          <button class="btn danger" type="submit" id="deleteSubmit">Delete my account</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    Storocia is not a registrar or a DNS host. Your domain stays with the company you bought it from.<br>
+    <a href="/">Back to the Storocia store</a>
+  </footer>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<div id="dialogRoot"></div>
+
+<script>
+"use strict";
+/* All server and user text is put on the page with textContent only. */
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){
+  var n=document.createElement(tag);
+  if(cls)n.className=cls;
+  if(text!==undefined&&text!==null)n.textContent=String(text);
+  return n;
+}
+function clear(node){while(node.firstChild)node.removeChild(node.firstChild);}
+
+/* ---------- toasts ---------- */
+function toast(message,kind){
+  var box=$("toasts");
+  var t=el("div","toast"+(kind?" "+kind:""));
+  t.appendChild(el("span",null,message));
+  var close=el("button",null,"Dismiss");
+  close.type="button";
+  close.addEventListener("click",function(){t.remove();});
+  t.appendChild(close);
+  box.appendChild(t);
+  setTimeout(function(){if(t.parentNode)t.remove();},6500);
+}
+
+/* ---------- confirm dialog (instead of a browser popup) ---------- */
+var dialogResolve=null;
+function confirmDialog(title,body,confirmLabel){
+  var trigger=document.activeElement;
+  return new Promise(function(resolve){
+    dialogResolve=resolve;
+    var root=$("dialogRoot");clear(root);
+    var back=el("div","dialog-backdrop");
+    var dlg=el("div","dialog");
+    dlg.setAttribute("role","alertdialog");
+    dlg.setAttribute("aria-modal","true");
+    dlg.setAttribute("aria-labelledby","dialogTitle");
+    dlg.setAttribute("aria-describedby","dialogBody");
+    var h=el("h2",null,title);h.id="dialogTitle";
+    var p=el("p",null,body);p.id="dialogBody";
+    var row=el("div","btn-row");
+    var cancel=el("button","btn tonal","Cancel");cancel.type="button";
+    var ok=el("button","btn danger",confirmLabel||"Confirm");ok.type="button";
+    function done(value){
+      clear(root);
+      document.removeEventListener("keydown",onKey);
+      if(trigger&&trigger.focus)trigger.focus();
+      if(dialogResolve){var r=dialogResolve;dialogResolve=null;r(value);}
+    }
+    function onKey(e){
+      if(e.key==="Escape")done(false);
+      if(e.key==="Tab"){
+        var focusable=[cancel,ok],idx=focusable.indexOf(document.activeElement);
+        e.preventDefault();
+        var next=e.shiftKey?(idx<=0?focusable.length-1:idx-1):(idx===focusable.length-1?0:idx+1);
+        focusable[next].focus();
+      }
+    }
+    cancel.addEventListener("click",function(){done(false);});
+    ok.addEventListener("click",function(){done(true);});
+    back.addEventListener("click",function(e){if(e.target===back)done(false);});
+    document.addEventListener("keydown",onKey);
+    row.appendChild(cancel);row.appendChild(ok);
+    dlg.appendChild(h);dlg.appendChild(p);dlg.appendChild(row);
+    back.appendChild(dlg);root.appendChild(back);
+    cancel.focus();
+  });
+}
+
+/* ---------- API ---------- */
+function api(path,options){
+  options=options||{};
+  var init={method:options.method||"GET",headers:{},credentials:"same-origin"};
+  if(options.body!==undefined){
+    init.method="POST";
+    init.headers["content-type"]="application/json";
+    init.headers["x-storocia-request"]="1";
+    init.body=JSON.stringify(options.body);
+  }
+  return fetch(path,init).then(function(res){
+    return res.text().then(function(text){
+      var data=null;
+      try{data=text?JSON.parse(text):null;}catch(e){data=null;}
+      return {status:res.status,ok:res.ok&&!(data&&data.ok===false),data:data};
+    });
+  });
+}
+function errorText(result,fallback){
+  if(result&&result.data&&typeof result.data.error==="string"&&result.data.error)return result.data.error;
+  if(result&&(result.status===404||result.status===503))
+    return "This part of Storocia is not live yet. Nothing was saved. Please try again later.";
+  if(result&&result.status===401)return "You are signed out. Please sign in again.";
+  return fallback||"Something went wrong. Please try again.";
+}
+function setBusy(btn,busy,label){
+  if(!btn)return;
+  if(busy){
+    if(!btn.dataset.label)btn.dataset.label=btn.textContent;
+    btn.disabled=true;clear(btn);
+    btn.appendChild(el("span","spinner"));
+    btn.appendChild(el("span",null,label||"Working"));
+  }else{
+    btn.disabled=false;
+    if(btn.dataset.label){btn.textContent=btn.dataset.label;delete btn.dataset.label;}
+  }
+}
+function showBox(id,message){
+  var box=$(id);
+  if(message){box.textContent=message;box.classList.add("show");}
+  else{box.textContent="";box.classList.remove("show");}
+}
+function fieldError(fieldId,errId,message){
+  var f=$(fieldId),e=$(errId);
+  var input=f.querySelector("input,select,textarea");
+  if(message){
+    f.classList.add("invalid");e.textContent=message;
+    if(input){input.setAttribute("aria-invalid","true");input.setAttribute("aria-describedby",errId);}
+    return false;
+  }
+  f.classList.remove("invalid");e.textContent="";
+  if(input)input.removeAttribute("aria-invalid");
+  return true;
+}
+document.addEventListener("submit",function(e){
+  var first=e.target.querySelector(".field.invalid input,.field.invalid select,.field.invalid textarea");
+  if(first)first.focus();
+});
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+function cleanDomain(v){
+  return String(v||"").trim().toLowerCase()
+    .replace(/^https?:\/\//,"").replace(/\/.*$/,"").replace(/\.$/,"");
+}
+function validDomain(v){
+  if(!v||v.length>253||v.indexOf(".")===-1)return false;
+  return v.split(".").every(function(label){
+    return /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(label)&&label.length<=63;
+  });
+}
+function domainError(v){
+  if(!v)return "Type a domain, for example store.example.com.";
+  if(!validDomain(v))return "That does not look like a domain. Use letters, numbers and hyphens, with at least one dot, and no https:// or spaces.";
+  return "";
+}
+function formatDate(v){
+  if(!v)return "Not recorded";
+  var d=new Date(v);
+  if(isNaN(d.getTime()))return String(v);
+  return d.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+}
+function copyText(text,successMessage,btn){
+  var original=btn?btn.textContent:null;
+  function confirmCopy(){
+    toast(successMessage,"good");
+    if(btn){btn.textContent="Copied";setTimeout(function(){btn.textContent=original;},2000);}
+  }
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text;ta.setAttribute("readonly","");
+    ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    var ok=false;
+    try{ok=document.execCommand("copy");}catch(e){ok=false;}
+    ta.remove();
+    if(ok)confirmCopy();else toast("Copy did not work in this browser. Please select the text and copy it yourself.","bad");
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(confirmCopy,fallback);
+  }else fallback();
+}
+
+/* ---------- password show toggles and strength ---------- */
+Array.prototype.forEach.call(document.querySelectorAll("[data-pw-toggle]"),function(btn){
+  btn.addEventListener("click",function(){
+    var input=$(btn.getAttribute("data-pw-toggle"));
+    var showing=input.type==="text";
+    input.type=showing?"password":"text";
+    btn.textContent=showing?"Show":"Hide";
+    btn.setAttribute("aria-label",showing?"Show password":"Hide password");
+    input.focus();
+  });
+});
+function strengthLevel(pw){
+  if(!pw)return 0;
+  var score=0;
+  if(pw.length>=10)score++;
+  if(pw.length>=14)score++;
+  if(/[a-z]/.test(pw)&&/[A-Z]/.test(pw))score++;
+  if(/[0-9]/.test(pw))score++;
+  if(/[^A-Za-z0-9]/.test(pw))score++;
+  if(pw.length<10)return 1;
+  return Math.max(1,Math.min(4,score));
+}
+function wireStrength(inputId,barId,hintId,baseHint){
+  var input=$(inputId),bar=$(barId),hint=$(hintId);
+  input.addEventListener("input",function(){
+    var level=strengthLevel(input.value);
+    bar.setAttribute("data-level",String(level));
+    var words=["", "Weak — make it longer. A few random words together work well.",
+      "Okay — longer is stronger. Aim for 14 characters or more.",
+      "Good password length. Keep it unique to Storocia.",
+      "Strong. Save it somewhere safe, because there is no reset email yet."];
+    hint.textContent=input.value?words[level]:baseHint;
+  });
+}
+wireStrength("registerPassword","registerStrength","registerStrengthHint",
+  "Use at least 10 characters. A few random words together make a strong password that is easy to remember.");
+wireStrength("newPassword","newPwStrength","newPwStrengthHint",
+  "Use at least 10 characters, and do not reuse a password from another site.");
+
+/* ---------- Turnstile ---------- */
+var siteKey="",turnstileWidgets={login:null,register:null},turnstileTokens={login:"",register:""};
+function renderTurnstile(which){
+  var box=$(which+"Turnstile");
+  if(turnstileWidgets[which]!==null||!box)return;
+  if(!siteKey){
+    clear(box);
+    box.appendChild(el("span","ts-note","The robot check is not configured yet, so this form cannot be sent until it is switched on."));
+    return;
+  }
+  if(!window.turnstile){
+    setTimeout(function(){renderTurnstile(which);},250);
+    return;
+  }
+  clear(box);
+  try{
+    turnstileWidgets[which]=window.turnstile.render(box,{
+      sitekey:siteKey,
+      action:which==="login"?"account-login":"account-register",
+      callback:function(token){turnstileTokens[which]=token;},
+      "expired-callback":function(){turnstileTokens[which]="";},
+      "error-callback":function(){turnstileTokens[which]="";}
+    });
+  }catch(e){
+    clear(box);
+    box.appendChild(el("span","ts-note","The robot check could not load. Check your connection and reload the page."));
+  }
+}
+function resetTurnstile(which){
+  turnstileTokens[which]="";
+  if(window.turnstile&&turnstileWidgets[which]!==null){
+    try{window.turnstile.reset(turnstileWidgets[which]);}catch(e){}
+  }
+}
+function loadConfig(){
+  return api("/api/config").then(function(r){
+    if(r.ok&&r.data&&typeof r.data.turnstileSiteKey==="string")siteKey=r.data.turnstileSiteKey.trim();
+  }).catch(function(){siteKey="";}).then(function(){
+    renderTurnstile("login");
+    if(!$("registerPanel").hidden)renderTurnstile("register");
+  });
+}
+
+/* ---------- auth tabs ---------- */
+function selectTab(which){
+  var login=which==="login";
+  $("tabLogin").setAttribute("aria-selected",String(login));
+  $("tabRegister").setAttribute("aria-selected",String(!login));
+  $("loginPanel").hidden=!login;
+  $("registerPanel").hidden=login;
+  if(!login)renderTurnstile("register");
+}
+$("tabLogin").addEventListener("click",function(){selectTab("login");});
+$("tabRegister").addEventListener("click",function(){selectTab("register");});
+
+/* ---------- page state ---------- */
+var currentUser=null,domains=[],zones=[],selectedZoneDomain="",wizardDomain=null,editingRecordId=null,editingRecord=null;
+var recordsCache={},recordsLoading={};
+function showSignedOut(){
+  currentUser=null;
+  $("loadingNote").hidden=true;
+  $("authCard").hidden=false;
+  $("dashboard").hidden=true;
+}
+function showNotLive(message){
+  $("loadingNote").hidden=true;
+  $("notLiveBanner").hidden=false;
+  if(message)$("notLiveText").textContent=message;
+  $("authCard").hidden=false;
+  $("dashboard").hidden=true;
+  $("loginSubmit").disabled=true;
+  $("registerSubmit").disabled=true;
+}
+function showDashboard(user){
+  currentUser=user;
+  $("loadingNote").hidden=true;
+  $("notLiveBanner").hidden=true;
+  $("authCard").hidden=true;
+  $("dashboard").hidden=false;
+  $("profileName").textContent=user.displayName||"Your account";
+  $("profileEmail").textContent=user.email||"";
+  var chip=$("profileVerified");
+  if(user.emailVerified){chip.textContent="Email verified";chip.className="chip ok";}
+  else{chip.textContent="Email not verified";chip.className="chip wait";}
+  $("profileCreated").textContent=formatDate(user.createdAt);
+  loadDns();
+}
+function checkSession(){
+  return api("/api/account").then(function(r){
+    if(r.ok&&r.data&&r.data.user){showDashboard(r.data.user);return;}
+    if(r.status===401){showSignedOut();return;}
+    showNotLive();
+  }).catch(function(){
+    showNotLive("We could not reach the account service, so signing in and creating an account are switched off for now. Nothing you type here has been sent or saved. Please check your connection and try again.");
+  });
+}
+
+/* ---------- sign in / register / out ---------- */
+$("loginPanel").addEventListener("submit",function(e){
+  e.preventDefault();showBox("loginError","");
+  var email=$("loginEmail").value.trim(),pw=$("loginPassword").value,ok=true;
+  ok=fieldError("loginEmailField","loginEmailErr",validEmail(email)?"":"Type a valid email address, for example you@example.com.")&&ok;
+  ok=fieldError("loginPasswordField","loginPasswordErr",pw?"":"Type your password.")&&ok;
+  if(!ok)return;
+  if(siteKey&&!turnstileTokens.login){showBox("loginError","Please complete the robot check, then press Sign in again.");return;}
+  var btn=$("loginSubmit");setBusy(btn,true,"Signing in");
+  api("/api/account",{body:{action:"login",email:email,password:pw,"cf-turnstile-response":turnstileTokens.login}})
+    .then(function(r){
+      setBusy(btn,false);resetTurnstile("login");
+      if(r.ok&&r.data&&r.data.user){toast("Signed in. Welcome back.","good");showDashboard(r.data.user);return;}
+      if(r.ok){checkSession();return;}
+      showBox("loginError",errorText(r,"Sign in did not work. Check your email and password and try again."));
+    }).catch(function(){
+      setBusy(btn,false);resetTurnstile("login");
+      showBox("loginError","We could not reach Storocia. Nothing was sent. Check your connection and try again.");
+    });
+});
+$("registerPanel").addEventListener("submit",function(e){
+  e.preventDefault();showBox("registerError","");
+  var name=$("registerName").value.trim(),email=$("registerEmail").value.trim(),pw=$("registerPassword").value,ok=true;
+  ok=fieldError("registerNameField","registerNameErr",name?"":"Type a display name.")&&ok;
+  ok=fieldError("registerEmailField","registerEmailErr",validEmail(email)?"":"Type a valid email address, for example you@example.com.")&&ok;
+  ok=fieldError("registerPasswordField","registerPasswordErr",
+    pw.length>=10?"":"Use at least 10 characters. A few random words together work well.")&&ok;
+  if(!ok)return;
+  if(siteKey&&!turnstileTokens.register){showBox("registerError","Please complete the robot check, then press Create account again.");return;}
+  var btn=$("registerSubmit");setBusy(btn,true,"Creating account");
+  api("/api/account",{body:{action:"register",email:email,displayName:name,password:pw,"cf-turnstile-response":turnstileTokens.register}})
+    .then(function(r){
+      setBusy(btn,false);resetTurnstile("register");
+      if(r.ok&&r.data&&r.data.user){toast("Account created. Welcome to Storocia.","good");showDashboard(r.data.user);return;}
+      if(r.ok){toast("Account created. Please sign in.","good");selectTab("login");return;}
+      showBox("registerError",errorText(r,"Your account could not be created. Please check the details and try again."));
+    }).catch(function(){
+      setBusy(btn,false);resetTurnstile("register");
+      showBox("registerError","We could not reach Storocia. Nothing was sent. Check your connection and try again.");
+    });
+});
+$("logoutBtn").addEventListener("click",function(){
+  var btn=$("logoutBtn");setBusy(btn,true,"Signing out");
+  api("/api/account",{body:{action:"logout"}}).then(function(r){
+    setBusy(btn,false);
+    if(r.ok){toast("Signed out.","good");showSignedOut();loadConfig();}
+    else toast(errorText(r,"Sign out did not work. Please try again."),"bad");
+  }).catch(function(){setBusy(btn,false);toast("We could not reach Storocia, so you are still signed in here.","bad");});
+});
+
+/* ---------- change password / delete account ---------- */
+$("changePwForm").addEventListener("submit",function(e){
+  e.preventDefault();showBox("changePwError","");showBox("changePwOk","");
+  var current=$("currentPassword").value,next=$("newPassword").value,ok=true;
+  ok=fieldError("currentPwField","currentPwErr",current?"":"Type your current password.")&&ok;
+  ok=fieldError("newPwField","newPwErr",
+    next.length>=10?"":"Use at least 10 characters for the new password.")&&ok;
+  if(ok&&current===next)ok=fieldError("newPwField","newPwErr","The new password is the same as the current one. Choose a different password.");
+  if(!ok)return;
+  var btn=$("changePwSubmit");setBusy(btn,true,"Changing password");
+  api("/api/account",{body:{action:"change-password",currentPassword:current,newPassword:next}})
+    .then(function(r){
+      setBusy(btn,false);
+      if(r.ok){
+        $("currentPassword").value="";$("newPassword").value="";
+        $("newPwStrength").setAttribute("data-level","0");
+        showBox("changePwOk","Password changed. Save the new password somewhere safe — there is no password reset email yet.");
+        toast("Password changed.","good");
+      }else showBox("changePwError",errorText(r,"Your password could not be changed. Check your current password and try again."));
+    }).catch(function(){setBusy(btn,false);showBox("changePwError","We could not reach Storocia. Your password has not been changed.");});
+});
+$("deleteForm").addEventListener("submit",function(e){
+  e.preventDefault();showBox("deleteError","");
+  var pw=$("deletePassword").value,confirm=$("deleteConfirm").value.trim(),ok=true;
+  ok=fieldError("deletePwField","deletePwErr",pw?"":"Type your password.")&&ok;
+  ok=fieldError("deleteConfirmField","deleteConfirmErr",confirm==="DELETE"?"":"Type DELETE in capital letters to confirm.")&&ok;
+  if(!ok)return;
+  confirmDialog("Delete your Storocia account?",
+    "Your account, connected domains and DNS zones will be deleted from Storocia. Your domain at your registrar and any records at your DNS host will not be touched. This cannot be undone.",
+    "Delete my account").then(function(yes){
+    if(!yes)return;
+    var btn=$("deleteSubmit");setBusy(btn,true,"Deleting account");
+    api("/api/account",{body:{action:"delete-account",password:pw,confirm:"DELETE"}})
+      .then(function(r){
+        setBusy(btn,false);
+        if(r.ok){toast("Your Storocia account has been deleted.","good");showSignedOut();loadConfig();}
+        else showBox("deleteError",errorText(r,"Your account could not be deleted. Check your password and try again."));
+      }).catch(function(){setBusy(btn,false);showBox("deleteError","We could not reach Storocia. Your account has not been deleted.");});
+  });
+});
+
+/* ---------- DNS data ---------- */
+function zoneToDomain(z){
+  return {domain:z.domain,status:z.status,
+    txtName:z.txtRecord?z.txtRecord.host:(z.txtName||""),
+    txtValue:z.txtRecord?z.txtRecord.value:(z.txtValue||""),
+    cnameName:z.cnameName||z.domain,
+    cnameTarget:z.cnameTarget||"storocia.pages.dev",
+    instructions:z.instructions||"",
+    createdAt:z.createdAt,verifiedAt:z.verifiedAt,lastCheckedAt:z.lastCheckedAt,checks:z.checks};
+}
+function normaliseZones(data){
+  if(data&&Array.isArray(data.zones))return data.zones;
+  if(data&&Array.isArray(data.domains)){
+    return data.domains.map(function(d){
+      return {domain:d.domain,status:d.status,records:Array.isArray(d.records)?d.records:[]};
+    });
+  }
+  return [];
+}
+function extractZone(data,fallbackDomain){
+  var obj=(data&&(data.zone||(data.domain&&typeof data.domain==="object"?data.domain:null)))||data||{};
+  var domain=obj.domain&&typeof obj.domain==="string"?obj.domain:fallbackDomain;
+  return zoneToDomain({domain:domain,status:obj.status,txtRecord:obj.txtRecord,
+    txtName:obj.txtName,txtValue:obj.txtValue,cnameName:obj.cnameName,
+    cnameTarget:obj.cnameTarget,instructions:obj.instructions,
+    createdAt:obj.createdAt,verifiedAt:obj.verifiedAt,lastCheckedAt:obj.lastCheckedAt,checks:obj.checks});
+}
+function loadDns(){
+  $("zoneList").setAttribute("aria-busy","true");
+  $("domainList").setAttribute("aria-busy","true");
+  return api("/api/dns").then(function(r){
+    $("zoneList").removeAttribute("aria-busy");$("domainList").removeAttribute("aria-busy");
+    if(!r.ok){
+      domains=[];zones=[];
+      renderDomains();renderZones();
+      showBox("zoneError",errorText(r,"Your domains and DNS zones could not be loaded."));
+      return;
+    }
+    $("zoneList").removeAttribute("aria-busy");$("domainList").removeAttribute("aria-busy");
+    zones=normaliseZones(r.data);
+    domains=(r.data&&Array.isArray(r.data.domains))?r.data.domains:zones.map(zoneToDomain);
+    showBox("zoneError","");
+    renderDomains();renderZones();
+  }).catch(function(){
+    $("zoneList").removeAttribute("aria-busy");$("domainList").removeAttribute("aria-busy");
+    domains=[];zones=[];renderDomains();renderZones();
+    showBox("zoneError","We could not reach Storocia, so your domains and DNS zones could not be loaded.");
+  });
+}
+function statusChip(status){
+  var s=String(status||"pending").toLowerCase();
+  var chip=el("span","chip "+(s==="verified"||s==="active"?"ok":(s==="failed"||s==="error"?"bad":"wait")));
+  chip.textContent=s==="verified"?"Verified":(s==="active"?"Active":(s==="failed"?"Check failed":(s==="pending"?"Waiting for DNS":String(status||"Waiting for DNS"))));
+  return chip;
+}
+
+/* ---------- connect wizard ---------- */
+function recordRow(type,name,value){
+  var tr=document.createElement("tr");
+  function cell(label,node){
+    var td=document.createElement("td");td.setAttribute("data-label",label);
+    var wrap=el("span","cell-val");wrap.appendChild(node);td.appendChild(wrap);return td;
+  }
+  tr.appendChild(cell("Type",el("span","type-tag",type)));
+  tr.appendChild(cell("Name",el("code",null,name)));
+  tr.appendChild(cell("Value",el("code",null,value)));
+  var actions=el("span","cell-actions");
+  var copyName=el("button","btn tonal small","Copy name");copyName.type="button";
+  copyName.addEventListener("click",function(){copyText(name,"Copied record name: "+name,copyName);});
+  var copyValue=el("button","btn tonal small","Copy value");copyValue.type="button";
+  copyValue.addEventListener("click",function(){copyText(value,"Copied record value.",copyValue);});
+  actions.appendChild(copyName);actions.appendChild(copyValue);
+  tr.appendChild(cell("Copy",actions));
+  return tr;
+}
+function showWizardRecords(domainObj){
+  wizardDomain=domainObj;
+  var box=$("step2Records");clear(box);
+  if(!domainObj){
+    $("step2Intro").textContent="Add a domain in step 1 and the exact records to copy will appear here.";
+    $("verifyBtn").disabled=true;
+    return;
+  }
+  var domain=domainObj.domain||"";
+  var txtName=domainObj.txtName||("_storocia."+domain);
+  var txtValue=domainObj.txtValue||"";
+  var cnameName=domainObj.cnameName||domain;
+  var cnameTarget=domainObj.cnameTarget||"storocia.pages.dev";
+  $("step2Intro").textContent="Add both of these records for "+domain+" at your DNS host, exactly as shown."+
+    (domainObj.instructions?" "+domainObj.instructions:"");
+  var wrap=el("div","table-wrap");
+  var table=el("table","records");
+  var thead=document.createElement("thead"),hrow=document.createElement("tr");
+  ["Type","Name","Value","Copy"].forEach(function(h){
+    var th=el("th",null,h);th.setAttribute("scope","col");hrow.appendChild(th);
+  });
+  thead.appendChild(hrow);table.appendChild(thead);
+  var tbody=document.createElement("tbody");
+  tbody.appendChild(recordRow("TXT",txtName,txtValue||"Waiting for the verification value from Storocia"));
+  tbody.appendChild(recordRow("CNAME",cnameName,cnameTarget));
+  table.appendChild(tbody);wrap.appendChild(table);box.appendChild(wrap);
+  if(!txtValue){
+    box.appendChild(el("p","note warn","Storocia has not given a verification value for this domain yet. Do not invent one — remove the domain and add it again, or try later."));
+  }
+  $("verifyBtn").disabled=false;
+  $("verifyBtn").textContent="Verify "+domain;
+  var status=$("verifyStatus");clear(status);status.appendChild(statusChip(domainObj.status));
+}
+function renderDomains(){
+  var box=$("domainList");clear(box);
+  if(!domains.length){
+    var empty=el("div","empty");
+    empty.appendChild(el("strong",null,"No connected domains yet"));
+    empty.appendChild(el("span",null,"Add a domain in step 1 above and it will be listed here with its verification status."));
+    box.appendChild(empty);
+    return;
+  }
+  var group=el("div","group");
+  domains.forEach(function(d){
+    var row=el("div","row");
+    var main=el("div","row-main");
+    main.appendChild(el("div","row-title",d.domain||"Domain"));
+    var sub=[];
+    if(d.createdAt)sub.push("Added "+formatDate(d.createdAt));
+    if(d.verifiedAt)sub.push("Verified "+formatDate(d.verifiedAt));
+    if(d.lastCheckedAt)sub.push("Last checked "+formatDate(d.lastCheckedAt));
+    if(typeof d.checks==="number")sub.push(d.checks+(d.checks===1?" check":" checks"));
+    main.appendChild(el("div","row-sub",sub.join(" · ")||"Not checked yet"));
+    row.appendChild(main);
+    row.appendChild(statusChip(d.status));
+    var actions=el("div","row-actions");
+    var show=el("button","btn tonal small","Show records");show.type="button";
+    show.addEventListener("click",function(){
+      showWizardRecords(d);
+      $("step2Records").scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    var verify=el("button","btn tonal small","Verify");verify.type="button";
+    verify.addEventListener("click",function(){verifyDomain(d.domain,verify);});
+    var remove=el("button","btn danger-text small","Remove");remove.type="button";
+    remove.addEventListener("click",function(){
+      confirmDialog("Remove "+(d.domain||"this domain")+" from Storocia?",
+        "Storocia will forget this domain and its verification. Records you added at your DNS host stay there until you remove them yourself.",
+        "Remove domain").then(function(yes){
+        if(!yes)return;
+        setBusy(remove,true,"Removing");
+        api("/api/dns",{body:{action:"remove",domain:d.domain}}).then(function(r){
+          setBusy(remove,false);
+          if(r.ok){
+            toast("Domain removed from Storocia.","good");
+            if(wizardDomain&&wizardDomain.domain===d.domain)showWizardRecords(null);
+            loadDns();
+          }else showBox("dnsError",errorText(r,"The domain could not be removed."));
+        }).catch(function(){setBusy(remove,false);showBox("dnsError","We could not reach Storocia. The domain has not been removed.");});
+      });
+    });
+    actions.appendChild(show);actions.appendChild(verify);actions.appendChild(remove);
+    row.appendChild(actions);
+    group.appendChild(row);
+  });
+  box.appendChild(group);
+}
+function verifyDomain(domain,btn){
+  if(!domain)return;
+  showBox("dnsError","");showBox("dnsOk","");
+  if(btn)setBusy(btn,true,"Verifying");
+  api("/api/dns",{body:{action:"verify",domain:domain}}).then(function(r){
+    if(btn)setBusy(btn,false);
+    if(r.ok){
+      var obj=extractZone(r.data,domain);
+      var status=String(obj.status||"").toLowerCase();
+      if(status==="verified"||obj.verifiedAt){
+        showBox("dnsOk",domain+" is verified. It now points at Storocia.");
+        toast(domain+" is verified.","good");
+      }else{
+        showBox("dnsOk","We checked "+domain+", but the records are not visible in public DNS yet. DNS can take a few minutes or longer to spread — check the records in step 2, then verify again.");
+      }
+      loadDns().then(function(){
+        var fresh=domains.filter(function(d){return d.domain===domain;})[0];
+        if(fresh)showWizardRecords(fresh);
+      });
+    }else showBox("dnsError",errorText(r,"Verification could not be run. Please try again."));
+  }).catch(function(){
+    if(btn)setBusy(btn,false);
+    showBox("dnsError","We could not reach Storocia, so verification did not run.");
+  });
+}
+$("addDomainForm").addEventListener("submit",function(e){
+  e.preventDefault();showBox("dnsError","");showBox("dnsOk","");
+  var domain=cleanDomain($("addDomainInput").value);
+  $("addDomainInput").value=domain;
+  if(!fieldError("addDomainField","addDomainErr",domainError(domain)))return;
+  var btn=$("addDomainSubmit");setBusy(btn,true,"Adding domain");
+  api("/api/dns",{body:{action:"add",domain:domain}}).then(function(r){
+    setBusy(btn,false);
+    if(r.ok){
+      var obj=extractZone(r.data,domain);
+      showWizardRecords(obj);
+      showBox("dnsOk",domain+" has been added. Now add the two records in step 2 at your DNS host, then verify in step 3.");
+      toast("Domain added. Add the records in step 2.","good");
+      loadDns();
+    }else showBox("dnsError",errorText(r,"The domain could not be added. Please check it and try again."));
+  }).catch(function(){setBusy(btn,false);showBox("dnsError","We could not reach Storocia. The domain has not been added.");});
+});
+$("verifyBtn").addEventListener("click",function(){
+  if(wizardDomain)verifyDomain(wizardDomain.domain,$("verifyBtn"));
+});
+
+/* ---------- public checker ---------- */
+function checkRow(title,sub,chipText,chipKind){
+  var group=el("div","group");
+  var row=el("div","row");
+  var main=el("div","row-main");
+  main.appendChild(el("div","row-title",title));
+  if(sub)main.appendChild(el("div","row-sub",sub));
+  row.appendChild(main);
+  if(chipText)row.appendChild(el("span","chip "+(chipKind||"wait"),chipText));
+  group.appendChild(row);
+  return group;
+}
+function renderCheck(domain,data){
+  var results=$("checkResults");clear(results);
+  var check=(data&&data.check)||data||{};
+  results.appendChild(el("p","section-head","Results for "+domain));
+  var records=check.records;
+  if(Array.isArray(records)){
+    if(!records.length)results.appendChild(checkRow("Public DNS records","No records were found in public DNS for "+domain+".","Not found","wait"));
+    records.forEach(function(r){
+      if(r&&typeof r==="object"){
+        var title=((r.type?String(r.type).toUpperCase()+" ":"")+(r.name||domain)).trim();
+        results.appendChild(checkRow(title,String(r.value||r.content||r.data||""),"Found","ok"));
+      }else results.appendChild(checkRow("Public DNS record",String(r),"Found","ok"));
+    });
+  }else if(records&&typeof records==="object"){
+    var keys=Object.keys(records);
+    if(!keys.length)results.appendChild(checkRow("Public DNS records","No records were found in public DNS for "+domain+".","Not found","wait"));
+    keys.forEach(function(k){
+      var v=records[k],values=[],found=false,expected="";
+      if(Array.isArray(v)){values=v;found=v.length>0;}
+      else if(v&&typeof v==="object"){
+        values=Array.isArray(v.values)?v.values:(v.value?[v.value]:[]);
+        found=typeof v.found==="boolean"?v.found:values.length>0;
+        expected=v.expected||"";
+      }else if(v){values=[v];found=true;}
+      var label=k.toUpperCase()==="TXT"?"TXT verification record":
+        (k.toUpperCase()==="CNAME"?"CNAME record":k.toUpperCase()+" records");
+      results.appendChild(checkRow(label,
+        (values.length?values.join(", "):"No records found in public DNS.")+(expected?" Expected: "+expected:""),
+        found?"Found":"Not found",found?"ok":"wait"));
+    });
+  }
+  var checks=check.checks;
+  function renderOneCheck(name,c){
+    var ok=null,detail="";
+    if(typeof c==="boolean")ok=c;
+    else if(c&&typeof c==="object"){
+      if(typeof c.ok==="boolean")ok=c.ok;
+      else if(typeof c.passed==="boolean")ok=c.passed;
+      else if(typeof c.found==="boolean")ok=c.found;
+      else if(c.status)ok=/^(ok|pass|passed|verified|found|active)$/i.test(String(c.status));
+      detail=c.detail||c.message||c.description||c.expected||"";
+      name=c.name||c.label||c.title||name;
+    }else if(c)detail=String(c);
+    results.appendChild(checkRow(String(name),detail?String(detail):"",
+      ok===null?"Checked":(ok?"Passed":"Not yet"),ok?"ok":"wait"));
+  }
+  if(Array.isArray(checks)&&checks.length){
+    results.appendChild(el("p","section-head","Checks"));
+    checks.forEach(function(c,i){renderOneCheck("Check "+(i+1),c);});
+  }else if(checks&&typeof checks==="object"&&Object.keys(checks).length){
+    results.appendChild(el("p","section-head","Checks"));
+    Object.keys(checks).forEach(function(k){renderOneCheck(k,checks[k]);});
+  }
+  var advice=check.advice;
+  if(advice&&(Array.isArray(advice)?advice.length:String(advice))){
+    var note=el("div","note");
+    note.appendChild(el("strong",null,"What to do next"));
+    var ul=document.createElement("ul");
+    (Array.isArray(advice)?advice:[advice]).forEach(function(line){
+      ul.appendChild(el("li",null,line&&typeof line==="object"?(line.message||line.detail||JSON.stringify(line)):line));
+    });
+    note.appendChild(ul);
+    results.appendChild(note);
+  }
+}
+$("checkForm").addEventListener("submit",function(e){
+  e.preventDefault();showBox("checkError","");
+  var domain=cleanDomain($("checkInput").value);
+  $("checkInput").value=domain;
+  if(!fieldError("checkField","checkErr",domainError(domain)))return;
+  var btn=$("checkSubmit");setBusy(btn,true,"Checking DNS");
+  var results=$("checkResults");clear(results);
+  results.appendChild(el("p","note","Checking public DNS for "+domain+"."));
+  api("/api/dns?action=check&domain="+encodeURIComponent(domain)).then(function(r){
+    setBusy(btn,false);
+    if(!r.ok){clear(results);showBox("checkError",errorText(r,"The DNS check could not be run. Please try again."));return;}
+    renderCheck(domain,r.data);
+  }).catch(function(){
+    setBusy(btn,false);clear(results);
+    showBox("checkError","We could not reach Storocia, so the DNS check did not run.");
+  });
+});
+
+/* ---------- DNS dashboard: zones and records ---------- */
+function selectedZone(){
+  return zones.filter(function(z){return z.domain===selectedZoneDomain;})[0]||null;
+}
+function renderZones(){
+  var box=$("zoneList");clear(box);
+  if(!zones.length){
+    selectedZoneDomain="";
+    var empty=el("div","empty");
+    empty.appendChild(el("strong",null,"No DNS zones yet"));
+    empty.appendChild(el("span",null,"Create a zone below to start keeping records for a domain. Or press Show an example preview to see what a zone looks like first."));
+    box.appendChild(empty);
+    $("zoneView").hidden=true;
+    return;
+  }
+  if(!selectedZone())selectedZoneDomain=zones[0].domain;
+  var group=el("div","group");
+  zones.forEach(function(z){
+    var row=el("div","row");
+    var main=el("div","row-main");
+    main.appendChild(el("div","row-title",z.domain||"Zone"));
+    var count=typeof z.recordCount==="number"?z.recordCount:
+      (recordsCache[z.domain]?recordsCache[z.domain].length:(Array.isArray(z.records)?z.records.length:0));
+    main.appendChild(el("div","row-sub",count+(count===1?" record saved in Storocia":" records saved in Storocia")));
+    row.appendChild(main);
+    if(z.status)row.appendChild(statusChip(z.status));
+    var actions=el("div","row-actions");
+    var open=el("button","btn "+(z.domain===selectedZoneDomain?"":"tonal ")+"small",
+      z.domain===selectedZoneDomain?"Open now":"Open zone");
+    open.type="button";
+    open.setAttribute("aria-pressed",String(z.domain===selectedZoneDomain));
+    open.addEventListener("click",function(){
+      selectedZoneDomain=z.domain;editingRecordId=null;resetRecordForm();renderZones();
+      $("zoneView").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    actions.appendChild(open);
+    row.appendChild(actions);
+    group.appendChild(row);
+  });
+  box.appendChild(group);
+  renderZoneView();
+  fetchRecords(selectedZoneDomain);
+}
+function fetchRecords(domain,force){
+  if(!domain||recordsLoading[domain])return Promise.resolve();
+  if(recordsCache[domain]&&!force)return Promise.resolve();
+  recordsLoading[domain]=true;
+  return api("/api/dns?action=records&domain="+encodeURIComponent(domain)).then(function(r){
+    recordsLoading[domain]=false;
+    if(r.ok&&r.data&&Array.isArray(r.data.records)){
+      recordsCache[domain]=r.data.records;
+    }else{
+      recordsCache[domain]=recordsCache[domain]||[];
+      showBox("recordError",errorText(r,"Records for "+domain+" could not be loaded."));
+    }
+    if(selectedZoneDomain===domain)renderZoneView();
+  }).catch(function(){
+    recordsLoading[domain]=false;
+    recordsCache[domain]=recordsCache[domain]||[];
+    showBox("recordError","We could not reach Storocia, so records for "+domain+" could not be loaded.");
+    if(selectedZoneDomain===domain)renderZoneView();
+  });
+}
+function zoneFileText(zone){
+  var lines=["; Storocia DNS zone file for "+zone.domain,
+    "; Saved records only. Add these at your DNS host to publish them.",
+    "$ORIGIN "+zone.domain+".","$TTL 3600",""];
+  var records=recordsCache[zone.domain]||(Array.isArray(zone.records)?zone.records:[]);
+  if(!records.length)lines.push("; No records saved yet.");
+  records.forEach(function(r){
+    var name=String(r.name||"@");
+    var fqdn=name==="@"?zone.domain+".":(name.indexOf(".")===-1?name+"."+zone.domain+".":name.replace(/\.$/,"")+".");
+    var ttl=r.ttl?String(r.ttl):"3600";
+    var value=String(r.value||"");
+    if(String(r.type).toUpperCase()==="TXT"&&value.charAt(0)!=='"')value='"'+value.replace(/"/g,'\\"')+'"';
+    if((String(r.type).toUpperCase()==="CNAME"||String(r.type).toUpperCase()==="MX"||
+        String(r.type).toUpperCase()==="NS")&&value&&value.charAt(value.length-1)!==".")value+=".";
+    var priority=(r.priority!==undefined&&r.priority!==null&&r.priority!=="")?String(r.priority)+" ":"";
+    lines.push(fqdn+" "+ttl+" IN "+String(r.type||"A").toUpperCase()+" "+priority+value);
+  });
+  return lines.join("\n")+"\n";
+}
+function ttlLabel(ttl){
+  var n=Number(ttl);
+  if(!isFinite(n))return String(ttl);
+  if(n===3600)return "3600 (1 hour)";
+  if(n===300)return "300 (5 minutes)";
+  if(n===86400)return "86400 (1 day)";
+  if(n%3600===0)return n+" ("+(n/3600)+" hours)";
+  if(n%60===0)return n+" ("+(n/60)+" minutes)";
+  return n+" seconds";
+}
+function renderZoneView(){
+  var zone=selectedZone();
+  var view=$("zoneView");
+  if(!zone){view.hidden=true;return;}
+  view.hidden=false;
+  $("zoneViewTitle").textContent="Zone: "+zone.domain;
+  $("zoneViewSub").textContent="Records saved in Storocia for "+zone.domain+". Copy or download the zone file below to publish them at your DNS host.";
+  var box=$("zoneRecords");clear(box);
+  var allRecords=recordsCache[zone.domain]||(Array.isArray(zone.records)?zone.records:[]);
+  if(!recordsCache[zone.domain]&&recordsLoading[zone.domain]){
+    var loading=el("div","empty");
+    loading.appendChild(el("strong",null,"Loading records"));
+    loading.appendChild(el("span",null,"Fetching the records saved for "+zone.domain+"."));
+    box.appendChild(loading);
+    $("zoneFilePreview").textContent="Loading records for "+zone.domain+".";
+    return;
+  }
+  var query=($("recordSearch").value||"").trim().toLowerCase();
+  var records=query?allRecords.filter(function(r){
+    return (String(r.type||"")+" "+String(r.name||"")+" "+String(r.value||"")).toLowerCase().indexOf(query)!==-1;
+  }):allRecords;
+  $("recordSearchHint").textContent=allRecords.length?
+    (query?"Showing "+records.length+" of "+allRecords.length+" records matching your search.":
+           allRecords.length+(allRecords.length===1?" record in this zone.":" records in this zone.")):"";
+  if(query&&allRecords.length&&!records.length){
+    var noMatch=el("div","empty");
+    noMatch.appendChild(el("strong",null,"No records match your search"));
+    noMatch.appendChild(el("span",null,"Nothing in "+zone.domain+" matches that search. Clear the search box to see every record again."));
+    box.appendChild(noMatch);
+  }else if(!records.length){
+    var empty=el("div","empty");
+    empty.appendChild(el("strong",null,"No records in this zone yet"));
+    empty.appendChild(el("span",null,"Add your first record with the form below. Nothing is published until you add the records at your DNS host."));
+    box.appendChild(empty);
+  }else{
+    var wrap=el("div","table-wrap");
+    var table=el("table","records");
+    var thead=document.createElement("thead"),hrow=document.createElement("tr");
+    ["Type","Name","Value","TTL","Priority","Actions"].forEach(function(h){
+      var th=el("th",null,h);th.setAttribute("scope","col");hrow.appendChild(th);
+    });
+    thead.appendChild(hrow);table.appendChild(thead);
+    var tbody=document.createElement("tbody");
+    records.forEach(function(r){
+      var tr=document.createElement("tr");
+      function cell(label,node){
+        var td=document.createElement("td");td.setAttribute("data-label",label);
+        var w=el("span","cell-val");w.appendChild(node);td.appendChild(w);return td;
+      }
+      tr.appendChild(cell("Type",el("span","type-tag",String(r.type||"").toUpperCase())));
+      tr.appendChild(cell("Name",el("code",null,r.name||"@")));
+      var valueWrap=el("span");
+      valueWrap.appendChild(el("code",null,r.value||""));
+      var extras=[];
+      if(r.weight!==undefined&&r.weight!==null&&r.weight!=="")extras.push("weight "+r.weight);
+      if(r.port!==undefined&&r.port!==null&&r.port!=="")extras.push("port "+r.port);
+      if(r.caaFlags!==undefined&&r.caaFlags!==null&&r.caaFlags!=="")extras.push("flags "+r.caaFlags);
+      if(r.caaTag)extras.push("tag "+r.caaTag);
+      if(extras.length)valueWrap.appendChild(el("div","row-sub",extras.join(" · ")));
+      tr.appendChild(cell("Value",valueWrap));
+      tr.appendChild(cell("TTL",el("span",null,ttlLabel(r.ttl!==undefined&&r.ttl!==null?r.ttl:3600))));
+      tr.appendChild(cell("Priority",el("span",null,
+        r.priority!==undefined&&r.priority!==null&&r.priority!==""?r.priority:"—")));
+      var actions=el("span","cell-actions");
+      var copyVal=el("button","btn tonal small","Copy value");copyVal.type="button";
+      copyVal.addEventListener("click",function(){copyText(String(r.value||""),"Copied value of "+String(r.type||"").toUpperCase()+" record "+(r.name||"@")+".",copyVal);});
+      var edit=el("button","btn tonal small","Edit");edit.type="button";
+      edit.addEventListener("click",function(){startEditRecord(r);});
+      var del=el("button","btn danger-text small","Delete");del.type="button";
+      del.addEventListener("click",function(){
+        confirmDialog("Delete "+String(r.type||"").toUpperCase()+" record "+(r.name||"@")+"?",
+          "The "+String(r.type||"").toUpperCase()+" record "+(r.name||"@")+" pointing to "+(r.value||"")+" will be removed from the zone saved in Storocia for "+zone.domain+". If you already published it at your DNS host, remove it there too. This cannot be undone.",
+          "Delete").then(function(yes){
+          if(!yes)return;
+          setBusy(del,true,"Deleting");
+          api("/api/dns",{body:{action:"record-delete",domain:zone.domain,recordId:r.id}})
+            .then(function(res){
+              setBusy(del,false);
+              if(res.ok){toast("Record deleted from this zone.","good");if(editingRecordId===r.id)resetRecordForm();delete recordsCache[zone.domain];loadDns();}
+              else showBox("recordError",errorText(res,"The record could not be deleted."));
+            }).catch(function(){setBusy(del,false);showBox("recordError","We could not reach Storocia. The record has not been deleted.");});
+        });
+      });
+      actions.appendChild(copyVal);actions.appendChild(edit);actions.appendChild(del);
+      tr.appendChild(cell("Actions",actions));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);wrap.appendChild(table);box.appendChild(wrap);
+  }
+  $("zoneFilePreview").textContent=zoneFileText(zone);
+}
+function resetRecordForm(){
+  editingRecordId=null;editingRecord=null;
+  $("recordFormTitle").textContent="Add a record";
+  $("recordSubmit").textContent="Add record";
+  $("recordCancelEdit").hidden=true;
+  $("recordType").value="A";$("recordName").value="";$("recordValue").value="";
+  $("recordTtl").value="3600";$("recordPriority").value="";
+  showBox("recordError","");
+  updateRecordHints();
+}
+function startEditRecord(r){
+  editingRecordId=r.id;editingRecord=r;
+  $("recordFormTitle").textContent="Edit record";
+  $("recordSubmit").textContent="Save changes";
+  $("recordCancelEdit").hidden=false;
+  $("recordType").value=String(r.type||"A").toUpperCase();
+  $("recordName").value=r.name||"";
+  $("recordValue").value=r.value||"";
+  $("recordTtl").value=r.ttl!==undefined&&r.ttl!==null?r.ttl:3600;
+  $("recordPriority").value=r.priority!==undefined&&r.priority!==null?r.priority:"";
+  showBox("recordError","");
+  updateRecordHints();
+  $("recordForm").scrollIntoView({behavior:"smooth",block:"center"});
+  $("recordValue").focus();
+}
+var recordHints={
+  A:"For an A record this is an IPv4 address, for example 192.0.2.1.",
+  AAAA:"For an AAAA record this is an IPv6 address.",
+  CNAME:"For a CNAME record this is another name, for example storocia.pages.dev.",
+  MX:"For an MX record this is your mail server name, and Priority matters.",
+  TXT:"For a TXT record this is the exact text value, without extra quotes unless your host asks for them.",
+  NS:"For an NS record this is a nameserver name.",
+  SRV:"For an SRV record this is the target and port in the format your service gives you, and Priority matters.",
+  CAA:"For a CAA record this is the value your certificate authority gives you."
+};
+function updateRecordHints(){
+  $("recordValueHint").textContent=recordHints[$("recordType").value]||"Type the record value exactly as your DNS host expects it.";
+}
+$("recordType").addEventListener("change",updateRecordHints);
+$("recordCancelEdit").addEventListener("click",resetRecordForm);
+$("recordForm").addEventListener("submit",function(e){
+  e.preventDefault();showBox("recordError","");
+  var zone=selectedZone();
+  if(!zone){showBox("recordError","Create or open a zone first.");return;}
+  var type=$("recordType").value,name=$("recordName").value.trim()||"@",
+      value=$("recordValue").value.trim(),
+      ttlRaw=$("recordTtl").value.trim(),priorityRaw=$("recordPriority").value.trim(),ok=true;
+  ok=fieldError("recordNameField","recordNameErr",
+    /^[A-Za-z0-9_@*.-]+$/.test(name)?"":"Use @, or a name with letters, numbers, hyphens, underscores or dots. No spaces.")&&ok;
+  ok=fieldError("recordValueField","recordValueErr",value?"":"Type the record value.")&&ok;
+  var ttl=ttlRaw===""?3600:Number(ttlRaw);
+  ok=fieldError("recordTtlField","recordTtlErr",
+    Number.isInteger(ttl)&&ttl>=60&&ttl<=86400?"":"TTL must be a whole number between 60 and 86400 seconds.")&&ok;
+  var priority=priorityRaw===""?null:Number(priorityRaw);
+  ok=fieldError("recordPriorityField","recordPriorityErr",
+    priority===null||(Number.isInteger(priority)&&priority>=0&&priority<=65535)?"":"Priority must be a whole number between 0 and 65535, or left empty.")&&ok;
+  if(ok&&(type==="MX"||type==="SRV")&&priority===null)
+    ok=fieldError("recordPriorityField","recordPriorityErr","MX and SRV records need a priority. 10 is a common choice.");
+  if(!ok)return;
+  var editing=editingRecordId!==null&&editingRecordId!==undefined;
+  var record={name:name,type:type,value:value,ttl:ttl,priority:priority};
+  if(editing&&editingRecord){
+    ["weight","port","caaFlags","caaTag"].forEach(function(k){
+      if(editingRecord[k]!==undefined)record[k]=editingRecord[k];
+    });
+  }
+  var body={action:editing?"record-update":"record-add",domain:zone.domain,record:record};
+  if(editing)body.recordId=editingRecordId;
+  var btn=$("recordSubmit");setBusy(btn,true,editing?"Saving changes":"Adding record");
+  api("/api/dns",{body:body}).then(function(r){
+    setBusy(btn,false);
+    if(r.ok){
+      toast(editing?"Record saved. Publish the updated zone file at your DNS host.":
+                    "Record added to this zone. Publish the zone file at your DNS host to make it live.","good");
+      resetRecordForm();delete recordsCache[zone.domain];loadDns();
+    }else showBox("recordError",errorText(r,"The record could not be saved. Please check it and try again."));
+  }).catch(function(){setBusy(btn,false);showBox("recordError","We could not reach Storocia. The record has not been saved.");});
+});
+$("createZoneForm").addEventListener("submit",function(e){
+  e.preventDefault();showBox("zoneError","");
+  var domain=cleanDomain($("createZoneDomain").value);
+  $("createZoneDomain").value=domain;
+  if(!fieldError("createZoneField","createZoneErr",domainError(domain)))return;
+  var btn=$("createZoneSubmit");setBusy(btn,true,"Creating zone");
+  api("/api/dns",{body:{action:"add",domain:domain}}).then(function(r){
+    setBusy(btn,false);
+    if(r.ok){
+      selectedZoneDomain=domain;
+      $("createZoneDomain").value="";
+      showWizardRecords(extractZone(r.data,domain));
+      toast("Zone created for "+domain+". Add the verification records in the Connect section below.","good");
+      loadDns();
+    }else showBox("zoneError",errorText(r,"The zone could not be created. Please check the domain and try again."));
+  }).catch(function(){setBusy(btn,false);showBox("zoneError","We could not reach Storocia. The zone has not been created.");});
+});
+$("deleteZoneBtn").addEventListener("click",function(){
+  var zone=selectedZone();if(!zone)return;
+  confirmDialog("Delete zone "+zone.domain+"?",
+    "The records saved in Storocia for this zone will be deleted. Records already published at your DNS host will not be touched. This cannot be undone.",
+    "Delete").then(function(yes){
+    if(!yes)return;
+    var btn=$("deleteZoneBtn");setBusy(btn,true,"Deleting zone");
+    api("/api/dns",{body:{action:"remove",domain:zone.domain}}).then(function(r){
+      setBusy(btn,false);
+      if(r.ok){toast("Zone deleted from Storocia.","good");delete recordsCache[zone.domain];selectedZoneDomain="";resetRecordForm();loadDns();}
+      else showBox("zoneError",errorText(r,"The zone could not be deleted."));
+    }).catch(function(){setBusy(btn,false);showBox("zoneError","We could not reach Storocia. The zone has not been deleted.");});
+  });
+});
+$("copyZoneFile").addEventListener("click",function(){
+  var zone=selectedZone();if(!zone)return;
+  copyText(zoneFileText(zone),"Zone file for "+zone.domain+" copied.",$("copyZoneFile"));
+});
+function downloadText(filename,text){
+  var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+$("downloadZoneFile").addEventListener("click",function(){
+  var zone=selectedZone();if(!zone)return;
+  var btn=$("downloadZoneFile");setBusy(btn,true,"Downloading");
+  fetch("/api/dns?action=zonefile&domain="+encodeURIComponent(zone.domain),
+    {credentials:"same-origin",headers:{"x-storocia-request":"1"}})
+    .then(function(res){
+      return res.text().then(function(text){
+        var isJson=/^\s*\{/.test(text);
+        if(res.ok&&text&&!isJson){
+          downloadText(zone.domain+".zone.txt",text);
+          toast("Zone file for "+zone.domain+" downloaded.","good");
+        }else{
+          downloadText(zone.domain+".zone.txt",zoneFileText(zone));
+          toast("The server zone file was not available, so the preview shown here was downloaded instead.","bad");
+        }
+      });
+    }).catch(function(){
+      downloadText(zone.domain+".zone.txt",zoneFileText(zone));
+      toast("We could not reach Storocia, so the preview shown here was downloaded instead.","bad");
+    }).then(function(){setBusy(btn,false);});
+});
+$("refreshDns").addEventListener("click",function(){
+  var btn=$("refreshDns");setBusy(btn,true,"Refreshing");
+  loadDns().then(function(){setBusy(btn,false);
+    if(!$("zoneError").classList.contains("show"))toast("Domains and zones refreshed.","good");});
+});
+$("recordSearch").addEventListener("input",renderZoneView);
+$("recordName").addEventListener("input",function(){
+  var zone=selectedZone(),name=$("recordName").value.trim();
+  if(!zone)return;
+  $("recordNameHint").textContent=!name||name==="@"?
+    "This record will be for "+zone.domain+" itself (the @ name).":
+    (name.indexOf(".")===-1?"This record will be for "+name+"."+zone.domain+".":
+      "This record will be for "+name+".");
+});
+$("exampleToggle").addEventListener("click",function(){
+  var preview=$("examplePreview"),open=preview.hidden;
+  preview.hidden=!open;
+  $("exampleToggle").setAttribute("aria-expanded",String(open));
+  $("exampleToggle").textContent=open?"Hide the example preview":"Show an example preview";
+});
+
+/* ---------- start ---------- */
+updateRecordHints();
+loadConfig();
+checkSession();
+</script>
+</body>
+</html>

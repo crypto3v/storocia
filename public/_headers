@@ -1,8 +1,114 @@
+# Storocia — Cloudflare Pages response headers.
+# Format: a path line, then indented "Header: value" lines. Every rule
+# whose path matches applies; "! Header-Name" detaches a header set by an
+# earlier matching rule so a stricter rule can replace it (used for
+# /account.html and cache rules below).
+# NOTE: _headers applies to static assets served by Pages. Responses
+# returned by Pages Functions (functions/api/*.js) must set their own
+# headers in code — the /api/* block below is defence-in-depth only and
+# may be a no-op for Function responses. The current API functions
+# already send "cache-control: no-store" themselves.
+# See ../SECURITY.md for the reasoning and the HSTS/COOP/CORP caveats.
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(self), usb=(), xr-spatial-tracking=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  # HSTS, deliberately staged: one week, no includeSubDomains, no preload.
+  # It only takes effect when received over HTTPS. The site currently
+  # reaches visitors through the int.yt reverse proxy in front of Pages,
+  # so confirm this header actually arrives at storocia.us.ci / www over
+  # HTTPS (curl -I) and that the proxy + certificate are stable before
+  # raising max-age to 31536000. Never add includeSubDomains/preload
+  # until every subdomain is HTTPS-only — that cannot be undone quickly.
+  Strict-Transport-Security: max-age=604800
+  # CSP for the store page. It must allow what index.html really uses or
+  # the store breaks: 4 inline <script> blocks and inline styles
+  # ('unsafe-inline'), the Turnstile script + iframe
+  # (challenges.cloudflare.com), Google Fonts CSS + font files, data:
+  # images (embedded app icons/screenshots) and https: images/fetches
+  # (user-added package sources fetch <source>/storocia.json and icons
+  # from arbitrary https origins — that feature is why connect-src and
+  # img-src cannot be 'self' only on the store page; /account.html below
+  # is stricter). No 'unsafe-eval'. If inline scripts are ever moved to
+  # files, drop 'unsafe-inline' from script-src first.
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://challenges.cloudflare.com; media-src 'self' data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
 
+# The store page itself: always revalidate so a new deploy (the whole
+# store is one large index.html) is picked up immediately.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Accounts page (web-only accounts; page not built yet — this rule is
+# ready for it and harmless until account.html exists). Much stricter
+# than the store: no arbitrary https images/fetches, no Google Fonts,
+# cannot be framed at all. Inline style is allowed only because the
+# account page is expected to ship like index.html (inline <style>);
+# inline script is allowed for the same reason — move account JS to an
+# external file and remove 'unsafe-inline' from script-src when built.
+/account.html
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  ! Cross-Origin-Opener-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+
+# API responses: never cache. (Functions must also set this in code —
+# see the note at the top; config/publish/subscribe already do.)
+/api/*
+  Cache-Control: no-store
+  Cross-Origin-Resource-Policy: same-origin
+  X-Robots-Tag: noindex
+
+# Public package-source manifest: other Storocia clients fetch this
+# cross-origin, so CORS * is intentional. It contains no secrets and no
+# per-user data — keep it that way. Short cache so new listings appear.
 /storocia.json
   Access-Control-Allow-Origin: *
-  Content-Type: application/json
+  Content-Type: application/json; charset=utf-8
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=300, must-revalidate
+
+# Cydia/APT repo index: freshness matters more than caching — a stale
+# Packages file hides new/updated tweaks. 60s + revalidate.
+/Packages
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+/Packages.gz
+  Content-Type: application/gzip
+  Cache-Control: public, max-age=60, must-revalidate
+
+/Release
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=60, must-revalidate
+
+# Versioned .deb filenames never change content in place (a new version
+# is a new filename), so they can be cached hard. If a .deb is ever
+# replaced under the same filename, this rule will hide the replacement
+# for up to a year — bump the version instead.
+/debs/*
+  Content-Type: application/vnd.debian.binary-package
+  Cache-Control: public, max-age=31536000, immutable
+
+# Icons are not versioned in the filename, so cache moderately.
+/icons/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/icon.png
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/CydiaIcon.png
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600, must-revalidate
