@@ -2002,14 +2002,10 @@ nav.main a:focus-visible,.nav-themes:focus-visible,.nav-repo:focus-visible{
             <textarea id="pubDesc" rows="3" placeholder="What does it do? What was actually tested on real hardware?" required></textarea></label>
         </div>
         <div class="pub-group" data-n="3" id="pubGroup3">
-          <label class="field"><span>App icon</span>
-            <span class="icon-drop" id="pubDrop">
-              <span class="icon" id="pubIconBox"></span>
-              <span><b>Choose an icon</b><br><small>PNG, square works best.</small></span>
-              <input id="pubIcon" type="file" accept="image/png,image/jpeg,image/webp">
-            </span></label>
-          <label class="field" id="fLink"><span>.deb / .ipa file</span>
-            <input id="pubLink" type="file" accept=".deb,.ipa" required></label>
+          <label class="field" id="fIcon"><span>App icon link</span>
+            <input id="pubIcon" type="url" inputmode="url" placeholder="https://example.com/icon.png" required></label>
+          <label class="field" id="fLink"><span>.deb / .ipa link</span>
+            <input id="pubLink" type="url" inputmode="url" placeholder="https://example.com/app.ipa" required></label>
         </div>
         <div class="verify-box" id="verifyBox">
           <div id="turnstileWidget"></div>
@@ -2017,7 +2013,7 @@ nav.main a:focus-visible,.nav-themes:focus-visible,.nav-repo:focus-visible{
         </div>
         <p class="verify-error" id="verifyError" role="alert">Please complete the verification before publishing.</p>
         <button class="install locked" type="submit" id="pubSubmit">Publish app<span class="pub-pct" id="pubPct">0%</span></button>
-        <p class="proto-note">Submissions are uploaded for review before they appear in the store.</p>
+        <p class="proto-note">Paste links to your icon and package. Nothing is uploaded or stored — your links are sent for review before they appear in the store.</p>
         <div class="submit-result" id="submitResult" role="status"></div>
       </form>
       <div class="pub-preview pub-anim d3">
@@ -2695,7 +2691,7 @@ document.querySelectorAll('.theme-opt').forEach(function(opt){
   };
 });
 
-/* publish form: live preview only — nothing is uploaded.
+/* publish form: link-only, live preview — nothing is uploaded.
    Completeness = the five required fields + the icon. */
 var pubIconUrl='';
 /* I'm not a robot: prototype verification, checked on this page only.
@@ -2703,8 +2699,10 @@ var pubIconUrl='';
 var robotState='idle';
 function pubVal(id){return document.getElementById(id).value.trim();}
 function pubPreview(){
-  var name=pubVal('pubName'), desc=pubVal('pubDesc'), ver=pubVal('pubVersion'),
+  var name=pubVal('pubName'), desc=pubVal('pubDesc'),
+      ver=pubVal('pubVersion').replace(/^[vV](?=[0-9])/,''),
       bundle=pubVal('pubBundle'), link=pubVal('pubLink');
+  pubIconUrl=/^https:\/\/[^\s"']+$/.test(pubVal('pubIcon'))?pubVal('pubIcon'):'';
   document.getElementById('prevName').textContent=name||'Your app';
   document.getElementById('prevDesc').textContent=desc||'Your description will show here.';
   document.getElementById('prevVer').textContent='v'+(ver||'1.0.0');
@@ -2715,11 +2713,10 @@ function pubPreview(){
   document.getElementById('prevCat').textContent=document.getElementById('pubCat').value;
   document.getElementById('prevCat2').textContent=document.getElementById('pubCat').value;
   document.getElementById('descCount').textContent=desc.length;
-  var iconHtmlPub=pubIconUrl?'<img src="'+pubIconUrl+'" alt="">':ICONS.plus;
+  var iconHtmlPub=pubIconUrl?'<img src="'+pubIconUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="">':ICONS.plus;
   document.getElementById('prevIcon').innerHTML=iconHtmlPub;
-  document.getElementById('pubIconBox').innerHTML=iconHtmlPub;
   /* live ✓s, step rail, ring and button % */
-  var done={fName:!!name,fBundle:!!bundle,fVersion:!!ver,fDesc:!!desc,fLink:!!link};
+  var done={fName:!!name,fBundle:!!bundle,fVersion:!!ver,fDesc:!!desc,fIcon:!!pubIconUrl,fLink:!!link};
   Object.keys(done).forEach(function(id){
     document.getElementById(id).classList.toggle('done',done[id]);});
   var g1=done.fName&&done.fBundle&&done.fVersion,
@@ -2740,7 +2737,7 @@ function pubPreview(){
   document.getElementById('pubRailFill').style.width=
     (robotState==='verified'?100:g3?66:g2?33:0)+'%';
 }
-['pubName','pubBundle','pubVersion','pubDesc','pubLink'].forEach(function(id){
+['pubName','pubBundle','pubVersion','pubDesc','pubIcon','pubLink'].forEach(function(id){
   document.getElementById(id).addEventListener('input',pubPreview);
 });
 /* segmented Minimum iOS + category chips drive the hidden inputs */
@@ -2760,26 +2757,7 @@ document.querySelectorAll('#pubCatChips button').forEach(function(b){
     pubPreview();
   };
 });
-function pubIconFile(f){
-  if(!f||!/^image\//.test(f.type))return;
-  var r=new FileReader();
-  r.onload=function(){pubIconUrl=r.result;pubPreview();};
-  r.readAsDataURL(f);
-}
-document.getElementById('pubIcon').addEventListener('change',function(e){
-  pubIconFile(e.target.files&&e.target.files[0]);
-});
-/* drag an icon straight onto the well */
-var pubDrop=document.getElementById('pubDrop');
-['dragenter','dragover'].forEach(function(ev){
-  pubDrop.addEventListener(ev,function(e){e.preventDefault();pubDrop.classList.add('over');});
-});
-['dragleave','drop'].forEach(function(ev){
-  pubDrop.addEventListener(ev,function(e){e.preventDefault();pubDrop.classList.remove('over');});
-});
-pubDrop.addEventListener('drop',function(e){
-  pubIconFile(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]);
-});
+/* icon is a link now: preview updates from the URL field above */
 /* fake prototype check removed: real Turnstile wiring is at end of body */
 document.getElementById('publishForm').onsubmit=function(e){
   e.preventDefault();
@@ -3234,7 +3212,7 @@ render();
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
-/* Real Publish wiring: Cloudflare Turnstile + POST /api/publish (Pages Function -> R2).
+/* Real Publish wiring: Cloudflare Turnstile + POST /api/publish (link-only, no upload).
    No fake check: server verifies the Turnstile token with TURNSTILE_SECRET. */
 (function(){
   var token='', widgetId=null;
@@ -3270,18 +3248,18 @@ render();
       document.getElementById('verifyBox').scrollIntoView({block:'center'});
       return;
     }
-    var icon=document.getElementById('pubIcon').files[0];
-    var pkg=document.getElementById('pubLink').files[0];
-    if(!icon||!pkg){show('<strong>Choose an icon and a .deb / .ipa file.</strong>');return;}
+    var iconUrl=pubVal('pubIcon'), packageUrl=pubVal('pubLink');
+    if(!/^https:\/\//.test(iconUrl)||!/^https:\/\//.test(packageUrl)){
+      show('<strong>Paste an https icon link and an https .deb / .ipa link.</strong>');return;}
     var fd=new FormData();
     fd.append('name',pubVal('pubName')); fd.append('bundleId',pubVal('pubBundle'));
     fd.append('version',pubVal('pubVersion')); fd.append('description',pubVal('pubDesc'));
     fd.append('minIos',document.getElementById('pubIOS').value);
     fd.append('category',document.getElementById('pubCat').value);
-    fd.append('icon',icon); fd.append('package',pkg);
+    fd.append('iconUrl',iconUrl); fd.append('packageUrl',packageUrl);
     fd.append('cf-turnstile-response',token);
     var btn=document.getElementById('pubSubmit'); btn.disabled=true;
-    show('<strong>Uploading…</strong>');
+    show('<strong>Sending…</strong>');
     fetch('/api/publish',{method:'POST',body:fd}).then(function(r){
       return r.json().then(function(j){return{ok:r.ok,j:j};});
     }).then(function(res){
@@ -3290,8 +3268,8 @@ render();
       setVerified('');
       if(res.ok){show('<strong>Submitted for review.</strong><br>Submission ID: '+
         String(res.j.id).replace(/</g,'&lt;'));toast('Submitted for review');}
-      else show('<strong>'+String(res.j.error||'Upload failed.').replace(/</g,'&lt;')+'</strong>');
-    }).catch(function(){btn.disabled=false;show('<strong>Upload failed. Check your connection and try again.</strong>');});
+      else show('<strong>'+String(res.j.error||'Could not send.').replace(/</g,'&lt;')+'</strong>');
+    }).catch(function(){btn.disabled=false;show('<strong>Could not send. Check your connection and try again.</strong>');});
   };
 })();
 </script>
