@@ -1,18 +1,15 @@
-// POST /api/publish — real Publish upload.
+// POST /api/publish — link-only Publish submission (no file upload/storage).
 // Verifies Cloudflare Turnstile server-side (secret only from env binding
-// TURNSTILE_SECRET), validates fields/files, stores metadata + package/icon
-// files in D1 binding DB (database "storocia") as chunked BLOB rows with
-// status "pending-review". Nothing is auto-listed or publicly downloadable.
-// D1 instead of R2 so no payment method/card is needed. D1 free tier is
-// 5 GB total storage (500 MB max per database) and has per-row size limits,
-// so files are split into <=768 KiB chunks and package cap is 20 MiB.
-// D1 is a database, not object storage: fine for small legacy packages,
-// not ideal for large files / many submissions.
-const MAX_PACKAGE = 20 * 1024 * 1024; // 20 MiB
-const MAX_ICON = 2 * 1024 * 1024; // 2 MiB
-const CHUNK = 768 * 1024; // <=900KB, safely under D1 row limits
+// TURNSTILE_SECRET), validates fields + https icon/package links, and stores
+// ONLY the metadata row (status "pending-review") in D1 binding DB
+// (database "storocia"). The .deb/.ipa and icon stay hosted wherever the
+// submitter linked them; nothing is uploaded, chunked, or stored here, and
+// nothing is auto-listed. Links are shape-checked only — never fetched
+// server-side (no SSRF surface, no fake "verified download" claim); review
+// must open the links and check the real file before listing.
 const CATEGORIES = ["Tweaks", "Browsers", "Games", "Utilities", "TVs", "Themes"];
 const MIN_IOS = ["6", "7", "8", "9"];
+const MAX_URL = 2048;
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -22,25 +19,45 @@ function json(body, status = 200) {
 }
 const fail = (msg, status = 400) => json({ error: msg }, status);
 
-async function head(file, n) {
-  return new Uint8Array(await file.slice(0, n).arrayBuffer());
+// Accept what people actually type: "1.7.8", "v1.7.8", "1.7.8+8",
+// "1.7.8-935", "1.7.8 (8)". Stored normalized, without the leading v.
+// The form placeholder "1.0.0" is only an example, not a required value.
+export function normalizeVersion(raw) {
+  let v = String(raw || "").trim().replace(/^[vV](?=[0-9])/, "");
+  v = v.replace(/\s*\(([0-9A-Za-z.-]+)\)\s*$/, "+$1"); // "1.7.8 (8)" -> "1.7.8+8"
+  v = v.replace(/\s+/g, "");
+  return /^[0-9]+(\.[0-9]+)*([-.+~][0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$/.test(v) && v.length <= 32
+    ? v
+    : null;
 }
-const startsWith = (bytes, sig) => sig.every((b, i) => bytes[i] === b);
 
-async function sha256Hex(file) {
-  const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+// https link with a real hostname and the expected file extension in the
+// path (query strings allowed, e.g. signed/GitHub release URLs).
+export function checkLink(raw, exts) {
+  const s = String(raw || "").trim();
+  if (!s || s.length > MAX_URL) return null;
+  let u;
+  try {
+    u = new URL(s);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:" || u.username || u.password) return null;
+  if (!u.hostname.includes(".") || u.hostname.endsWith(".local")) return null;
+  const path = u.pathname.toLowerCase();
+  const ext = exts.find((e) => path.endsWith("." + e));
+  return ext ? { url: u.href, ext } : null;
 }
 
 export async function onRequestPost({ request, env }) {
   if (!env.TURNSTILE_SECRET) return fail("Verification is not configured yet.", 503);
-  if (!env.DB) return fail("Upload storage is not configured yet.", 503);
+  if (!env.DB) return fail("Submissions are not configured yet.", 503);
 
   let form;
   try {
     form = await request.formData();
   } catch {
-    return fail("Expected a multipart form upload.");
+    return fail("Expected a form submission.");
   }
 
   // --- real Turnstile verification (server-side, single-use token) ---
@@ -71,88 +88,66 @@ export async function onRequestPost({ request, env }) {
   // --- field validation ---
   const name = String(form.get("name") || "").trim();
   const bundleId = String(form.get("bundleId") || "").trim();
-  const version = String(form.get("version") || "").trim();
+  const version = normalizeVersion(form.get("version"));
   const description = String(form.get("description") || "").trim();
   const minIos = String(form.get("minIos") || "").trim();
   const category = String(form.get("category") || "").trim();
   if (!name || name.length > 80) return fail("App name is required (max 80 characters).");
   if (!/^[A-Za-z0-9][A-Za-z0-9-]*(\.[A-Za-z0-9][A-Za-z0-9-]*)+$/.test(bundleId) || bundleId.length > 128)
     return fail("Bundle ID must look like com.you.yourapp.");
-  if (!/^[0-9]+(\.[0-9A-Za-z-]+)*$/.test(version) || version.length > 32)
-    return fail("Version must look like 1.0.0.");
+  if (!version) return fail("Version must look like 1.0.0.");
   if (description.length < 10 || description.length > 2000)
     return fail("Description must be 10–2000 characters.");
   if (!MIN_IOS.includes(minIos)) return fail("Minimum iOS must be 6, 7, 8 or 9.");
   if (!CATEGORIES.includes(category)) return fail("Unknown category.");
 
-  // --- file validation: extension + magic bytes + size ---
-  const pkg = form.get("package");
-  const icon = form.get("icon");
-  if (!pkg || typeof pkg === "string" || !pkg.size) return fail("Choose a .deb / .ipa file.");
-  if (!icon || typeof icon === "string" || !icon.size) return fail("Choose an app icon.");
-  if (pkg.size > MAX_PACKAGE) return fail("Package is too large (max 20 MiB).", 413);
-  if (icon.size > MAX_ICON) return fail("Icon is too large (max 2 MiB).", 413);
+  // --- link validation (no upload, no storage, no server-side fetch) ---
+  const pkg = checkLink(form.get("packageUrl"), ["deb", "ipa"]);
+  if (!pkg) return fail("Paste an https link to a .deb or .ipa file.");
+  const icon = checkLink(form.get("iconUrl"), ["png", "jpg", "jpeg", "webp"]);
+  if (!icon) return fail("Paste an https link to a PNG, JPEG or WebP icon.");
 
-  const pkgName = String(pkg.name || "").toLowerCase();
-  const pkgHead = await head(pkg, 8);
-  let pkgExt = null;
-  if (pkgName.endsWith(".deb") && startsWith(pkgHead, [0x21, 0x3c, 0x61, 0x72, 0x63, 0x68, 0x3e])) pkgExt = "deb"; // !<arch>
-  if (pkgName.endsWith(".ipa") && startsWith(pkgHead, [0x50, 0x4b, 0x03, 0x04])) pkgExt = "ipa"; // PK zip
-  if (!pkgExt) return fail("Package must be a real .deb or .ipa file.");
-
-  const iconHead = await head(icon, 12);
-  let iconExt = null;
-  if (startsWith(iconHead, [0x89, 0x50, 0x4e, 0x47])) iconExt = "png";
-  else if (startsWith(iconHead, [0xff, 0xd8, 0xff])) iconExt = "jpg";
-  else if (startsWith(iconHead, [0x52, 0x49, 0x46, 0x46]) && startsWith(iconHead.slice(8), [0x57, 0x45, 0x42, 0x50])) iconExt = "webp";
-  if (!iconExt) return fail("Icon must be a PNG, JPEG or WebP image.");
-
-  // --- store in D1, pending review ---
+  // --- store metadata only, pending review ---
   const id = crypto.randomUUID();
   const submittedAt = new Date().toISOString();
-  const pkgBytes = new Uint8Array(await pkg.arrayBuffer());
-  const iconBytes = new Uint8Array(await icon.arrayBuffer());
   const meta = {
-    id, status: "pending-review", submittedAt,
+    id, status: "pending-review", submittedAt, storage: "link-only",
     name, bundleId, version, description, minIos, category,
-    package: { file: `package.${pkgExt}`, originalName: pkg.name, size: pkg.size, sha256: await sha256Hex(pkg) },
-    icon: { file: `icon.${iconExt}`, originalName: icon.name, size: icon.size, sha256: await sha256Hex(icon) },
+    package: { url: pkg.url, ext: pkg.ext },
+    icon: { url: icon.url, ext: icon.ext },
   };
-  const stmts = [
-    env.DB.prepare(
-      `INSERT INTO submissions
-       (id,status,submitted_at,name,bundle_id,version,description,min_ios,category,
-        package_ext,package_name,package_size,package_sha256,
-        icon_ext,icon_name,icon_size,icon_sha256,metadata_json)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
-    ).bind(
-      id, meta.status, submittedAt, name, bundleId, version, description,
-      minIos, category, pkgExt, pkg.name || "", pkg.size, meta.package.sha256,
-      iconExt, icon.name || "", icon.size, meta.icon.sha256,
-      JSON.stringify(meta)
-    ),
-  ];
-  const chunkStmt = env.DB.prepare(
-    "INSERT INTO submission_chunks (submission_id,kind,idx,data) VALUES (?,?,?,?)"
-  );
-  for (const [kind, bytes] of [["package", pkgBytes], ["icon", iconBytes]]) {
-    for (let off = 0, idx = 0; off < bytes.length; off += CHUNK, idx++) {
-      // D1 BLOB bind: pass ArrayBuffer slice (copy, not a view on big buffer)
-      const slice = bytes.slice(off, Math.min(off + CHUNK, bytes.length));
-      stmts.push(chunkStmt.bind(id, kind, idx, slice.buffer));
-    }
-  }
   try {
-    await env.DB.batch(stmts);
+    // Self-heal if the submissions table was never created in live D1
+    // (a missing table was one possible cause of the old storage failure).
+    // Legacy size/sha256 columns stay 0/'' — unknown for a link, never invented.
+    await env.DB.batch([
+      env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS submissions (
+          id TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'pending-review',
+          submitted_at TEXT NOT NULL, name TEXT NOT NULL, bundle_id TEXT NOT NULL,
+          version TEXT NOT NULL, description TEXT NOT NULL, min_ios TEXT NOT NULL,
+          category TEXT NOT NULL, package_ext TEXT NOT NULL, package_name TEXT NOT NULL,
+          package_size INTEGER NOT NULL, package_sha256 TEXT NOT NULL,
+          icon_ext TEXT NOT NULL, icon_name TEXT NOT NULL,
+          icon_size INTEGER NOT NULL, icon_sha256 TEXT NOT NULL,
+          metadata_json TEXT NOT NULL)`
+      ),
+      env.DB.prepare(
+        `INSERT INTO submissions
+         (id,status,submitted_at,name,bundle_id,version,description,min_ios,category,
+          package_ext,package_name,package_size,package_sha256,
+          icon_ext,icon_name,icon_size,icon_sha256,metadata_json)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
+      ).bind(
+        id, meta.status, submittedAt, name, bundleId, version, description,
+        minIos, category, pkg.ext, pkg.url, 0, "",
+        icon.ext, icon.url, 0, "",
+        JSON.stringify(meta)
+      ),
+    ]);
   } catch (e) {
-    // Best-effort cleanup so a failed batch leaves no orphan metadata.
-    try {
-      await env.DB.batch([
-        env.DB.prepare("DELETE FROM submission_chunks WHERE submission_id=?").bind(id),
-        env.DB.prepare("DELETE FROM submissions WHERE id=?").bind(id),
-      ]);
-    } catch {}
-    return fail("Upload storage failed. Try again.", 502);
+    console.error("publish storage failed:", e && e.message ? e.message : String(e));
+    return fail("Could not save your submission. Try again.", 502);
   }
   return json({ ok: true, id, status: meta.status }, 201);
 }
